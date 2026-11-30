@@ -1587,6 +1587,110 @@
                 <p id="homeDocStatus" style="font-size:0.72rem; color:#64748b; margin-top:8px; display:none;"></p>
             </div>
 
+            <!-- لوحة معلومات الصورة -->
+            <div id="homeInfoPanel" class="home-tool-panel" style="display:none;">
+                <div class="home-tool-panel-head">
+                    <span>ℹ️ معلومات الصورة <span class="new-badge">جديد</span></span>
+                    <button type="button" class="home-panel-close" data-close-panel="homeInfoPanel" aria-label="إغلاق">×</button>
+                </div>
+                <p style="font-size:0.72rem; color:#64748b; margin-bottom:8px;">ارفع صورة لعرض صيغتها وحجمها وأبعادها. التحليل يتم محليًا على جهازك.</p>
+                <input type="file" id="homeInfoInput" accept="image/jpeg, image/png, image/webp, image/gif, image/bmp">
+                <button type="button" class="btn btn-secondary" id="homeInfoPickBtn" style="width:100%; margin:0 0 10px 0; font-size:0.82rem;">📤 اختيار صورة</button>
+                <div id="homeInfoPreviewWrap" style="display:none; text-align:center; margin-bottom:10px; background:#0f172a; border-radius:12px; padding:8px;">
+                    <img id="homeInfoPreview" alt="معاينة" style="max-width:100%; max-height:180px; border-radius:8px; object-fit:contain;">
+                </div>
+                <div class="control-group">
+                    <label>وحدة القياس</label>
+                    <select id="homeInfoUnit" style="width:100%; padding:8px; border-radius:8px; border:1px solid #e2e8f0;">
+                        <option value="px">بكسل (px)</option>
+                        <option value="cm72">سنتيمتر @ 72 DPI</option>
+                        <option value="cm300">سنتيمتر @ 300 DPI</option>
+                        <option value="in72">إنش @ 72 DPI</option>
+                        <option value="in300">إنش @ 300 DPI</option>
+                    </select>
+                </div>
+                <div id="homeInfoResult" style="display:none; background:#f8fafc; border:1px solid #e2e8f0; border-radius:12px; padding:12px;">
+                    <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; font-size:0.8rem;">
+                        <div style="background:#fff; border:1px solid #e2e8f0; border-radius:8px; padding:8px;">
+                            <div style="color:#64748b; font-size:0.7rem;">الاسم</div>
+                            <div id="homeInfoName" style="font-weight:800; color:#1e293b; word-break:break-all;">—</div>
+                        </div>
+                        <div style="background:#fff; border:1px solid #e2e8f0; border-radius:8px; padding:8px;">
+                            <div style="color:#64748b; font-size:0.7rem;">الصيغة</div>
+                            <div id="homeInfoFormat" style="font-weight:800; color:#1e293b;">—</div>
+                        </div>
+                        <div style="background:#fff; border:1px solid #e2e8f0; border-radius:8px; padding:8px;">
+                            <div style="color:#64748b; font-size:0.7rem;">الحجم</div>
+                            <div id="homeInfoSize" style="font-weight:800; color:#1e293b;">—</div>
+                        </div>
+                        <div style="background:#fff; border:1px solid #e2e8f0; border-radius:8px; padding:8px;">
+                            <div style="color:#64748b; font-size:0.7rem;">النسبة</div>
+                            <div id="homeInfoRatio" style="font-weight:800; color:#1e293b;">—</div>
+                        </div>
+                        <div style="background:#fff; border:1px solid #e2e8f0; border-radius:8px; padding:8px; grid-column:span 2;">
+                            <div style="color:#64748b; font-size:0.7rem;">الأبعاد</div>
+                            <div id="homeInfoDims" style="font-weight:800; color:#1e293b;">—</div>
+                        </div>
+                        <div style="background:#fff; border:1px solid #e2e8f0; border-radius:8px; padding:8px; grid-column:span 2;">
+                            <div style="color:#64748b; font-size:0.7rem;">بالبكسل دائمًا</div>
+                            <div id="homeInfoPx" style="font-weight:800; color:#1e293b;">—</div>
+                        </div>
+                    </div>
+                    <button type="button" class="btn btn-secondary" id="homeInfoCopyBtn" style="width:100%; margin:10px 0 0 0; font-size:0.8rem;">نسخ المعلومات</button>
+                </div>
+                <p id="homeInfoStatus" style="font-size:0.72rem; color:#64748b; margin-top:8px; display:none;"></p>
+            </div>
+
+            <!-- لوحة إزالة الخلفية -->
+            <div id="homeBgPanel" class="home-tool-panel" style="display:none;">
+                <div class="home-tool-panel-head">
+                    <span>🪄 إزالة الخلفية <span class="new-badge">جديد</span></span>
+                    <button type="button" class="home-panel-close" data-close-panel="homeBgPanel" aria-label="إغلاق">×</button>
+                </div>
+                <p style="font-size:0.72rem; color:#64748b; margin-bottom:8px;">إزالة ذكية للخلفية داخل المتصفح. أول مرة قد يستغرق تحميل النموذج دقيقة.</p>
+                <p style="font-size:0.7rem; color:#0369a1; background:#f0f9ff; border:1px solid #bae6fd; border-radius:8px; padding:8px 10px; margin-bottom:10px;">ℹ️ المعالجة على جهازك بعد تحميل النموذج. يمكن استخدام الممحاة لتنظيف البقايا يدويًا.</p>
+                <input type="file" id="homeBgInput" accept="image/jpeg, image/png, image/webp">
+                <button type="button" class="btn btn-secondary" id="homeBgPickBtn" style="width:100%; margin:0 0 10px 0; font-size:0.82rem;">📤 اختيار صورة</button>
+                <div id="homeBgProgress" style="display:none; margin-bottom:10px;">
+                    <div style="height:8px; background:#e2e8f0; border-radius:99px; overflow:hidden;">
+                        <div id="homeBgProgressBar" style="height:100%; width:0%; background:linear-gradient(90deg,#8b5cf6,#6d28d9); transition:width .25s;"></div>
+                    </div>
+                    <p id="homeBgProgressText" style="font-size:0.72rem; color:#64748b; margin-top:6px;">0%</p>
+                </div>
+                <div id="homeBgCanvasWrap" style="display:none; background:
+                    linear-gradient(45deg,#e2e8f0 25%,transparent 25%),
+                    linear-gradient(-45deg,#e2e8f0 25%,transparent 25%),
+                    linear-gradient(45deg,transparent 75%,#e2e8f0 75%),
+                    linear-gradient(-45deg,transparent 75%,#e2e8f0 75%);
+                    background-size:16px 16px; background-position:0 0,0 8px,8px -8px,-8px 0; background-color:#f8fafc;
+                    border-radius:12px; padding:8px; margin-bottom:10px; text-align:center; touch-action:none;">
+                    <canvas id="homeBgCanvas" style="max-width:100%; max-height:320px; border-radius:8px; cursor:crosshair;"></canvas>
+                </div>
+                <div id="homeBgTools" style="display:none;">
+                    <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:8px;">
+                        <button type="button" class="btn btn-secondary" id="homeBgEraserBtn" style="margin:0; flex:1;">🧹 ممحاة</button>
+                        <button type="button" class="btn btn-secondary" id="homeBgBrushOffBtn" style="margin:0; flex:1;">✋ إيقاف الممحاة</button>
+                    </div>
+                    <div class="control-group">
+                        <label>حجم الممحاة: <span id="homeBgBrushVal">24</span></label>
+                        <input type="range" id="homeBgBrushRange" min="8" max="80" value="24">
+                    </div>
+                    <p style="font-size:0.75rem; font-weight:800; color:#475569; margin:6px 0 4px;">لون الخلفية عند التنزيل</p>
+                    <div id="homeBgColors" style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px;">
+                        <button type="button" class="btn btn-secondary home-bg-color active" data-bg="transparent" style="margin:0; font-size:0.72rem;">شفاف</button>
+                        <button type="button" class="btn btn-secondary home-bg-color" data-bg="#ffffff" style="margin:0; font-size:0.72rem;">أبيض</button>
+                        <button type="button" class="btn btn-secondary home-bg-color" data-bg="#000000" style="margin:0; font-size:0.72rem;">أسود</button>
+                        <button type="button" class="btn btn-secondary home-bg-color" data-bg="#8b5cf6" style="margin:0; font-size:0.72rem;">بنفسجي</button>
+                        <button type="button" class="btn btn-secondary home-bg-color" data-bg="#0ea5e9" style="margin:0; font-size:0.72rem;">أزرق</button>
+                    </div>
+                    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                        <button type="button" class="btn btn-success" id="homeBgDownloadBtn" style="margin:0; flex:1;">⬇️ تنزيل PNG</button>
+                        <button type="button" class="btn btn-secondary" id="homeBgResetBtn" style="margin:0; flex:1;">صورة جديدة</button>
+                    </div>
+                </div>
+                <p id="homeBgStatus" style="font-size:0.72rem; color:#64748b; margin-top:8px; display:none;"></p>
+            </div>
+
             <!-- شريط اختصارات هادئ أسفل الصفحة -->
             <p style="text-align:center; font-size:0.75rem; color:#94a3b8; font-weight:700; margin:14px 0 6px;">اضغط على إحداها للبدء</p>
             <div class="decorative-tags" id="homeQuickIcons" aria-label="اختصارات سريعة" style="margin-top:6px; padding-top:10px;">
@@ -1594,6 +1698,8 @@
                 <button type="button" class="tag-pill-btn" data-home-action="photo">اختيار صور</button>
                 <button type="button" class="tag-pill-btn" data-home-action="edit">تعديل</button>
                 <button type="button" class="tag-pill-btn" data-home-action="compress">ضغط</button>
+                <button type="button" class="tag-pill-btn" data-home-action="info">معلومات</button>
+                <button type="button" class="tag-pill-btn" data-home-action="bg">خلفية</button>
                 <button type="button" class="tag-pill-btn" data-home-action="blur">تشويش</button>
                 <button type="button" class="tag-pill-btn" data-home-action="color">ألوان</button>
                 <button type="button" class="tag-pill-btn" data-home-action="slides">عرض</button>
@@ -2128,7 +2234,7 @@
             <div class="bottom-sheet-handle"></div>
             <div class="bottom-sheet-title">تعرّف على المزيد ✨</div>
             
-            <a href="https://www.instagram.com/toolbox_1?xtok=MXhzMXh3cXVodzVtOQ==" target="_blank" class="sheet-link-btn instagram" rel="noopener">
+            <a href="https://www.instagram.com/studio_vexlii?evlk=MXhzMXh3cXVodzVtOQ==" target="_blank" class="sheet-link-btn instagram" rel="noopener">
                 <span class="icon">🤝</span>
                 <span>لنكن أصدقاء</span>
             </a>
@@ -2162,7 +2268,7 @@
                 <p>• محرر صور يدعم الخطوط العربية والملصقات والفلاتر</p>
                 <p>• أدوات ضغط وتغيير حجم الصور</p>
                 <p>• مولد QR وتكرار الصور للطباعة</p>
-                <p>• أدوات تشويش الصور واستخراج الألوان والعرض التقديمي ومحرر المستندات</p>
+                <p>• أدوات تشويش الصور واستخراج الألوان وإزالة الخلفية والعرض التقديمي ومحرر المستندات</p>
                 <p style="margin-top:10px;"><strong>تواصل معنا</strong><br>
                 نرحب بأي اقتراح أو ملاحظة أو تعاون عبر:<br>
                 <a href="mailto:prosync.biz@gmail.com" style="color:#7c3aed; font-weight:800;">prosync.biz@gmail.com</a></p>
@@ -2182,6 +2288,7 @@
                 <p>• ميزة رفع الصور لرابط خارجي (إن استخدمتها) ترسل الصورة إلى خدمة ImgBB حسب اختيارك، ويظهر تنبيه قبل الرفع.</p>
                 <p>• ميزة <strong>العرض التقديمي</strong>: المعاينة المحلية لا ترفع الصور. أما إنشاء <strong>رابط المشاركة</strong> فيرفع الصور إلى ImgBB (خدمة خارجية) ليصبح العرض قابلًا للمشاركة عبر رابط.</p>
                 <p>• ميزة <strong>محرر المستندات</strong> تعمل محليًا داخل متصفحك، ويتم التصدير إلى PDF أو Word من جهازك دون رفع المحتوى إلى خوادمنا.</p>
+                <p>• ميزة <strong>إزالة الخلفية</strong> تحمّل نموذجًا ذكيًا إلى متصفحك ثم تعالج الصورة محليًا، مع إمكانية التنظيف اليدوي بالممحاة. أول استخدام قد يتطلب تحميل النموذج.</p>
                 <p>• قد نستخدم أداة تحليلات مثل Microsoft Clarity لفهم استخدام المنصة بشكل مجهول وتحسين التجربة.</p>
                 <p>• لا نبيع بياناتك الشخصية.</p>
                 <p>• أنت مسؤول عن المحتوى الذي تنشئه أو ترفعه، ويفضّل عدم رفع معلومات حسّاسة.</p>
@@ -2831,6 +2938,8 @@
             const colorPanel = document.getElementById('homeColorPanel');
             const slidesPanel = document.getElementById('homeSlidesPanel');
             const docPanel = document.getElementById('homeDocPanel');
+            const infoPanel = document.getElementById('homeInfoPanel');
+            const bgPanel = document.getElementById('homeBgPanel');
             if (!wrap) return;
 
             function setActive(action) {
@@ -2839,7 +2948,7 @@
                 });
             }
             function hidePanels() {
-                [linkPanel, qrPanel, compressPanel, repeatPanel, blurPanel, colorPanel, slidesPanel, docPanel].forEach(function(p) {
+                [linkPanel, qrPanel, compressPanel, repeatPanel, blurPanel, colorPanel, slidesPanel, docPanel, infoPanel, bgPanel].forEach(function(p) {
                     if (p) p.style.display = 'none';
                 });
                 setActive('');
@@ -2882,6 +2991,10 @@
                     showPanel(slidesPanel, 'slides');
                 } else if (action === 'doc') {
                     showPanel(docPanel, 'doc');
+                } else if (action === 'info') {
+                    showPanel(infoPanel, 'info');
+                } else if (action === 'bg') {
+                    showPanel(bgPanel, 'bg');
                 }
             });
 
@@ -3437,11 +3550,34 @@
             let timer = null;
             let isViewerMode = false;
 
+            function setHomeChromeVisible(visible) {
+                const upload = document.getElementById('uploadLabel');
+                const scratchBtn = document.getElementById('openScratchModalBtn');
+                const icons = document.getElementById('homeQuickIcons');
+                const subtitle = document.getElementById('subtitleText');
+                // إخفاء عناصر الرئيسية عند مشاهدة عرض مشارك
+                [upload, scratchBtn, icons].forEach(function(el) {
+                    if (el) el.style.display = visible ? '' : 'none';
+                });
+                // إخفاء جملة "اضغط على إحداها"
+                try {
+                    const iconsParent = icons && icons.previousElementSibling;
+                    if (iconsParent && iconsParent.tagName === 'P') {
+                        iconsParent.style.display = visible ? '' : 'none';
+                    }
+                } catch (e) {}
+                if (subtitle) subtitle.style.display = visible ? '' : 'none';
+            }
             function setSlidesMode(mode) {
                 isViewerMode = mode === 'viewer';
                 if (creatorBox) creatorBox.style.display = isViewerMode ? 'none' : 'block';
                 if (viewerActions) viewerActions.style.display = isViewerMode ? 'block' : 'none';
                 if (titleEl) titleEl.textContent = isViewerMode ? '🎞️ مشاهدة العرض' : '🎞️ عرض تقديمي';
+                // للزائر: واجهة العرض فقط مثل الصورة
+                setHomeChromeVisible(!isViewerMode);
+                if (isViewerMode && statusEl) {
+                    statusEl.style.display = 'none';
+                }
             }
             setSlidesMode('creator');
             let playing = false;
@@ -3747,7 +3883,7 @@
                     if (player) player.style.display = 'flex';
                     showSlide(0);
                     startPlay();
-                    setStatus('عرض مشارك', false);
+                    if (statusEl) statusEl.style.display = 'none';
                     try { panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch (e) {}
                 } catch (e) {}
             }
@@ -3773,10 +3909,13 @@
                 tryBtn.addEventListener('click', function() {
                     resetViewerSession();
                     setSlidesMode('creator');
+                    // إظهار أدوات الإنشاء داخل اللوحة
+                    const panel = document.getElementById('homeSlidesPanel');
+                    if (panel) panel.style.display = 'block';
                     setStatus('ابدأ برفع صورك لإنشاء عرض جديد.', false);
                 });
             }
-            // إغلاق اللوحة يزيل #slides من الرابط حتى لا يظهر العرض تلقائيًا لاحقًا
+            // إغلاق اللوحة يزيل #slides من الرابط ويعيد الرئيسية
             const slidesPanelEl = document.getElementById('homeSlidesPanel');
             if (slidesPanelEl) {
                 const closeBtn = slidesPanelEl.querySelector('.home-panel-close');
@@ -3784,6 +3923,7 @@
                     closeBtn.addEventListener('click', function() {
                         resetViewerSession();
                         setSlidesMode('creator');
+                        if (slidesPanelEl) slidesPanelEl.style.display = 'none';
                     });
                 }
             }
@@ -3935,6 +4075,445 @@
                             setStatus('تعذر إنشاء PDF.', true);
                         });
                     });
+                });
+            }
+        })();
+
+        // أداة معلومات الصورة
+        (function setupHomeInfoTool() {
+            const input = document.getElementById('homeInfoInput');
+            const pickBtn = document.getElementById('homeInfoPickBtn');
+            const unitSel = document.getElementById('homeInfoUnit');
+            const previewWrap = document.getElementById('homeInfoPreviewWrap');
+            const previewImg = document.getElementById('homeInfoPreview');
+            const resultBox = document.getElementById('homeInfoResult');
+            const statusEl = document.getElementById('homeInfoStatus');
+            const copyBtn = document.getElementById('homeInfoCopyBtn');
+            if (!input) return;
+
+            const ALLOWED = ['image/jpeg', 'image/png', 'image/webp', 'image/gif', 'image/bmp'];
+            let meta = null; // {name,type,size,width,height,url}
+
+            function setStatus(msg, isError) {
+                if (!statusEl) return;
+                statusEl.style.display = 'block';
+                statusEl.textContent = msg;
+                statusEl.style.color = isError ? '#be123c' : '#047857';
+            }
+            function formatBytes(n) {
+                if (n < 1024) return n + ' بايت';
+                if (n < 1024 * 1024) return (n / 1024).toFixed(1) + ' ك.ب';
+                return (n / (1024 * 1024)).toFixed(2) + ' م.ب';
+            }
+            function gcd(a, b) {
+                a = Math.abs(a); b = Math.abs(b);
+                while (b) { const t = b; b = a % b; a = t; }
+                return a || 1;
+            }
+            function aspectLabel(w, h) {
+                if (!w || !h) return '—';
+                const g = gcd(w, h);
+                return (w / g) + ':' + (h / g);
+            }
+            function formatName(type) {
+                if (!type) return 'غير معروف';
+                if (type.indexOf('jpeg') !== -1 || type.indexOf('jpg') !== -1) return 'JPEG';
+                if (type.indexOf('png') !== -1) return 'PNG';
+                if (type.indexOf('webp') !== -1) return 'WEBP';
+                if (type.indexOf('gif') !== -1) return 'GIF';
+                if (type.indexOf('bmp') !== -1) return 'BMP';
+                return type.replace('image/', '').toUpperCase();
+            }
+            function toUnit(px, unit) {
+                // 1 inch = 2.54 cm
+                if (unit === 'px') return { w: px.w, h: px.h, label: 'بكسل' };
+                if (unit === 'cm72') return { w: (px.w / 72) * 2.54, h: (px.h / 72) * 2.54, label: 'سم (@72 DPI)' };
+                if (unit === 'cm300') return { w: (px.w / 300) * 2.54, h: (px.h / 300) * 2.54, label: 'سم (@300 DPI)' };
+                if (unit === 'in72') return { w: px.w / 72, h: px.h / 72, label: 'إنش (@72 DPI)' };
+                if (unit === 'in300') return { w: px.w / 300, h: px.h / 300, label: 'إنش (@300 DPI)' };
+                return { w: px.w, h: px.h, label: 'بكسل' };
+            }
+            function renderResult() {
+                if (!meta) return;
+                const unit = (unitSel && unitSel.value) || 'px';
+                const dims = toUnit({ w: meta.width, h: meta.height }, unit);
+                const round = function(n) {
+                    return unit === 'px' ? String(Math.round(n)) : n.toFixed(2);
+                };
+                document.getElementById('homeInfoName').textContent = meta.name || '—';
+                document.getElementById('homeInfoFormat').textContent = formatName(meta.type);
+                document.getElementById('homeInfoSize').textContent = formatBytes(meta.size);
+                document.getElementById('homeInfoRatio').textContent = aspectLabel(meta.width, meta.height);
+                document.getElementById('homeInfoDims').textContent = round(dims.w) + ' × ' + round(dims.h) + ' ' + dims.label;
+                document.getElementById('homeInfoPx').textContent = meta.width + ' × ' + meta.height + ' بكسل';
+                if (resultBox) resultBox.style.display = 'block';
+            }
+            function isAllowed(file) {
+                if (!file) return false;
+                if (ALLOWED.indexOf(file.type) === -1) return false;
+                const n = String(file.name || '').toLowerCase();
+                return /\.(jpe?g|png|webp|gif|bmp)$/.test(n) || ALLOWED.indexOf(file.type) !== -1;
+            }
+
+            if (pickBtn) pickBtn.addEventListener('click', function() { input.click(); });
+            if (unitSel) unitSel.addEventListener('change', renderResult);
+            input.addEventListener('change', function() {
+                const file = input.files && input.files[0];
+                input.value = '';
+                if (!file) return;
+                if (!isAllowed(file)) {
+                    setStatus('يُسمح بصور JPG و PNG و WEBP و GIF و BMP فقط.', true);
+                    return;
+                }
+                if (file.size > 25 * 1024 * 1024) {
+                    setStatus('الملف كبير جدًا (الحد 25 م.ب).', true);
+                    return;
+                }
+                validateImageMagicBytes(file, function(ok) {
+                    if (!ok) {
+                        setStatus('الملف ليس صورة صالحة.', true);
+                        return;
+                    }
+                    const url = URL.createObjectURL(file);
+                    const im = new Image();
+                    im.onload = function() {
+                        if (meta && meta.url) try { URL.revokeObjectURL(meta.url); } catch (e) {}
+                        meta = {
+                            name: sanitizeInput(file.name || 'صورة').slice(0, 120),
+                            type: file.type,
+                            size: file.size,
+                            width: im.naturalWidth || im.width,
+                            height: im.naturalHeight || im.height,
+                            url: url
+                        };
+                        if (previewImg) previewImg.src = url;
+                        if (previewWrap) previewWrap.style.display = 'block';
+                        renderResult();
+                        setStatus('تم تحليل الصورة ✓', false);
+                    };
+                    im.onerror = function() {
+                        URL.revokeObjectURL(url);
+                        setStatus('تعذر قراءة أبعاد الصورة.', true);
+                    };
+                    im.src = url;
+                });
+            });
+            if (copyBtn) {
+                copyBtn.addEventListener('click', function() {
+                    if (!meta) return;
+                    const unit = (unitSel && unitSel.value) || 'px';
+                    const dims = toUnit({ w: meta.width, h: meta.height }, unit);
+                    const round = function(n) { return unit === 'px' ? String(Math.round(n)) : n.toFixed(2); };
+                    const text = [
+                        'الاسم: ' + (meta.name || '—'),
+                        'الصيغة: ' + formatName(meta.type),
+                        'الحجم: ' + formatBytes(meta.size),
+                        'النسبة: ' + aspectLabel(meta.width, meta.height),
+                        'الأبعاد: ' + round(dims.w) + ' × ' + round(dims.h) + ' ' + dims.label,
+                        'بالبكسل: ' + meta.width + ' × ' + meta.height
+                    ].join('\n');
+                    if (navigator.clipboard && navigator.clipboard.writeText) {
+                        navigator.clipboard.writeText(text).then(function() {
+                            setStatus('تم نسخ المعلومات ✓', false);
+                        }).catch(function() {
+                            setStatus('تعذر النسخ.', true);
+                        });
+                    } else {
+                        setStatus('النسخ غير متاح في هذا المتصفح.', true);
+                    }
+                });
+            }
+        })();
+
+        // إزالة الخلفية + ممحاة يدوية
+        (function setupHomeBgTool() {
+            const input = document.getElementById('homeBgInput');
+            const pickBtn = document.getElementById('homeBgPickBtn');
+            const progressBox = document.getElementById('homeBgProgress');
+            const progressBar = document.getElementById('homeBgProgressBar');
+            const progressText = document.getElementById('homeBgProgressText');
+            const canvasWrap = document.getElementById('homeBgCanvasWrap');
+            const canvas = document.getElementById('homeBgCanvas');
+            const tools = document.getElementById('homeBgTools');
+            const eraserBtn = document.getElementById('homeBgEraserBtn');
+            const brushOffBtn = document.getElementById('homeBgBrushOffBtn');
+            const brushRange = document.getElementById('homeBgBrushRange');
+            const brushVal = document.getElementById('homeBgBrushVal');
+            const downloadBtn = document.getElementById('homeBgDownloadBtn');
+            const resetBtn = document.getElementById('homeBgResetBtn');
+            const statusEl = document.getElementById('homeBgStatus');
+            if (!input || !canvas) return;
+
+            const ctx = canvas.getContext('2d', { willReadFrequently: true });
+            const ALLOWED = ['image/jpeg', 'image/png', 'image/webp'];
+            let removeBackgroundFn = null;
+            let loadingLib = false;
+            let processing = false;
+            let eraserOn = false;
+            let drawing = false;
+            let brushSize = 24;
+            let bgColor = 'transparent';
+            let hasResult = false;
+
+            function setStatus(msg, isError) {
+                if (!statusEl) return;
+                statusEl.style.display = 'block';
+                statusEl.textContent = msg;
+                statusEl.style.color = isError ? '#be123c' : '#047857';
+            }
+            function setProgress(pct) {
+                if (progressBar) progressBar.style.width = pct + '%';
+                if (progressText) progressText.textContent = pct + '%';
+            }
+            function isAllowed(file) {
+                if (!file) return false;
+                if (ALLOWED.indexOf(file.type) === -1) return false;
+                const n = String(file.name || '').toLowerCase();
+                return n.endsWith('.jpg') || n.endsWith('.jpeg') || n.endsWith('.png') || n.endsWith('.webp');
+            }
+            function loadLib() {
+                if (removeBackgroundFn) return Promise.resolve(removeBackgroundFn);
+                if (loadingLib) {
+                    return new Promise(function(resolve, reject) {
+                        const t = setInterval(function() {
+                            if (removeBackgroundFn) { clearInterval(t); resolve(removeBackgroundFn); }
+                        }, 200);
+                        setTimeout(function() { clearInterval(t); if (!removeBackgroundFn) reject(new Error('timeout')); }, 120000);
+                    });
+                }
+                loadingLib = true;
+                setStatus('جاري تحميل نموذج الذكاء الاصطناعي...', false);
+                return import('https://cdn.jsdelivr.net/npm/@imgly/background-removal@1.5.5/+esm')
+                    .then(function(mod) {
+                        removeBackgroundFn = mod.removeBackground || (mod.default && mod.default.removeBackground);
+                        if (!removeBackgroundFn) throw new Error('المكتبة غير متاحة');
+                        loadingLib = false;
+                        return removeBackgroundFn;
+                    })
+                    .catch(function(err) {
+                        loadingLib = false;
+                        throw err;
+                    });
+            }
+            function canvasPos(e) {
+                const rect = canvas.getBoundingClientRect();
+                const scaleX = canvas.width / rect.width;
+                const scaleY = canvas.height / rect.height;
+                const src = (e.touches && e.touches[0]) ? e.touches[0] : e;
+                return {
+                    x: (src.clientX - rect.left) * scaleX,
+                    y: (src.clientY - rect.top) * scaleY
+                };
+            }
+            function eraseAt(x, y) {
+                ctx.save();
+                ctx.globalCompositeOperation = 'destination-out';
+                ctx.beginPath();
+                ctx.arc(x, y, brushSize / 2, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+            }
+            function putImageOnCanvas(img) {
+                const maxW = 1200;
+                let w = img.naturalWidth || img.width;
+                let h = img.naturalHeight || img.height;
+                if (w > maxW) {
+                    const s = maxW / w;
+                    w = Math.round(w * s);
+                    h = Math.round(h * s);
+                }
+                canvas.width = w;
+                canvas.height = h;
+                ctx.clearRect(0, 0, w, h);
+                ctx.drawImage(img, 0, 0, w, h);
+                hasResult = true;
+                if (canvasWrap) canvasWrap.style.display = 'block';
+                if (tools) tools.style.display = 'block';
+                applyPreviewBg(bgColor);
+            }
+            function resetUi() {
+                hasResult = false;
+                eraserOn = false;
+                drawing = false;
+                if (canvasWrap) canvasWrap.style.display = 'none';
+                if (tools) tools.style.display = 'none';
+                if (progressBox) progressBox.style.display = 'none';
+                setProgress(0);
+                ctx && ctx.clearRect(0, 0, canvas.width, canvas.height);
+                canvas.width = 0;
+                canvas.height = 0;
+            }
+
+            if (pickBtn) pickBtn.addEventListener('click', function() { input.click(); });
+            input.addEventListener('change', function() {
+                const file = input.files && input.files[0];
+                input.value = '';
+                if (!file || processing) return;
+                if (!isAllowed(file)) {
+                    setStatus('يُسمح بصور JPG و PNG و WEBP فقط.', true);
+                    return;
+                }
+                if (file.size > 12 * 1024 * 1024) {
+                    setStatus('الحجم كبير. الحد 12 ميجابايت.', true);
+                    return;
+                }
+                validateImageMagicBytes(file, function(ok) {
+                    if (!ok) {
+                        setStatus('الملف ليس صورة صالحة.', true);
+                        return;
+                    }
+                    processing = true;
+                    resetUi();
+                    if (progressBox) progressBox.style.display = 'block';
+                    setProgress(5);
+                    setStatus('جاري التحضير...', false);
+
+                    loadLib().then(function(fn) {
+                        setProgress(10);
+                        setStatus('جاري إزالة الخلفية...', false);
+                        return fn(file, {
+                            model: 'isnet',
+                            progress: function(key, current, total) {
+                                if (total > 0) {
+                                    const pct = Math.max(10, Math.min(99, Math.round((current / total) * 100)));
+                                    setProgress(pct);
+                                }
+                            }
+                        });
+                    }).then(function(blob) {
+                        return new Promise(function(resolve, reject) {
+                            const url = URL.createObjectURL(blob);
+                            const im = new Image();
+                            im.onload = function() {
+                                putImageOnCanvas(im);
+                                URL.revokeObjectURL(url);
+                                resolve();
+                            };
+                            im.onerror = function() {
+                                URL.revokeObjectURL(url);
+                                reject(new Error('تعذر عرض النتيجة'));
+                            };
+                            im.src = url;
+                        });
+                    }).then(function() {
+                        setProgress(100);
+                        if (progressBox) progressBox.style.display = 'none';
+                        setStatus('تمت إزالة الخلفية ✓ — يمكنك استخدام الممحاة للتنظيف.', false);
+                    }).catch(function(err) {
+                        if (progressBox) progressBox.style.display = 'none';
+                        setStatus('تعذر إكمال العملية. تحقق من الاتصال وحاول مجددًا.', true);
+                        console.error(err);
+                    }).finally(function() {
+                        processing = false;
+                    });
+                });
+            });
+
+            if (eraserBtn) {
+                eraserBtn.addEventListener('click', function() {
+                    eraserOn = true;
+                    eraserBtn.classList.add('active');
+                    setStatus('الممحاة مفعّلة — امسح البقايا بإصبعك أو الماوس.', false);
+                });
+            }
+            if (brushOffBtn) {
+                brushOffBtn.addEventListener('click', function() {
+                    eraserOn = false;
+                    drawing = false;
+                    if (eraserBtn) eraserBtn.classList.remove('active');
+                    setStatus('تم إيقاف الممحاة.', false);
+                });
+            }
+            if (brushRange) {
+                brushRange.addEventListener('input', function() {
+                    brushSize = parseInt(brushRange.value, 10) || 24;
+                    if (brushVal) brushVal.textContent = String(brushSize);
+                });
+            }
+
+            function onDown(e) {
+                if (!eraserOn || !hasResult) return;
+                e.preventDefault();
+                drawing = true;
+                const p = canvasPos(e);
+                eraseAt(p.x, p.y);
+            }
+            function onMove(e) {
+                if (!drawing || !eraserOn) return;
+                e.preventDefault();
+                const p = canvasPos(e);
+                eraseAt(p.x, p.y);
+            }
+            function onUp() { drawing = false; }
+            canvas.addEventListener('mousedown', onDown);
+            canvas.addEventListener('mousemove', onMove);
+            window.addEventListener('mouseup', onUp);
+            canvas.addEventListener('touchstart', onDown, { passive: false });
+            canvas.addEventListener('touchmove', onMove, { passive: false });
+            window.addEventListener('touchend', onUp);
+
+            const CHECKER_BG = 'linear-gradient(45deg,#e2e8f0 25%,transparent 25%),linear-gradient(-45deg,#e2e8f0 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#e2e8f0 75%),linear-gradient(-45deg,transparent 75%,#e2e8f0 75%)';
+            function applyPreviewBg(color) {
+                if (!canvasWrap) return;
+                if (!color || color === 'transparent') {
+                    canvasWrap.style.backgroundColor = '#f8fafc';
+                    canvasWrap.style.backgroundImage = CHECKER_BG;
+                    canvasWrap.style.backgroundSize = '16px 16px';
+                    canvasWrap.style.backgroundPosition = '0 0,0 8px,8px -8px,-8px 0';
+                } else {
+                    canvasWrap.style.backgroundImage = 'none';
+                    canvasWrap.style.backgroundColor = color;
+                }
+            }
+            document.querySelectorAll('.home-bg-color').forEach(function(btn) {
+                btn.addEventListener('click', function() {
+                    document.querySelectorAll('.home-bg-color').forEach(function(b) { b.classList.remove('active'); });
+                    btn.classList.add('active');
+                    bgColor = btn.getAttribute('data-bg') || 'transparent';
+                    applyPreviewBg(bgColor);
+                    setStatus(bgColor === 'transparent' ? 'الخلفية: شفافة' : ('الخلفية: ' + bgColor), false);
+                });
+            });
+
+            if (downloadBtn) {
+                downloadBtn.addEventListener('click', function() {
+                    if (!hasResult || !canvas.width) {
+                        setStatus('لا توجد نتيجة للتنزيل. أزل الخلفية أولًا.', true);
+                        return;
+                    }
+                    function saveBlob(blob) {
+                        if (!blob) {
+                            setStatus('تعذر إنشاء الملف.', true);
+                            return;
+                        }
+                        const url = URL.createObjectURL(blob);
+                        const a = document.createElement('a');
+                        a.href = url;
+                        a.download = 'vexlii-bg-' + Date.now() + '.png';
+                        document.body.appendChild(a);
+                        a.click();
+                        document.body.removeChild(a);
+                        setTimeout(function() { URL.revokeObjectURL(url); }, 1500);
+                        setStatus('تم التنزيل ✓', false);
+                    }
+                    if (bgColor === 'transparent') {
+                        canvas.toBlob(saveBlob, 'image/png');
+                        return;
+                    }
+                    const out = document.createElement('canvas');
+                    out.width = canvas.width;
+                    out.height = canvas.height;
+                    const ox = out.getContext('2d');
+                    ox.fillStyle = bgColor;
+                    ox.fillRect(0, 0, out.width, out.height);
+                    ox.drawImage(canvas, 0, 0);
+                    out.toBlob(saveBlob, 'image/png');
+                });
+            }
+            if (resetBtn) {
+                resetBtn.addEventListener('click', function() {
+                    resetUi();
+                    setStatus('اختر صورة جديدة.', false);
                 });
             }
         })();
