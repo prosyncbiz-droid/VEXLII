@@ -1647,8 +1647,16 @@
                     <span>🪄 إزالة الخلفية <span class="new-badge">جديد</span></span>
                     <button type="button" class="home-panel-close" data-close-panel="homeBgPanel" aria-label="إغلاق">×</button>
                 </div>
-                <p style="font-size:0.72rem; color:#64748b; margin-bottom:8px;">إزالة ذكية للخلفية داخل المتصفح. أول مرة قد يستغرق تحميل النموذج دقيقة.</p>
+                <p style="font-size:0.72rem; color:#64748b; margin-bottom:8px;">إزالة ذكية للخلفية داخل المتصفح. أول مرة قد يستغرق تحميل النموذج، ثم تصبح أسرع.</p>
                 <p style="font-size:0.7rem; color:#0369a1; background:#f0f9ff; border:1px solid #bae6fd; border-radius:8px; padding:8px 10px; margin-bottom:10px;">ℹ️ المعالجة على جهازك بعد تحميل النموذج. يمكن استخدام الممحاة لتنظيف البقايا يدويًا.</p>
+                <div class="control-group">
+                    <label>وضع الجودة / السرعة</label>
+                    <select id="homeBgQuality" style="width:100%; padding:8px; border-radius:8px; border:1px solid #e2e8f0;">
+                        <option value="fast">سريع (موصى به للهواتف)</option>
+                        <option value="balanced" selected>متوازن (جودة جيدة)</option>
+                        <option value="quality">جودة أعلى (أبطأ قليلًا)</option>
+                    </select>
+                </div>
                 <input type="file" id="homeBgInput" accept="image/jpeg, image/png, image/webp">
                 <button type="button" class="btn btn-secondary" id="homeBgPickBtn" style="width:100%; margin:0 0 10px 0; font-size:0.82rem;">📤 اختيار صورة</button>
                 <div id="homeBgProgress" style="display:none; margin-bottom:10px;">
@@ -1691,12 +1699,72 @@
                 <p id="homeBgStatus" style="font-size:0.72rem; color:#64748b; margin-top:8px; display:none;"></p>
             </div>
 
+            <!-- لوحة استوديو الرسم الحر -->
+            <div id="homeDrawPanel" class="home-tool-panel" style="display:none;">
+                <div class="home-tool-panel-head">
+                    <span>🎨 استوديو الرسم <span class="new-badge">جديد</span></span>
+                    <button type="button" class="home-panel-close" data-close-panel="homeDrawPanel" aria-label="إغلاق">×</button>
+                </div>
+                <p style="font-size:0.72rem; color:#64748b; margin-bottom:8px;">لوحة بيضاء للرسم الحر: فرشاة، خطاط، بخاخ، تحديد، تعبئة، ممحاة قوية، وقطارة.</p>
+                <div id="homeDrawSetup">
+                    <p style="font-size:0.75rem; font-weight:800; color:#475569; margin:0 0 6px;">اختر مقاس الصفحة</p>
+                    <div class="crop-grid" style="margin-bottom:8px;">
+                        <button type="button" class="btn btn-secondary home-draw-size" data-w="800" data-h="800" style="margin:0; font-size:0.75rem;">مربع 800</button>
+                        <button type="button" class="btn btn-secondary home-draw-size" data-w="1080" data-h="1080" style="margin:0; font-size:0.75rem;">مربع 1080</button>
+                        <button type="button" class="btn btn-secondary home-draw-size" data-w="1080" data-h="1920" style="margin:0; font-size:0.75rem;">ستوري</button>
+                        <button type="button" class="btn btn-secondary home-draw-size" data-w="1920" data-h="1080" style="margin:0; font-size:0.75rem;">أفقي</button>
+                        <button type="button" class="btn btn-secondary home-draw-size" data-w="1240" data-h="1754" style="margin:0; font-size:0.75rem;">A4</button>
+                    </div>
+                    <div style="display:flex; gap:8px; margin-bottom:8px;">
+                        <input type="number" id="homeDrawW" value="800" min="100" max="4000" style="flex:1; padding:8px; border-radius:8px; border:1px solid #e2e8f0;" placeholder="عرض">
+                        <input type="number" id="homeDrawH" value="800" min="100" max="4000" style="flex:1; padding:8px; border-radius:8px; border:1px solid #e2e8f0;" placeholder="ارتفاع">
+                    </div>
+                    <button type="button" class="btn btn-success" id="homeDrawStartBtn" style="width:100%; margin:0;">بدء الرسم</button>
+                </div>
+                <div id="homeDrawStudio" style="display:none;">
+                    <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:8px;">
+                        <button type="button" class="btn btn-secondary home-draw-tool active" data-tool="brush" style="margin:0; font-size:0.72rem; flex:1;">فرشاة</button>
+                        <button type="button" class="btn btn-secondary home-draw-tool" data-tool="calligraphy" style="margin:0; font-size:0.72rem; flex:1;">خطاط</button>
+                        <button type="button" class="btn btn-secondary home-draw-tool" data-tool="spray" style="margin:0; font-size:0.72rem; flex:1;">بخاخ</button>
+                        <button type="button" class="btn btn-secondary home-draw-tool" data-tool="highlighter" style="margin:0; font-size:0.72rem; flex:1;">تحديد</button>
+                        <button type="button" class="btn btn-secondary home-draw-tool" data-tool="fill" style="margin:0; font-size:0.72rem; flex:1;">تعبئة</button>
+                        <button type="button" class="btn btn-secondary home-draw-tool" data-tool="eraser" style="margin:0; font-size:0.72rem; flex:1;">ممحاة</button>
+                        <button type="button" class="btn btn-secondary home-draw-tool" data-tool="eyedropper" style="margin:0; font-size:0.72rem; flex:1;">قطارة</button>
+                    </div>
+                    <div class="control-group">
+                        <label>الحجم: <span id="homeDrawSizeVal">12</span>px</label>
+                        <input type="range" id="homeDrawSize" min="1" max="100" value="12">
+                    </div>
+                    <div class="control-group">
+                        <label>الشفافية: <span id="homeDrawOpacityVal">100</span>%</label>
+                        <input type="range" id="homeDrawOpacity" min="5" max="100" value="100">
+                    </div>
+                    <div style="display:flex; align-items:center; gap:8px; margin-bottom:8px; flex-wrap:wrap;">
+                        <label style="font-size:0.75rem; font-weight:800; color:#475569;">اللون</label>
+                        <input type="color" id="homeDrawColor" value="#7c3aed" style="width:40px; height:32px; border:none; padding:0;">
+                        <div id="homeDrawPalette" style="display:flex; flex-wrap:wrap; gap:4px;"></div>
+                    </div>
+                    <div style="background:#e2e8f0; border-radius:12px; padding:8px; margin-bottom:8px; overflow:auto; max-height:360px; text-align:center; touch-action:none;">
+                        <canvas id="homeDrawCanvas" width="800" height="800" style="max-width:100%; background:#fff; border-radius:8px; cursor:crosshair; touch-action:none;"></canvas>
+                    </div>
+                    <div style="display:flex; flex-wrap:wrap; gap:6px;">
+                        <button type="button" class="btn btn-secondary" id="homeDrawUndo" style="margin:0; flex:1;">↩ تراجع</button>
+                        <button type="button" class="btn btn-secondary" id="homeDrawRedo" style="margin:0; flex:1;">↪ إعادة</button>
+                        <button type="button" class="btn btn-secondary" id="homeDrawClear" style="margin:0; flex:1; background:#fee2e2; color:#dc2626;">مسح</button>
+                        <button type="button" class="btn btn-success" id="homeDrawDownload" style="margin:0; flex:1;">⬇️ PNG</button>
+                        <button type="button" class="btn btn-secondary" id="homeDrawNewPage" style="margin:0; flex:1;">صفحة جديدة</button>
+                    </div>
+                    <p id="homeDrawStatus" style="font-size:0.72rem; color:#64748b; margin-top:8px; display:none;"></p>
+                </div>
+            </div>
+
             <!-- شريط اختصارات هادئ أسفل الصفحة -->
             <p style="text-align:center; font-size:0.75rem; color:#94a3b8; font-weight:700; margin:14px 0 6px;">اضغط على إحداها للبدء</p>
             <div class="decorative-tags" id="homeQuickIcons" aria-label="اختصارات سريعة" style="margin-top:6px; padding-top:10px;">
                 <button type="button" class="tag-pill-btn" data-home-action="design">تصميم</button>
                 <button type="button" class="tag-pill-btn" data-home-action="photo">اختيار صور</button>
                 <button type="button" class="tag-pill-btn" data-home-action="edit">تعديل</button>
+                <button type="button" class="tag-pill-btn" data-home-action="draw">رسم</button>
                 <button type="button" class="tag-pill-btn" data-home-action="compress">ضغط</button>
                 <button type="button" class="tag-pill-btn" data-home-action="info">معلومات</button>
                 <button type="button" class="tag-pill-btn" data-home-action="bg">خلفية</button>
@@ -2156,7 +2224,7 @@
             </div>
             <div class="control-group">
                 <label>سمك الفرشاة: <span id="brushSizeVal">8</span>px</label>
-                <input type="range" id="brushSizeRange" min="2" max="40" value="8">
+                <input type="range" id="brushSizeRange" min="2" max="80" value="8">
             </div>
             <div style="display:flex; gap:8px; margin-bottom:8px;">
                 <button class="btn btn-secondary" id="brushModeBtn" style="margin:0; padding:8px; font-size:0.78rem; flex:1;">🖌️ فرشاة</button>
@@ -2940,6 +3008,7 @@
             const docPanel = document.getElementById('homeDocPanel');
             const infoPanel = document.getElementById('homeInfoPanel');
             const bgPanel = document.getElementById('homeBgPanel');
+            const drawPanel = document.getElementById('homeDrawPanel');
             if (!wrap) return;
 
             function setActive(action) {
@@ -2948,7 +3017,7 @@
                 });
             }
             function hidePanels() {
-                [linkPanel, qrPanel, compressPanel, repeatPanel, blurPanel, colorPanel, slidesPanel, docPanel, infoPanel, bgPanel].forEach(function(p) {
+                [linkPanel, qrPanel, compressPanel, repeatPanel, blurPanel, colorPanel, slidesPanel, docPanel, infoPanel, bgPanel, drawPanel].forEach(function(p) {
                     if (p) p.style.display = 'none';
                 });
                 setActive('');
@@ -2995,6 +3064,8 @@
                     showPanel(infoPanel, 'info');
                 } else if (action === 'bg') {
                     showPanel(bgPanel, 'bg');
+                } else if (action === 'draw') {
+                    showPanel(drawPanel, 'draw');
                 }
             });
 
@@ -4225,6 +4296,311 @@
             }
         })();
 
+        // استوديو الرسم الحر (من الرئيسية)
+        (function setupHomeDrawStudio() {
+            const setupBox = document.getElementById('homeDrawSetup');
+            const studioBox = document.getElementById('homeDrawStudio');
+            const canvas = document.getElementById('homeDrawCanvas');
+            const startBtn = document.getElementById('homeDrawStartBtn');
+            const sizeRange = document.getElementById('homeDrawSize');
+            const sizeVal = document.getElementById('homeDrawSizeVal');
+            const opacityRange = document.getElementById('homeDrawOpacity');
+            const opacityVal = document.getElementById('homeDrawOpacityVal');
+            const colorInput = document.getElementById('homeDrawColor');
+            const paletteEl = document.getElementById('homeDrawPalette');
+            const statusEl = document.getElementById('homeDrawStatus');
+            if (!canvas || !startBtn) return;
+            const ctx = canvas.getContext('2d', { willReadFrequently: true });
+
+            const state = {
+                tool: 'brush',
+                color: '#7c3aed',
+                size: 12,
+                opacity: 1,
+                drawing: false,
+                lastX: 0,
+                lastY: 0,
+                lastTime: 0,
+                lastVelocity: 0,
+                history: [],
+                step: -1
+            };
+            const palette = ['#000000', '#ffffff', '#ef4444', '#f97316', '#eab308', '#22c55e', '#0ea5e9', '#7c3aed', '#db2777', '#64748b'];
+
+            function setStatus(msg, isError) {
+                if (!statusEl) return;
+                statusEl.style.display = 'block';
+                statusEl.textContent = msg;
+                statusEl.style.color = isError ? '#be123c' : '#047857';
+            }
+            function fillWhite() {
+                ctx.save();
+                ctx.globalAlpha = 1;
+                ctx.globalCompositeOperation = 'source-over';
+                ctx.fillStyle = '#ffffff';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+                ctx.restore();
+            }
+            function saveHistory() {
+                state.step++;
+                if (state.step < state.history.length) state.history.length = state.step;
+                if (state.history.length >= 25) {
+                    state.history.shift();
+                    state.step--;
+                }
+                state.history.push(ctx.getImageData(0, 0, canvas.width, canvas.height));
+            }
+            function undo() {
+                if (state.step > 0) {
+                    state.step--;
+                    ctx.putImageData(state.history[state.step], 0, 0);
+                }
+            }
+            function redo() {
+                if (state.step < state.history.length - 1) {
+                    state.step++;
+                    ctx.putImageData(state.history[state.step], 0, 0);
+                }
+            }
+            function initCanvas(w, h) {
+                w = Math.max(100, Math.min(4000, w || 800));
+                h = Math.max(100, Math.min(4000, h || 800));
+                canvas.width = w;
+                canvas.height = h;
+                state.history = [];
+                state.step = -1;
+                fillWhite();
+                saveHistory();
+                if (setupBox) setupBox.style.display = 'none';
+                if (studioBox) studioBox.style.display = 'block';
+                setStatus('لوحة ' + w + '×' + h + ' جاهزة — ابدأ الرسم', false);
+            }
+            function coords(e) {
+                const rect = canvas.getBoundingClientRect();
+                const sx = canvas.width / rect.width;
+                const sy = canvas.height / rect.height;
+                const src = (e.touches && e.touches[0]) ? e.touches[0] : e;
+                return { x: (src.clientX - rect.left) * sx, y: (src.clientY - rect.top) * sy };
+            }
+            function pickColor(x, y) {
+                x = Math.floor(x); y = Math.floor(y);
+                if (x < 0 || y < 0 || x >= canvas.width || y >= canvas.height) return;
+                const p = ctx.getImageData(x, y, 1, 1).data;
+                const hex = '#' + ((1 << 24) + (p[0] << 16) + (p[1] << 8) + p[2]).toString(16).slice(1);
+                state.color = hex;
+                if (colorInput) colorInput.value = hex;
+                state.tool = 'brush';
+                document.querySelectorAll('.home-draw-tool').forEach(function(b) {
+                    b.classList.toggle('active', b.getAttribute('data-tool') === 'brush');
+                });
+                setStatus('تم التقاط اللون ' + hex, false);
+            }
+            function floodFill(sx, sy, fillHex) {
+                sx = Math.floor(sx); sy = Math.floor(sy);
+                if (sx < 0 || sy < 0 || sx >= canvas.width || sy >= canvas.height) return;
+                const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+                const data = imageData.data;
+                const w = canvas.width, h = canvas.height;
+                const fr = parseInt(fillHex.slice(1, 3), 16);
+                const fg = parseInt(fillHex.slice(3, 5), 16);
+                const fb = parseInt(fillHex.slice(5, 7), 16);
+                const pos0 = (sy * w + sx) * 4;
+                const sr = data[pos0], sg = data[pos0 + 1], sb = data[pos0 + 2];
+                if (Math.abs(sr - fr) < 5 && Math.abs(sg - fg) < 5 && Math.abs(sb - fb) < 5) return;
+                const tol = 35;
+                const visited = new Uint8Array(w * h);
+                const stack = [[sx, sy]];
+                function match(pos) {
+                    return Math.abs(data[pos] - sr) <= tol && Math.abs(data[pos + 1] - sg) <= tol && Math.abs(data[pos + 2] - sb) <= tol;
+                }
+                while (stack.length) {
+                    const cur = stack.pop();
+                    const x = cur[0], y = cur[1];
+                    const idx = y * w + x;
+                    if (visited[idx]) continue;
+                    const pos = idx * 4;
+                    if (!match(pos)) continue;
+                    visited[idx] = 1;
+                    data[pos] = fr; data[pos + 1] = fg; data[pos + 2] = fb; data[pos + 3] = 255;
+                    if (x > 0) stack.push([x - 1, y]);
+                    if (x < w - 1) stack.push([x + 1, y]);
+                    if (y > 0) stack.push([x, y - 1]);
+                    if (y < h - 1) stack.push([x, y + 1]);
+                }
+                ctx.putImageData(imageData, 0, 0);
+            }
+            function startDraw(e) {
+                e.preventDefault();
+                const p = coords(e);
+                if (state.tool === 'eyedropper') { pickColor(p.x, p.y); return; }
+                if (state.tool === 'fill') { floodFill(p.x, p.y, state.color); saveHistory(); return; }
+                state.drawing = true;
+                state.lastX = p.x; state.lastY = p.y;
+                state.lastTime = Date.now();
+                state.lastVelocity = 0;
+                drawMove(e);
+            }
+            function drawMove(e) {
+                if (!state.drawing) return;
+                e.preventDefault();
+                const p = coords(e);
+                ctx.save();
+                ctx.lineCap = 'round';
+                ctx.lineJoin = 'round';
+                if (state.tool === 'brush') {
+                    ctx.globalAlpha = state.opacity;
+                    ctx.strokeStyle = state.color;
+                    ctx.lineWidth = state.size;
+                    ctx.beginPath();
+                    ctx.moveTo(state.lastX, state.lastY);
+                    ctx.lineTo(p.x, p.y);
+                    ctx.stroke();
+                } else if (state.tool === 'eraser') {
+                    // ممحاة قوية: رسم أبيض معتم يغطي بالكامل
+                    ctx.globalAlpha = 1;
+                    ctx.strokeStyle = '#ffffff';
+                    ctx.lineWidth = Math.max(state.size, 8);
+                    ctx.beginPath();
+                    ctx.moveTo(state.lastX, state.lastY);
+                    ctx.lineTo(p.x, p.y);
+                    ctx.stroke();
+                } else if (state.tool === 'highlighter') {
+                    ctx.globalAlpha = state.opacity * 0.25;
+                    ctx.strokeStyle = state.color;
+                    ctx.lineWidth = state.size * 1.5;
+                    ctx.lineCap = 'square';
+                    ctx.beginPath();
+                    ctx.moveTo(state.lastX, state.lastY);
+                    ctx.lineTo(p.x, p.y);
+                    ctx.stroke();
+                } else if (state.tool === 'calligraphy') {
+                    const now = Date.now();
+                    const dt = Math.max(now - state.lastTime, 1);
+                    const dist = Math.hypot(p.x - state.lastX, p.y - state.lastY);
+                    const velocity = dist / dt;
+                    const smooth = state.lastVelocity * 0.7 + velocity * 0.3;
+                    const dynamicW = Math.max(state.size * 0.25, state.size - smooth * (state.size * 0.35));
+                    ctx.globalAlpha = state.opacity;
+                    ctx.strokeStyle = state.color;
+                    ctx.lineWidth = dynamicW;
+                    ctx.beginPath();
+                    ctx.moveTo(state.lastX, state.lastY);
+                    ctx.lineTo(p.x, p.y);
+                    ctx.stroke();
+                    state.lastTime = now;
+                    state.lastVelocity = smooth;
+                } else if (state.tool === 'spray') {
+                    ctx.globalAlpha = state.opacity * 0.6;
+                    ctx.fillStyle = state.color;
+                    const density = Math.floor(state.size * 2.5);
+                    const radius = state.size;
+                    for (let i = 0; i < density; i++) {
+                        const angle = Math.random() * Math.PI * 2;
+                        const r = Math.random() * radius;
+                        ctx.fillRect(p.x + Math.cos(angle) * r, p.y + Math.sin(angle) * r, 1.5, 1.5);
+                    }
+                }
+                ctx.restore();
+                state.lastX = p.x;
+                state.lastY = p.y;
+            }
+            function stopDraw() {
+                if (state.drawing) {
+                    state.drawing = false;
+                    saveHistory();
+                }
+            }
+
+            // واجهة
+            if (paletteEl) {
+                palette.forEach(function(c) {
+                    const b = document.createElement('button');
+                    b.type = 'button';
+                    b.style.cssText = 'width:22px;height:22px;border-radius:6px;border:1px solid #cbd5e1;background:' + c + ';padding:0;cursor:pointer;';
+                    b.addEventListener('click', function() {
+                        state.color = c;
+                        if (colorInput) colorInput.value = c;
+                        if (state.tool === 'eraser') {
+                            state.tool = 'brush';
+                            document.querySelectorAll('.home-draw-tool').forEach(function(t) {
+                                t.classList.toggle('active', t.getAttribute('data-tool') === 'brush');
+                            });
+                        }
+                    });
+                    paletteEl.appendChild(b);
+                });
+            }
+            document.querySelectorAll('.home-draw-size').forEach(function(btn) {
+                btn.addEventListener('click', function() {
+                    const w = parseInt(btn.getAttribute('data-w'), 10);
+                    const h = parseInt(btn.getAttribute('data-h'), 10);
+                    const wi = document.getElementById('homeDrawW');
+                    const hi = document.getElementById('homeDrawH');
+                    if (wi) wi.value = w;
+                    if (hi) hi.value = h;
+                });
+            });
+            startBtn.addEventListener('click', function() {
+                const w = parseInt((document.getElementById('homeDrawW') || {}).value, 10) || 800;
+                const h = parseInt((document.getElementById('homeDrawH') || {}).value, 10) || 800;
+                initCanvas(w, h);
+            });
+            document.querySelectorAll('.home-draw-tool').forEach(function(btn) {
+                btn.addEventListener('click', function() {
+                    document.querySelectorAll('.home-draw-tool').forEach(function(b) { b.classList.remove('active'); });
+                    btn.classList.add('active');
+                    state.tool = btn.getAttribute('data-tool') || 'brush';
+                    canvas.style.cursor = state.tool === 'eyedropper' ? 'copy' : (state.tool === 'fill' ? 'cell' : 'crosshair');
+                });
+            });
+            if (sizeRange) sizeRange.addEventListener('input', function() {
+                state.size = parseInt(sizeRange.value, 10) || 12;
+                if (sizeVal) sizeVal.textContent = String(state.size);
+            });
+            if (opacityRange) opacityRange.addEventListener('input', function() {
+                state.opacity = (parseInt(opacityRange.value, 10) || 100) / 100;
+                if (opacityVal) opacityVal.textContent = String(Math.round(state.opacity * 100));
+            });
+            if (colorInput) colorInput.addEventListener('input', function() {
+                state.color = colorInput.value || '#7c3aed';
+                if (state.tool === 'eraser') {
+                    state.tool = 'brush';
+                    document.querySelectorAll('.home-draw-tool').forEach(function(t) {
+                        t.classList.toggle('active', t.getAttribute('data-tool') === 'brush');
+                    });
+                }
+            });
+            canvas.addEventListener('mousedown', startDraw);
+            canvas.addEventListener('mousemove', drawMove);
+            window.addEventListener('mouseup', stopDraw);
+            canvas.addEventListener('touchstart', startDraw, { passive: false });
+            canvas.addEventListener('touchmove', drawMove, { passive: false });
+            window.addEventListener('touchend', stopDraw);
+            const undoBtn = document.getElementById('homeDrawUndo');
+            const redoBtn = document.getElementById('homeDrawRedo');
+            const clearBtn = document.getElementById('homeDrawClear');
+            const dlBtn = document.getElementById('homeDrawDownload');
+            const newBtn = document.getElementById('homeDrawNewPage');
+            if (undoBtn) undoBtn.addEventListener('click', undo);
+            if (redoBtn) redoBtn.addEventListener('click', redo);
+            if (clearBtn) clearBtn.addEventListener('click', function() {
+                fillWhite();
+                saveHistory();
+                setStatus('تم مسح اللوحة', false);
+            });
+            if (dlBtn) dlBtn.addEventListener('click', function() {
+                const a = document.createElement('a');
+                a.download = 'vexlii-draw-' + Date.now() + '.png';
+                a.href = canvas.toDataURL('image/png');
+                a.click();
+                setStatus('تم تنزيل الرسمة ✓', false);
+            });
+            if (newBtn) newBtn.addEventListener('click', function() {
+                if (studioBox) studioBox.style.display = 'none';
+                if (setupBox) setupBox.style.display = 'block';
+            });
+        })();
+
         // إزالة الخلفية + ممحاة يدوية
         (function setupHomeBgTool() {
             const input = document.getElementById('homeBgInput');
@@ -4242,6 +4618,7 @@
             const downloadBtn = document.getElementById('homeBgDownloadBtn');
             const resetBtn = document.getElementById('homeBgResetBtn');
             const statusEl = document.getElementById('homeBgStatus');
+            const qualitySel = document.getElementById('homeBgQuality');
             if (!input || !canvas) return;
 
             const ctx = canvas.getContext('2d', { willReadFrequently: true });
@@ -4261,15 +4638,61 @@
                 statusEl.textContent = msg;
                 statusEl.style.color = isError ? '#be123c' : '#047857';
             }
-            function setProgress(pct) {
+            function setProgress(pct, label) {
                 if (progressBar) progressBar.style.width = pct + '%';
-                if (progressText) progressText.textContent = pct + '%';
+                if (progressText) progressText.textContent = (label ? label + ' — ' : '') + pct + '%';
             }
             function isAllowed(file) {
                 if (!file) return false;
                 if (ALLOWED.indexOf(file.type) === -1) return false;
                 const n = String(file.name || '').toLowerCase();
                 return n.endsWith('.jpg') || n.endsWith('.jpeg') || n.endsWith('.png') || n.endsWith('.webp');
+            }
+            function modelForQuality() {
+                const q = (qualitySel && qualitySel.value) || 'balanced';
+                if (q === 'fast') return 'isnet_quint8';
+                if (q === 'quality') return 'isnet';
+                return 'isnet_fp16';
+            }
+            function maxEdgeForQuality() {
+                const q = (qualitySel && qualitySel.value) || 'balanced';
+                if (q === 'fast') return 960;
+                if (q === 'quality') return 1400;
+                return 1200;
+            }
+            // تصغير الصورة قبل المعالجة لتسريع الاستدلال دون فقدان كبير للجودة
+            function prepareInputBlob(file) {
+                return new Promise(function(resolve, reject) {
+                    const url = URL.createObjectURL(file);
+                    const im = new Image();
+                    im.onload = function() {
+                        URL.revokeObjectURL(url);
+                        const maxEdge = maxEdgeForQuality();
+                        let w = im.naturalWidth || im.width;
+                        let h = im.naturalHeight || im.height;
+                        if (w <= maxEdge && h <= maxEdge) {
+                            resolve(file);
+                            return;
+                        }
+                        const scale = maxEdge / Math.max(w, h);
+                        w = Math.max(1, Math.round(w * scale));
+                        h = Math.max(1, Math.round(h * scale));
+                        const c = document.createElement('canvas');
+                        c.width = w;
+                        c.height = h;
+                        const cx = c.getContext('2d');
+                        cx.drawImage(im, 0, 0, w, h);
+                        c.toBlob(function(blob) {
+                            if (!blob) reject(new Error('resize failed'));
+                            else resolve(blob);
+                        }, 'image/jpeg', 0.92);
+                    };
+                    im.onerror = function() {
+                        URL.revokeObjectURL(url);
+                        reject(new Error('image load failed'));
+                    };
+                    im.src = url;
+                });
             }
             function loadLib() {
                 if (removeBackgroundFn) return Promise.resolve(removeBackgroundFn);
@@ -4295,6 +4718,20 @@
                         throw err;
                     });
             }
+            // تحميل مسبق عند فتح اللوحة لتسريع أول استخدام
+            function preloadWhenVisible() {
+                try {
+                    const panel = document.getElementById('homeBgPanel');
+                    if (!panel) return;
+                    const obs = new MutationObserver(function() {
+                        if (panel.style.display === 'block') {
+                            loadLib().catch(function() {});
+                        }
+                    });
+                    obs.observe(panel, { attributes: true, attributeFilter: ['style'] });
+                } catch (e) {}
+            }
+            preloadWhenVisible();
             function canvasPos(e) {
                 const rect = canvas.getBoundingClientRect();
                 const scaleX = canvas.width / rect.width;
@@ -4305,13 +4742,29 @@
                     y: (src.clientY - rect.top) * scaleY
                 };
             }
-            function eraseAt(x, y) {
+            let lastEraseX = null;
+            let lastEraseY = null;
+            // ممحاة قوية متصلة (مثل مرسم الرسم): خط مستمر بدل نقاط متقطعة
+            function eraseStroke(x, y) {
                 ctx.save();
                 ctx.globalCompositeOperation = 'destination-out';
-                ctx.beginPath();
-                ctx.arc(x, y, brushSize / 2, 0, Math.PI * 2);
-                ctx.fill();
+                ctx.lineCap = 'round';
+                ctx.lineJoin = 'round';
+                ctx.lineWidth = Math.max(4, brushSize);
+                ctx.strokeStyle = 'rgba(0,0,0,1)';
+                if (lastEraseX === null || lastEraseY === null) {
+                    ctx.beginPath();
+                    ctx.arc(x, y, brushSize / 2, 0, Math.PI * 2);
+                    ctx.fill();
+                } else {
+                    ctx.beginPath();
+                    ctx.moveTo(lastEraseX, lastEraseY);
+                    ctx.lineTo(x, y);
+                    ctx.stroke();
+                }
                 ctx.restore();
+                lastEraseX = x;
+                lastEraseY = y;
             }
             function putImageOnCanvas(img) {
                 const maxW = 1200;
@@ -4365,20 +4818,28 @@
                     processing = true;
                     resetUi();
                     if (progressBox) progressBox.style.display = 'block';
-                    setProgress(5);
-                    setStatus('جاري التحضير...', false);
+                    setProgress(3, 'تحضير');
+                    setStatus('جاري التحضير وتصغير الصورة لتسريع المعالجة...', false);
 
-                    loadLib().then(function(fn) {
-                        setProgress(10);
-                        setStatus('جاري إزالة الخلفية...', false);
-                        return fn(file, {
-                            model: 'isnet',
-                            progress: function(key, current, total) {
-                                if (total > 0) {
-                                    const pct = Math.max(10, Math.min(99, Math.round((current / total) * 100)));
-                                    setProgress(pct);
+                    const model = modelForQuality();
+                    prepareInputBlob(file).then(function(inputBlob) {
+                        setProgress(8, 'تحميل النموذج');
+                        return loadLib().then(function(fn) {
+                            setProgress(12, 'إزالة الخلفية');
+                            setStatus('جاري إزالة الخلفية... (' + (model === 'isnet_quint8' ? 'سريع' : model === 'isnet' ? 'جودة عالية' : 'متوازن') + ')', false);
+                            return fn(inputBlob, {
+                                model: model,
+                                output: { format: 'image/png', type: 'foreground' },
+                                progress: function(key, current, total) {
+                                    if (total > 0) {
+                                        const pct = Math.max(12, Math.min(99, Math.round((current / total) * 100)));
+                                        const label = (String(key || '').indexOf('fetch') !== -1 || String(key || '').indexOf('download') !== -1)
+                                            ? 'تحميل'
+                                            : 'معالجة';
+                                        setProgress(pct, label);
+                                    }
                                 }
-                            }
+                            });
                         });
                     }).then(function(blob) {
                         return new Promise(function(resolve, reject) {
@@ -4396,9 +4857,9 @@
                             im.src = url;
                         });
                     }).then(function() {
-                        setProgress(100);
+                        setProgress(100, 'تم');
                         if (progressBox) progressBox.style.display = 'none';
-                        setStatus('تمت إزالة الخلفية ✓ — يمكنك استخدام الممحاة للتنظيف.', false);
+                        setStatus('تمت إزالة الخلفية ✓ — استخدم الممحاة إن لزم للتنظيف.', false);
                     }).catch(function(err) {
                         if (progressBox) progressBox.style.display = 'none';
                         setStatus('تعذر إكمال العملية. تحقق من الاتصال وحاول مجددًا.', true);
@@ -4435,16 +4896,22 @@
                 if (!eraserOn || !hasResult) return;
                 e.preventDefault();
                 drawing = true;
+                lastEraseX = null;
+                lastEraseY = null;
                 const p = canvasPos(e);
-                eraseAt(p.x, p.y);
+                eraseStroke(p.x, p.y);
             }
             function onMove(e) {
                 if (!drawing || !eraserOn) return;
                 e.preventDefault();
                 const p = canvasPos(e);
-                eraseAt(p.x, p.y);
+                eraseStroke(p.x, p.y);
             }
-            function onUp() { drawing = false; }
+            function onUp() {
+                drawing = false;
+                lastEraseX = null;
+                lastEraseY = null;
+            }
             canvas.addEventListener('mousedown', onDown);
             canvas.addEventListener('mousemove', onMove);
             window.addEventListener('mouseup', onUp);
@@ -5170,10 +5637,40 @@
             }
         }
 
-        // ممحاة حقيقية: تحذف نقاط الرسم القريبة من موضع الممحاة
+        // ممحاة أقوى للمسارات: نصف قطر أكبر + مسح على طول الحركة (مثل مرسم الرسم)
+        let lastErasePos = null;
         function eraseAtPoint(pos, size) {
-            const radius = Math.max(size * 0.9, 10);
+            // ممحاة أقوى: نصف قطر أوسع ومسح أوضح
+            const radius = Math.max(size * 1.75, 18);
             const radius2 = radius * radius;
+            // نقاط المسح: الموضع الحالي + نقاط وسيطة إن وجدت حركة سريعة
+            const samples = [pos];
+            if (lastErasePos) {
+                const dx = pos.x - lastErasePos.x;
+                const dy = pos.y - lastErasePos.y;
+                const dist = Math.hypot(dx, dy);
+                const step = Math.max(radius * 0.35, 4);
+                if (dist > step) {
+                    const n = Math.min(24, Math.floor(dist / step));
+                    for (let i = 1; i <= n; i++) {
+                        samples.push({
+                            x: lastErasePos.x + (dx * i) / (n + 1),
+                            y: lastErasePos.y + (dy * i) / (n + 1)
+                        });
+                    }
+                }
+            }
+            lastErasePos = { x: pos.x, y: pos.y };
+
+            function hit(pt) {
+                for (let s = 0; s < samples.length; s++) {
+                    const dx = pt.x - samples[s].x;
+                    const dy = pt.y - samples[s].y;
+                    if (dx * dx + dy * dy <= radius2) return true;
+                }
+                return false;
+            }
+
             const newPaths = [];
             freehandPaths.forEach(path => {
                 if (path.erase || !path.points || path.points.length === 0) return;
@@ -5190,17 +5687,15 @@
                     segment = [];
                 };
                 path.points.forEach(pt => {
-                    const dx = pt.x - pos.x;
-                    const dy = pt.y - pos.y;
-                    if (dx * dx + dy * dy <= radius2) {
-                        flush(); // نقطة داخل الممحاة → تقطع المسار
-                    } else {
-                        segment.push(pt);
-                    }
+                    if (hit(pt)) flush();
+                    else segment.push(pt);
                 });
                 flush();
             });
             freehandPaths = newPaths;
+        }
+        function resetEraseTrail() {
+            lastErasePos = null;
         }
 
         function addNewTextLayer(defaultText = 'نص جديد') {
@@ -6512,6 +7007,7 @@
             currentPath = null;
             potentialSelectIndex = -1;
             pointerDownPos = null;
+            if (typeof resetEraseTrail === 'function') resetEraseTrail();
         }
 
         canvas.addEventListener('mousedown', handlePointerStart);
