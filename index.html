@@ -1187,64 +1187,197 @@
             padding: 4px;
             line-height: 1;
         }
-    /* شاشة الافتتاح */
+    /* شاشة الافتتاح — ألوان Vexlii */
         #splashScreen {
             position: fixed;
             inset: 0;
             z-index: 99999;
-            background: #ffffff;
             display: flex;
             flex-direction: column;
             align-items: center;
-            justify-content: center;
-            transition: opacity 0.45s ease, visibility 0.45s ease;
+            justify-content: space-between;
+            padding: 28px 20px 36px;
+            background:
+                radial-gradient(circle at 20% 18%, rgba(139, 92, 246, 0.18), transparent 42%),
+                radial-gradient(circle at 82% 22%, rgba(236, 72, 153, 0.14), transparent 45%),
+                radial-gradient(circle at 50% 90%, rgba(109, 40, 217, 0.12), transparent 48%),
+                #faf5ff;
+            transition: opacity 0.5s ease, visibility 0.5s ease, transform 0.55s ease;
         }
         #splashScreen.hide {
             opacity: 0;
             visibility: hidden;
             pointer-events: none;
+            transform: scale(1.02);
         }
-        .splash-logo {
-            width: 88px;
-            height: 88px;
-            border-radius: 22px;
-            background: linear-gradient(135deg, #8b5cf6 0%, #ec4899 50%, #f59e0b 100%);
+        .splash-top {
+            width: 100%;
+            max-width: 420px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .splash-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 12px;
+            border-radius: 999px;
+            background: rgba(139, 92, 246, 0.1);
+            border: 1px solid rgba(139, 92, 246, 0.2);
+            color: #6d28d9;
+            font-size: 0.72rem;
+            font-weight: 700;
+        }
+        .splash-badge-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #8b5cf6;
+            animation: splashPulse 1.2s ease-in-out infinite;
+        }
+        .splash-skip {
+            border: 1px solid rgba(139, 92, 246, 0.22);
+            background: rgba(255, 255, 255, 0.75);
+            color: #64748b;
+            border-radius: 999px;
+            padding: 6px 12px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: inherit;
+        }
+        .splash-skip:hover { color: #6d28d9; border-color: #8b5cf6; }
+        .splash-center {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            flex: 1;
+            justify-content: center;
+        }
+        .splash-logo-wrap {
+            position: relative;
+            width: 140px;
+            height: 140px;
             display: flex;
             align-items: center;
             justify-content: center;
-            color: #fff;
-            font-size: 2rem;
-            font-weight: 900;
-            box-shadow: 0 12px 30px rgba(139, 92, 246, 0.35);
-            animation: splashPop 0.6s ease;
+            margin-bottom: 14px;
+        }
+        .splash-logo-glow {
+            position: absolute;
+            inset: 8px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(139, 92, 246, 0.45), rgba(236, 72, 153, 0.2), transparent 70%);
+            filter: blur(14px);
+            animation: splashGlow 2s ease-in-out infinite alternate;
+        }
+        .splash-logo-svg {
+            position: relative;
+            z-index: 1;
+            width: 120px;
+            height: 110px;
+            overflow: visible;
+        }
+        .splash-anim-frame {
+            animation: splashFrameIn 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        .splash-anim-wand {
+            opacity: 0;
+            animation: splashWandIn 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.25s forwards;
+        }
+        .splash-anim-spark {
+            transform-origin: center;
+            animation: splashSpark 2.2s ease-in-out 0.4s infinite;
         }
         .splash-title {
-            margin-top: 18px;
-            font-size: 1.55rem;
+            font-size: 2rem;
             font-weight: 900;
-            color: #1e293b;
-            letter-spacing: 0.5px;
+            letter-spacing: 0.3px;
+            background: linear-gradient(90deg, #8b5cf6, #a855f7, #ec4899);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            opacity: 0;
+            animation: splashFadeUp 0.7s ease 0.4s forwards;
         }
-        .splash-from {
-            position: absolute;
-            bottom: 48px;
-            text-align: center;
+        .splash-tagline {
+            margin-top: 6px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: #64748b;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            opacity: 0;
+            animation: splashFadeUp 0.7s ease 0.5s forwards;
+        }
+        .splash-sub {
+            margin-top: 10px;
             font-size: 0.85rem;
             color: #64748b;
+            max-width: 260px;
+            opacity: 0;
+            animation: splashFadeUp 0.7s ease 0.58s forwards;
         }
-        .splash-from strong {
-            display: block;
-            margin-top: 4px;
-            font-size: 1.05rem;
+        .splash-bottom {
+            width: 100%;
+            max-width: 200px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+        .splash-loader {
+            width: 120px;
+            height: 4px;
+            border-radius: 999px;
+            background: rgba(139, 92, 246, 0.15);
+            overflow: hidden;
+        }
+        .splash-loader-bar {
+            height: 100%;
+            width: 45%;
+            border-radius: 999px;
+            background: linear-gradient(90deg, #8b5cf6, #a855f7, #ec4899);
+            animation: splashLoader 1.3s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+        }
+        .splash-studio {
+            font-size: 0.72rem;
             font-weight: 800;
-            background: linear-gradient(90deg, #f97316, #ec4899, #8b5cf6);
+            letter-spacing: 0.14em;
+            background: linear-gradient(90deg, #8b5cf6, #ec4899);
             -webkit-background-clip: text;
             background-clip: text;
             color: transparent;
         }
-        @keyframes splashPop {
-            0% { transform: scale(0.7); opacity: 0; }
-            100% { transform: scale(1); opacity: 1; }
+        @keyframes splashPulse {
+            0%, 100% { opacity: 0.55; }
+            50% { opacity: 1; }
+        }
+        @keyframes splashGlow {
+            from { opacity: 0.55; transform: scale(0.95); }
+            to { opacity: 0.9; transform: scale(1.06); }
+        }
+        @keyframes splashFrameIn {
+            0% { opacity: 0; transform: scale(0.78) translateY(12px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        @keyframes splashWandIn {
+            0% { opacity: 0; transform: translate(-12px, 12px) rotate(-8deg); }
+            100% { opacity: 1; transform: translate(0, 0) rotate(0); }
+        }
+        @keyframes splashSpark {
+            0%, 100% { opacity: 0.4; transform: scale(0.85); }
+            50% { opacity: 1; transform: scale(1.12); }
+        }
+        @keyframes splashFadeUp {
+            0% { opacity: 0; transform: translateY(10px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes splashLoader {
+            0% { transform: translateX(-120%); }
+            100% { transform: translateX(280%); }
         }
     </style>
 
@@ -1261,11 +1394,56 @@
 
     <!-- شاشة الافتتاح -->
     <div id="splashScreen" aria-hidden="false">
-        <div class="splash-logo">V</div>
-        <div class="splash-title">Vexlii</div>
-        <div class="splash-from">
-            from
-            <strong>MTYB</strong>
+        <div class="splash-top">
+            <span class="splash-badge"><span class="splash-badge-dot"></span> استوديو تحرير فوري</span>
+            <button type="button" class="splash-skip" id="skipSplashBtn">تخطي ←</button>
+        </div>
+        <div class="splash-center">
+            <div class="splash-logo-wrap">
+                <div class="splash-logo-glow"></div>
+                <svg class="splash-logo-svg" viewBox="0 0 220 200" role="img" aria-label="Vexlii">
+                    <defs>
+                        <linearGradient id="splashFrameGrad" x1="12%" y1="10%" x2="88%" y2="90%">
+                            <stop offset="0%" stop-color="#a78bfa"/>
+                            <stop offset="50%" stop-color="#8b5cf6"/>
+                            <stop offset="100%" stop-color="#ec4899"/>
+                        </linearGradient>
+                        <linearGradient id="splashMountainGrad" x1="20%" y1="85%" x2="80%" y2="25%">
+                            <stop offset="0%" stop-color="#7c3aed"/>
+                            <stop offset="55%" stop-color="#a855f7"/>
+                            <stop offset="100%" stop-color="#f472b6"/>
+                        </linearGradient>
+                        <linearGradient id="splashWandGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+                            <stop offset="0%" stop-color="#7c3aed"/>
+                            <stop offset="50%" stop-color="#c084fc"/>
+                            <stop offset="100%" stop-color="#fce7f3"/>
+                        </linearGradient>
+                        <linearGradient id="splashStarGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#f5d0fe"/>
+                            <stop offset="100%" stop-color="#d946ef"/>
+                        </linearGradient>
+                    </defs>
+                    <g class="splash-anim-frame">
+                        <path d="M 136 32 H 62 C 42.1 32 26 48.1 26 68 V 142 C 26 161.9 42.1 178 62 178 H 136 C 155.9 178 172 161.9 172 142 V 84" fill="none" stroke="url(#splashFrameGrad)" stroke-width="13" stroke-linecap="round"/>
+                        <circle cx="72" cy="76" r="14" fill="url(#splashMountainGrad)"/>
+                        <path d="M 35 152 L 73 108 L 99 135 L 124 102 L 161 152 Z" fill="url(#splashMountainGrad)"/>
+                    </g>
+                    <g class="splash-anim-wand">
+                        <line x1="106" y1="158" x2="163" y2="92" stroke="#faf5ff" stroke-width="22" stroke-linecap="round"/>
+                        <line x1="106" y1="158" x2="163" y2="92" stroke="url(#splashWandGrad)" stroke-width="14" stroke-linecap="round"/>
+                    </g>
+                    <g class="splash-anim-spark" style="transform-origin:176px 56px">
+                        <path d="M 176 24 C 179 44, 187 52, 208 56 C 187 60, 179 68, 176 88 C 173 68, 165 60, 144 56 C 165 52, 173 44, 176 24 Z" fill="url(#splashStarGrad)"/>
+                    </g>
+                </svg>
+            </div>
+            <div class="splash-title">Vexlii</div>
+            <div class="splash-tagline">Simple Photo Editor</div>
+            <p class="splash-sub">حرّر صورك بسهولة وخصوصية كاملة داخل المتصفح</p>
+        </div>
+        <div class="splash-bottom">
+            <div class="splash-loader"><div class="splash-loader-bar"></div></div>
+            <div class="splash-studio">VEXLII STUDIO</div>
         </div>
     </div>
 
@@ -2524,15 +2702,20 @@
         (function() {
             var splash = document.getElementById('splashScreen');
             if (!splash) return;
+            var done = false;
             var hide = function() {
+                if (done) return;
+                done = true;
                 splash.classList.add('hide');
                 splash.setAttribute('aria-hidden', 'true');
                 setTimeout(function() {
                     if (splash && splash.parentNode) splash.parentNode.removeChild(splash);
-                }, 500);
+                }, 520);
             };
-            // تظهر حوالي ثانية ونصف ثم تختفي
-            setTimeout(hide, 1600);
+            var skipBtn = document.getElementById('skipSplashBtn');
+            if (skipBtn) skipBtn.addEventListener('click', hide);
+            // تظهر حوالي ثانيتين ثم تختفي
+            setTimeout(hide, 2100);
         })();
 
         const imageInput = document.getElementById('imageInput');
