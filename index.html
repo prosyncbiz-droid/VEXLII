@@ -1029,6 +1029,45 @@
             border-color: #fee2e2;
             background: #fef2f2;
         }
+        .sheet-social-row {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+        .sheet-social-btn {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            padding: 12px 6px;
+            border-radius: 14px;
+            border: 1px solid #e2e8f0;
+            text-decoration: none;
+            font-weight: 800;
+            font-size: 0.72rem;
+            transition: 0.2s;
+            min-height: 64px;
+        }
+        .sheet-social-btn .s-icon { font-size: 1.2rem; line-height: 1; }
+        .sheet-social-btn .s-label { line-height: 1.2; }
+        .sheet-social-btn.youtube {
+            color: #dc2626;
+            background: #fef2f2;
+            border-color: #fecaca;
+        }
+        .sheet-social-btn.x {
+            color: #0f172a;
+            background: #f8fafc;
+            border-color: #e2e8f0;
+        }
+        .sheet-social-btn.instagram {
+            color: #db2777;
+            background: #fdf2f8;
+            border-color: #fbcfe8;
+        }
+        .sheet-social-btn:active { transform: scale(0.97); }
         .sheet-link-btn .icon {
             font-size: 1.25rem;
             width: 28px;
@@ -1222,6 +1261,176 @@
         }
 
         /* شريط Undo */
+        /* نجاح خفيف */
+        #vexliiSuccessToast {
+            position: fixed;
+            left: 50%;
+            bottom: 28px;
+            transform: translateX(-50%) translateY(20px);
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: #fff;
+            padding: 12px 18px;
+            border-radius: 16px;
+            font-weight: 800;
+            font-size: 0.88rem;
+            box-shadow: 0 10px 28px rgba(16, 185, 129, 0.35);
+            z-index: 99999;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.28s ease, transform 0.28s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            max-width: 90vw;
+        }
+        #vexliiSuccessToast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+        #vexliiSuccessToast .ok-dot {
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.25);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.85rem;
+        }
+        /* اقتراحات سريعة بعد الرفع */
+        #quickTipsBar {
+            display: none;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin: 8px 0 4px;
+            padding: 8px;
+            background: linear-gradient(135deg, #f5f3ff, #ede9fe);
+            border: 1px solid #ddd6fe;
+            border-radius: 14px;
+            align-items: center;
+        }
+        #quickTipsBar.show { display: flex; }
+        #quickTipsBar .qt-label {
+            width: 100%;
+            font-size: 0.72rem;
+            font-weight: 800;
+            color: #6d28d9;
+            margin-bottom: 2px;
+        }
+        #quickTipsBar button {
+            border: none;
+            background: #fff;
+            color: #5b21b6;
+            border: 1px solid #c4b5fd;
+            border-radius: 999px;
+            padding: 6px 10px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: inherit;
+        }
+        #quickTipsBar button:active { transform: scale(0.97); }
+        /* بطاقة موسمية */
+        #seasonalCard {
+            display: none;
+            margin-bottom: 12px;
+            padding: 12px;
+            border-radius: 16px;
+            background: linear-gradient(135deg, #4c1d95, #7c3aed 55%, #a855f7);
+            color: #fff;
+            box-shadow: 0 8px 22px rgba(109, 40, 217, 0.28);
+        }
+        #seasonalCard.show { display: block; }
+        #seasonalCard h4 {
+            margin: 0 0 4px;
+            font-size: 0.92rem;
+            font-weight: 800;
+        }
+        #seasonalCard p {
+            margin: 0 0 10px;
+            font-size: 0.72rem;
+            opacity: 0.92;
+            font-weight: 600;
+        }
+        #seasonalCard .season-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+        #seasonalCard .season-chip {
+            background: rgba(255,255,255,0.18);
+            border: 1px solid rgba(255,255,255,0.35);
+            color: #fff;
+            border-radius: 12px;
+            padding: 8px 10px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: inherit;
+        }
+        #seasonalCard .season-chip:active { transform: scale(0.97); }
+        /* شريط قبل/بعد */
+        .ba-slider-wrap {
+            position: relative;
+            width: 100%;
+            max-width: 360px;
+            margin: 10px auto 6px;
+            border-radius: 14px;
+            overflow: hidden;
+            background: #0f172a;
+            display: none;
+            aspect-ratio: 1 / 1;
+            max-height: 320px;
+        }
+        .ba-slider-wrap.show { display: block; }
+        .ba-slider-wrap img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            user-select: none;
+            pointer-events: none;
+        }
+        .ba-slider-wrap .ba-after {
+            clip-path: inset(0 0 0 50%);
+        }
+        .ba-slider-wrap input[type="range"] {
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 10px;
+            width: 86%;
+            margin: 0 auto;
+            z-index: 3;
+            accent-color: #a855f7;
+        }
+        .ba-slider-wrap .ba-handle {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            width: 3px;
+            background: #fff;
+            z-index: 2;
+            transform: translateX(-50%);
+            pointer-events: none;
+            box-shadow: 0 0 0 1px rgba(0,0,0,0.2);
+        }
+        .ba-slider-wrap .ba-badge {
+            position: absolute;
+            top: 8px;
+            z-index: 2;
+            background: rgba(15,23,42,0.7);
+            color: #fff;
+            font-size: 0.65rem;
+            font-weight: 800;
+            padding: 3px 8px;
+            border-radius: 999px;
+        }
+        .ba-slider-wrap .ba-badge.before { right: 8px; }
+        .ba-slider-wrap .ba-badge.after { left: 8px; }
+
         .undo-toast {
             position: fixed;
             bottom: 0;
@@ -2087,7 +2296,6 @@
             <button class="tool-btn" data-target="compressPanel">🗜️ ضغط</button>
             <button class="tool-btn" id="resetTriggerBtnClassic" style="background:#fee2e2; color:#dc2626;">🔄 إعادة</button>
         </div>
-
         <!-- 2. شريط النمط الحر المطور -->
         <div class="toolbar" id="scratchToolbar">
             <button class="tool-btn active" data-target="scratchTextPanel">✍️ نص</button>
@@ -2595,7 +2803,7 @@
                 <input type="color" value="#ffffff" title="اختر لوناً" onchange="setCanvasBgColor(this.value)">
                 <input type="text" id="bgColorHex" placeholder="Hex#" maxlength="15" oninput="handleHexInput(this, setCanvasBgColor)">
             </div>
-            <p style="font-size: 0.8rem; font-weight: 800; color: #1e293b; margin-top:10px;">تدرجات لونية</p>
+            <p style="font-size: 0.8rem; font-weight: 800; color: #1e293b; margin-top:10px;">تدرجات جاهزة</p>
             <div class="filters-grid" style="grid-template-columns: 1fr 1fr; gap:6px;">
                 <div class="filter-card" style="background:linear-gradient(135deg,#667eea,#764ba2);color:#fff;" onclick="setCanvasBgGradient('purple')">بنفسجي</div>
                 <div class="filter-card" style="background:linear-gradient(135deg,#f093fb,#f5576c);color:#fff;" onclick="setCanvasBgGradient('pink')">وردي</div>
@@ -2604,6 +2812,33 @@
                 <div class="filter-card" style="background:linear-gradient(135deg,#fa709a,#fee140);color:#fff;" onclick="setCanvasBgGradient('sunset')">غروب</div>
                 <div class="filter-card" style="background:linear-gradient(135deg,#0f172a,#334155);color:#fff;" onclick="setCanvasBgGradient('dark')">داكن</div>
             </div>
+
+            <p style="font-size: 0.8rem; font-weight: 800; color: #1e293b; margin-top:12px;">تدرج مخصص (لونان)</p>
+            <p style="font-size:0.7rem;color:#64748b;margin:0 0 8px;">اختر لونين واتجاه التركيز مثل كانفا</p>
+            <div style="display:flex; gap:10px; align-items:center; margin-bottom:8px; flex-wrap:wrap;">
+                <div style="text-align:center;">
+                    <div style="font-size:0.68rem;font-weight:700;color:#64748b;margin-bottom:4px;">اللون 1</div>
+                    <input type="color" id="gradColor1" value="#f093fb" style="width:44px;height:44px;border:none;padding:0;border-radius:50%;overflow:hidden;cursor:pointer;">
+                </div>
+                <div style="text-align:center;">
+                    <div style="font-size:0.68rem;font-weight:700;color:#64748b;margin-bottom:4px;">اللون 2</div>
+                    <input type="color" id="gradColor2" value="#f5576c" style="width:44px;height:44px;border:none;padding:0;border-radius:50%;overflow:hidden;cursor:pointer;">
+                </div>
+                <div id="gradPreviewSwatch" style="flex:1;min-width:90px;height:44px;border-radius:12px;border:1px solid #e2e8f0;background:linear-gradient(135deg,#f093fb,#f5576c);"></div>
+            </div>
+            <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:8px;">
+                <button type="button" class="btn btn-secondary grad-dir-btn active" data-dir="135" style="margin:0;padding:6px 10px;font-size:0.72rem;">↘ قطري</button>
+                <button type="button" class="btn btn-secondary grad-dir-btn" data-dir="90" style="margin:0;padding:6px 10px;font-size:0.72rem;">↓ عمودي</button>
+                <button type="button" class="btn btn-secondary grad-dir-btn" data-dir="0" style="margin:0;padding:6px 10px;font-size:0.72rem;">→ أفقي</button>
+                <button type="button" class="btn btn-secondary grad-dir-btn" data-dir="45" style="margin:0;padding:6px 10px;font-size:0.72rem;">↗ مائل</button>
+                <button type="button" class="btn btn-secondary grad-dir-btn" data-dir="radial" style="margin:0;padding:6px 10px;font-size:0.72rem;">● دائري</button>
+            </div>
+            <div class="control-group" style="margin-bottom:8px;">
+                <label>نقطة التركيز: <span id="gradFocusVal">50</span>%</label>
+                <input type="range" id="gradFocusRange" min="5" max="95" value="50">
+            </div>
+            <button type="button" class="btn btn-success" id="applyCustomGradientBtn" style="width:100%;margin:0;font-size:0.82rem;">✨ تطبيق التدرج (خلفية / نص / شكل محدد)</button>
+            <p style="font-size:0.68rem;color:#64748b;margin:6px 0 0;">إذا حددت نصًا أو شكلًا يُطبَّق عليه، وإلا يُطبَّق على خلفية اللوحة.</p>
         </div>
 
         <div id="actionButtons" style="display: none;">
@@ -2617,15 +2852,25 @@
             <div class="bottom-sheet-handle"></div>
             <div class="bottom-sheet-title">تعرّف على المزيد ✨</div>
             
-            <a href="https://www.instagram.com/studio_vexlii?evlk=MXhzMXh3cXVodzVtOQ==" target="_blank" class="sheet-link-btn instagram" rel="noopener">
-                <span class="icon">🤝</span>
-                <span>لنكن أصدقاء</span>
-            </a>
-            <a href="https://www.youtube.com/@studio_vexlii" target="_blank" class="sheet-link-btn youtube" id="youtubeChannelLink" rel="noopener">
-                <span class="icon">▶️</span>
-                <span>قناة يوتيوب</span>
-            </a>
+            <div class="sheet-social-row">
+                <a href="https://www.youtube.com/@studio_vexlii" target="_blank" class="sheet-social-btn youtube" id="youtubeChannelLink" rel="noopener" title="يوتيوب">
+                    <span class="s-icon">▶️</span>
+                    <span class="s-label">يوتيوب</span>
+                </a>
+                <a href="https://x.com/studio_vexlii" target="_blank" class="sheet-social-btn x" id="xChannelLink" rel="noopener" title="X">
+                    <span class="s-icon">𝕏</span>
+                    <span class="s-label">X</span>
+                </a>
+                <a href="https://www.instagram.com/studio_vexlii?evlk=MXhzMXh3cXVodzVtOQ==" target="_blank" class="sheet-social-btn instagram" rel="noopener" title="إنستغرام">
+                    <span class="s-icon">📸</span>
+                    <span class="s-label">إنستغرام</span>
+                </a>
+            </div>
 
+            <button type="button" class="sheet-link-btn" id="inviteShareBtn" style="border:none; width:100%; cursor:pointer; background:linear-gradient(135deg,#f5f3ff,#ede9fe); color:#5b21b6;">
+                <span class="icon">🚀</span>
+                <span>ادعُ صديقًا لـ Vexlii</span>
+            </button>
             <button type="button" class="sheet-link-btn" id="openAboutBtn" style="border:none; width:100%; cursor:pointer; background:#f1f5f9;">
                 <span class="icon">ℹ️</span>
                 <span>من نحن</span>
@@ -2780,6 +3025,20 @@
         </div>
     </div>
 
+    <!-- بعد اختيار صورة في التصميم: هل تريد إزالة الخلفية؟ -->
+    <div class="modal-overlay" id="layerBgAskModal">
+        <div class="modal-box">
+            <h3>🪄 إزالة الخلفية؟</h3>
+            <p>هل تريد إضافة الصورة بعد إزالة خلفيتها مباشرة داخل التصميم؟</p>
+            <p id="layerBgAskStatus" style="font-size:0.75rem;color:#64748b;display:none;margin-top:6px;"></p>
+            <div class="modal-actions" style="flex-wrap:wrap;gap:8px;">
+                <button type="button" class="btn btn-success" id="layerBgYesBtn">نعم، أزل الخلفية</button>
+                <button type="button" class="btn btn-secondary" id="layerBgNoBtn">لا، أضف كما هي</button>
+                <button type="button" class="btn btn-secondary" id="layerBgCancelBtn">إلغاء</button>
+            </div>
+        </div>
+    </div>
+
     <!-- نافذة إدخال رابط الإنترنت المباشر للصورة -->
     <div class="modal-overlay" id="urlInputModal">
         <div class="modal-box">
@@ -2806,26 +3065,11 @@
         </div>
     </div>
 
-    <!-- نافذة مقارنة قبل وبعد وحفظ الصورة -->
-    <div class="modal-overlay" id="compareModal">
-        <div class="modal-box" style="max-width: 480px;">
-            <h3>✨ معاينة الصورة النهائية</h3>
-            <p>تحقق من جودة التصميم قبل الحفظ:</p>
-            <div class="comparison-grid">
-                <div class="comparison-item" id="beforeItem">
-                    <span>الصورة الأصلية</span>
-                    <img id="beforeImg" src="" alt="Before">
-                </div>
-                <div class="comparison-item" id="afterItemSingle" style="grid-column: span 1;">
-                    <span>النتيجة النهائية (Vexlii)</span>
-                    <img id="afterImg" src="" alt="After">
-                </div>
-            </div>
-            <div class="modal-actions">
-                <button class="btn btn-success" id="confirmDownloadBtn">💾 تنزيل نهائي</button>
-                <button class="btn btn-secondary" onclick="closeCompareModal()">تعديل إضافي</button>
-            </div>
-        </div>
+    <!-- تم تبسيط التنزيل المباشر بدون مقارنة بالسحب لتسريع المنصة -->
+
+    <div id="vexliiSuccessToast" role="status" aria-live="polite">
+        <span class="ok-dot">✓</span>
+        <span id="vexliiSuccessText">تم بنجاح</span>
     </div>
 
     <!-- شريط التراجع (Undo) يظهر بعد الحذف -->
@@ -3090,6 +3334,202 @@
             fileReader.onerror = function() { callback(false); };
             fileReader.readAsArrayBuffer(blobSlice);
         }
+
+        // تنبيه نجاح خفيف
+        let _successTimer = null;
+        function showSuccessToast(msg) {
+            const el = document.getElementById('vexliiSuccessToast');
+            const tx = document.getElementById('vexliiSuccessText');
+            if (!el) return;
+            if (tx) tx.textContent = msg || 'تم بنجاح';
+            el.classList.add('show');
+            if (_successTimer) clearTimeout(_successTimer);
+            _successTimer = setTimeout(function() { el.classList.remove('show'); }, 2200);
+        }
+
+        // اقتراحات سريعة — معطّلة لتسريع المنصة
+        (function setupQuickTips() {
+            const bar = document.getElementById('quickTipsBar');
+            if (!bar) return;
+            bar.style.display = 'none';
+            return;
+            bar.addEventListener('click', function(e) {
+                const btn = e.target.closest('button[data-quick]');
+                if (!btn) return;
+                const q = btn.getAttribute('data-quick');
+                if (q === 'dismiss') {
+                    bar.classList.remove('show');
+                    return;
+                }
+                if (q === 'home-bg') {
+                    // العودة للرئيسية وفتح لوحة إزالة الخلفية
+                    if (typeof homeTriggerBtn !== 'undefined' && homeTriggerBtn) homeTriggerBtn.click();
+                    setTimeout(function() {
+                        const bgBtn = document.querySelector('[data-home-action="bg"]');
+                        if (bgBtn) bgBtn.click();
+                    }, 80);
+                    return;
+                }
+                const toolBtn = document.querySelector('#classicToolbar .tool-btn[data-target="' + q + '"]');
+                if (toolBtn) toolBtn.click();
+            });
+        })();
+
+        // شريط قبل/بعد في نافذة المعاينة
+        (function setupBeforeAfterSlider() {
+            // معطّلة — التنزيل مباشر بدون مقارنة بالسحب
+            return;
+            const range = document.getElementById('baRange');
+            const afterImg = document.getElementById('baAfterImg');
+            const handle = document.getElementById('baHandle');
+            if (!range || !afterImg) return;
+            function apply(v) {
+                const pct = Math.max(0, Math.min(100, parseInt(v, 10) || 50));
+                afterImg.style.clipPath = 'inset(0 0 0 ' + pct + '%)';
+                if (handle) handle.style.left = pct + '%';
+            }
+            range.addEventListener('input', function() { apply(range.value); });
+            apply(50);
+            window._updateBaSlider = function(beforeSrc, afterSrc) {
+                const wrap = document.getElementById('baSliderWrap');
+                const b = document.getElementById('baBeforeImg');
+                const a = document.getElementById('baAfterImg');
+                if (!wrap || !b || !a) return;
+                if (beforeSrc && afterSrc) {
+                    b.src = beforeSrc;
+                    a.src = afterSrc;
+                    wrap.classList.add('show');
+                    range.value = 50;
+                    apply(50);
+                } else {
+                    wrap.classList.remove('show');
+                }
+            };
+        })();
+
+        // قوالب موسمية — معطّلة لتسريع المنصة
+        (function setupSeasonalCard() {
+            const card = document.getElementById('seasonalCard');
+            const row = document.getElementById('seasonalRow');
+            const titleEl = document.getElementById('seasonalTitle');
+            const descEl = document.getElementById('seasonalDesc');
+            if (!card || !row) return;
+            card.style.display = 'none';
+            return;
+            const month = new Date().getMonth() + 1;
+            let pack = {
+                title: 'قوالب الموسم ✨',
+                desc: 'ابدأ بتصميم سريع يناسب الوقت الحالي',
+                items: [
+                    { label: 'تصميم أنيق', bg: '#6d28d9', text: 'Vexlii', color: '#ffffff' },
+                    { label: 'عرض خاص', bg: '#0f172a', text: 'عرض خاص', color: '#fde68a' },
+                    { label: 'قصة سريعة', bg: '#db2777', text: 'قصة اليوم', color: '#ffffff' }
+                ]
+            };
+            if (month === 12 || month === 1) {
+                pack = {
+                    title: 'قوالب رأس السنة 🎆',
+                    desc: 'تصاميم احتفالية سريعة للموسم',
+                    items: [
+                        { label: 'سنة جديدة', bg: '#0f172a', text: 'سنة جديدة سعيدة', color: '#fde68a' },
+                        { label: 'Celebration', bg: '#1e3a8a', text: 'Happy New Year', color: '#ffffff' },
+                        { label: '2026', bg: '#4c1d95', text: '2026', color: '#e9d5ff' }
+                    ]
+                };
+            } else if (month === 2 || month === 3) {
+                pack = {
+                    title: 'قوالب الربيع 🌸',
+                    desc: 'ألوان منعشة لتصاميم خفيفة',
+                    items: [
+                        { label: 'ربيع', bg: '#065f46', text: 'أجواء الربيع', color: '#ecfdf5' },
+                        { label: 'Fresh', bg: '#0ea5e9', text: 'Fresh Start', color: '#ffffff' },
+                        { label: 'زهري', bg: '#be185d', text: 'يوم جميل', color: '#fce7f3' }
+                    ]
+                };
+            } else if (month === 4 || month === 5 || month === 6) {
+                pack = {
+                    title: 'قوالب الصيف ☀️',
+                    desc: 'تصاميم مشرقة وسريعة',
+                    items: [
+                        { label: 'صيفي', bg: '#ea580c', text: 'أجواء صيفية', color: '#fff7ed' },
+                        { label: 'Sale', bg: '#dc2626', text: 'تخفيضات', color: '#ffffff' },
+                        { label: 'Beach', bg: '#0284c7', text: 'Summer', color: '#e0f2fe' }
+                    ]
+                };
+            } else if (month === 9 || month === 10 || month === 11) {
+                pack = {
+                    title: 'قوالب الخريف 🍂',
+                    desc: 'دفء وألوان موسمية',
+                    items: [
+                        { label: 'خريفي', bg: '#9a3412', text: 'أجواء الخريف', color: '#ffedd5' },
+                        { label: 'Cozy', bg: '#78350f', text: 'Cozy Vibes', color: '#fef3c7' },
+                        { label: 'عرض', bg: '#7c2d12', text: 'عرض الموسم', color: '#ffffff' }
+                    ]
+                };
+            } else if (month === 3 || month === 4) {
+                // يبقى الربيع أعلاه
+            }
+            // تقريب مواسم إسلامية شائعة (تقريبي بالميلادي — يتغير سنويًا)
+            if (month === 2 || month === 3) {
+                // يُبقى الربيع؛ رمضان يتغير كل سنة لذلك لا نفرضه
+            }
+            if (titleEl) titleEl.textContent = pack.title;
+            if (descEl) descEl.textContent = pack.desc;
+            row.innerHTML = '';
+            pack.items.forEach(function(it) {
+                const b = document.createElement('button');
+                b.type = 'button';
+                b.className = 'season-chip';
+                b.textContent = it.label;
+                b.addEventListener('click', function() {
+                    // فتح تصميم 1080×1080 مع خلفية ونص جاهز
+                    selectedTemplateW = 1080;
+                    selectedTemplateH = 1080;
+                    if (canvasWidthInput) canvasWidthInput.value = 1080;
+                    if (canvasHeightInput) canvasHeightInput.value = 1080;
+                    if (typeof confirmScratchBtn !== 'undefined' && confirmScratchBtn) {
+                        confirmScratchBtn.click();
+                    } else {
+                        const btn = document.getElementById('confirmScratchBtn');
+                        if (btn) btn.click();
+                    }
+                    setTimeout(function() {
+                        if (mode !== 'scratch') return;
+                        scratchCanvasColor = it.bg;
+                        scratchCanvasGradient = null;
+                        layers = [];
+                        freehandPaths = [];
+                        // نص مركزي
+                        const size = 64;
+                        layers.push({
+                            type: 'text',
+                            text: it.text,
+                            x: 540,
+                            y: 540,
+                            size: size,
+                            color: it.color,
+                            boxWidth: 900,
+                            opacity: 1,
+                            align: 'center',
+                            strokeWidth: 0,
+                            strokeColor: '#000000',
+                            fontFamily: /[\u0600-\u06FF]/.test(it.text) ? 'Cairo' : 'Poppins',
+                            shadow: 'soft',
+                            rotation: 0,
+                            locked: false
+                        });
+                        activeLayerIndex = 0;
+                        if (typeof syncScratchTextInputs === 'function') syncScratchTextInputs();
+                        if (typeof renderScratchCanvas === 'function') renderScratchCanvas();
+                        if (typeof updateLayersUI === 'function') updateLayersUI();
+                        if (typeof pushHistory === 'function') pushHistory();
+                        showSuccessToast('تم تجهيز قالب الموسم');
+                    }, 120);
+                });
+                row.appendChild(b);
+            });
+            card.classList.add('show');
+        })();
 
         function showAlert(title, message, isConfirm = false, onConfirm = null) {
             const modal = document.getElementById('customModal');
@@ -3477,6 +3917,7 @@
                                 a.download = 'vexlii-compress-' + Date.now() + '.' + ext;
                                 a.click();
                                 setStatus('تم التنزيل ✓ الحجم تقريبًا ' + (blob.size / 1024).toFixed(1) + ' KB', false);
+                                showSuccessToast('تم ضغط الصورة وتنزيلها ✓');
                             }, format, q);
                         };
                         img.onerror = function() { setStatus('تعذر قراءة الصورة.', true); };
@@ -5280,6 +5721,7 @@
                         setProgress(100, 'تم');
                         if (progressBox) progressBox.style.display = 'none';
                         setStatus('تمت إزالة الخلفية ✓ — استخدم الممحاة إن لزم للتنظيف.', false);
+                        showSuccessToast('تمت إزالة الخلفية ✓');
                     }).catch(function(err) {
                         stopFakeProgress();
                         if (progressBox) progressBox.style.display = 'none';
@@ -5383,6 +5825,7 @@
                         document.body.removeChild(a);
                         setTimeout(function() { URL.revokeObjectURL(url); }, 1500);
                         setStatus('تم التنزيل ✓', false);
+                        showSuccessToast('تم تنزيل الصورة بدون خلفية ✓');
                     }
                     if (bgColor === 'transparent') {
                         canvas.toBlob(saveBlob, 'image/png');
@@ -5798,6 +6241,129 @@
             urlInputModal.style.display = 'flex';
         });
 
+        // إضافة صورة كطبقة في التصميم (مع خيار إزالة الخلفية قبل الإضافة)
+        let _pendingLayerImage = null; // { img, blob? }
+
+        function addImageLayerFromImg(sourceImg) {
+            if (!sourceImg || !canvas) return;
+            const aspect = (sourceImg.naturalHeight || sourceImg.height) / (sourceImg.naturalWidth || sourceImg.width || 1);
+            const defaultW = Math.min(canvas.width * 0.5, 300);
+            const defaultH = defaultW * aspect;
+            layers.push({
+                type: 'image',
+                img: sourceImg,
+                x: (canvas.width - defaultW) / 2,
+                y: (canvas.height - defaultH) / 2,
+                w: defaultW,
+                h: defaultH,
+                opacity: 1.0,
+                borderRadius: 0,
+                shadow: 'none'
+            });
+            activeLayerIndex = layers.length - 1;
+            updateLayersUI();
+            renderScratchCanvas();
+        }
+
+        function openLayerBgAsk(img, blobOrNull) {
+            _pendingLayerImage = { img: img, blob: blobOrNull || null };
+            const modal = document.getElementById('layerBgAskModal');
+            const st = document.getElementById('layerBgAskStatus');
+            if (st) { st.style.display = 'none'; st.textContent = ''; }
+            if (modal) modal.style.display = 'flex';
+        }
+
+        function closeLayerBgAsk() {
+            const modal = document.getElementById('layerBgAskModal');
+            if (modal) modal.style.display = 'none';
+            _pendingLayerImage = null;
+        }
+
+        // إزالة خلفية لصورة طبقة — يستخدم نفس مكتبة الأداة الرئيسية دون تعديلها
+        function removeBgForLayerBlob(blob) {
+            return import('https://cdn.jsdelivr.net/npm/@imgly/background-removal@1.5.5/+esm')
+                .then(function(mod) {
+                    const fn = mod.removeBackground || (mod.default && mod.default.removeBackground);
+                    if (!fn) throw new Error('lib');
+                    return fn(blob, {
+                        model: 'isnet_fp16',
+                        output: { format: 'image/png', type: 'foreground', quality: 1 }
+                    });
+                });
+        }
+
+        (function setupLayerBgAskButtons() {
+            const yes = document.getElementById('layerBgYesBtn');
+            const no = document.getElementById('layerBgNoBtn');
+            const cancel = document.getElementById('layerBgCancelBtn');
+            const st = document.getElementById('layerBgAskStatus');
+            if (no) no.addEventListener('click', function() {
+                if (_pendingLayerImage && _pendingLayerImage.img) addImageLayerFromImg(_pendingLayerImage.img);
+                closeLayerBgAsk();
+            });
+            if (cancel) cancel.addEventListener('click', function() { closeLayerBgAsk(); });
+            if (yes) yes.addEventListener('click', function() {
+                if (!_pendingLayerImage || !_pendingLayerImage.img) { closeLayerBgAsk(); return; }
+                const pending = _pendingLayerImage;
+                if (st) {
+                    st.style.display = 'block';
+                    st.style.color = '#64748b';
+                    st.textContent = 'جاري إزالة الخلفية… قد يستغرق لحظات في أول مرة.';
+                }
+                yes.disabled = true;
+                if (no) no.disabled = true;
+
+                function finishWithImg(outImg) {
+                    yes.disabled = false;
+                    if (no) no.disabled = false;
+                    addImageLayerFromImg(outImg);
+                    closeLayerBgAsk();
+                    if (typeof showSuccessToast === 'function') showSuccessToast('أُضيفت الصورة بدون خلفية ✓');
+                }
+                function fail(err) {
+                    yes.disabled = false;
+                    if (no) no.disabled = false;
+                    if (st) {
+                        st.style.display = 'block';
+                        st.style.color = '#be123c';
+                        st.textContent = 'تعذر إزالة الخلفية. يمكنك الإضافة كما هي.';
+                    }
+                    console.error(err);
+                }
+
+                let blobPromise;
+                if (pending.blob) {
+                    blobPromise = Promise.resolve(pending.blob);
+                } else {
+                    // من رابط: حوّل الصورة إلى PNG blob
+                    blobPromise = new Promise(function(resolve, reject) {
+                        try {
+                            const c = document.createElement('canvas');
+                            c.width = pending.img.naturalWidth || pending.img.width;
+                            c.height = pending.img.naturalHeight || pending.img.height;
+                            const cx = c.getContext('2d');
+                            cx.drawImage(pending.img, 0, 0);
+                            c.toBlob(function(b) { if (b) resolve(b); else reject(new Error('blob')); }, 'image/png');
+                        } catch (e) { reject(e); }
+                    });
+                }
+
+                blobPromise
+                    .then(function(blob) { return removeBgForLayerBlob(blob); })
+                    .then(function(outBlob) {
+                        return new Promise(function(resolve, reject) {
+                            const u = URL.createObjectURL(outBlob);
+                            const im = new Image();
+                            im.onload = function() { URL.revokeObjectURL(u); resolve(im); };
+                            im.onerror = function() { URL.revokeObjectURL(u); reject(new Error('img')); };
+                            im.src = u;
+                        });
+                    })
+                    .then(finishWithImg)
+                    .catch(fail);
+            });
+        })();
+
         confirmImageUrlBtn.addEventListener('click', () => {
             const url = imageUrlInput.value.trim();
             if (!url) return;
@@ -5815,27 +6381,9 @@
                     showAlert("صورة غير صالحة ⚠️", "الرابط لا يحتوي على صورة صحيحة.");
                     return;
                 }
-                const aspect = newImg.height / newImg.width;
-                const defaultW = Math.min(canvas.width * 0.5, 300);
-                const defaultH = defaultW * aspect;
-
-                layers.push({
-                    type: 'image',
-                    img: newImg,
-                    x: (canvas.width - defaultW) / 2,
-                    y: (canvas.height - defaultH) / 2,
-                    w: defaultW,
-                    h: defaultH,
-                    opacity: 1.0,
-                    borderRadius: 0,
-                    shadow: 'none'
-                });
-
-                activeLayerIndex = layers.length - 1;
                 imageUrlInput.value = '';
                 closeUrlInputModal();
-                updateLayersUI();
-                renderScratchCanvas();
+                openLayerBgAsk(newImg, null);
             };
             newImg.onerror = () => {
                 showAlert("خطأ في الرابط ⚠️", "تعذر تحميل الصورة من الرابط المباشر المدخل!");
@@ -5864,25 +6412,8 @@
                 reader.onload = (ev) => {
                     const newImg = new Image();
                     newImg.onload = () => {
-                        const aspect = newImg.height / newImg.width;
-                        const defaultW = Math.min(canvas.width * 0.5, 300);
-                        const defaultH = defaultW * aspect;
-
-                        layers.push({
-                            type: 'image',
-                            img: newImg,
-                            x: (canvas.width - defaultW) / 2,
-                            y: (canvas.height - defaultH) / 2,
-                            w: defaultW,
-                            h: defaultH,
-                            opacity: 1.0,
-                            borderRadius: 0,
-                            shadow: 'none'
-                        });
-
-                        activeLayerIndex = layers.length - 1;
-                        updateLayersUI();
-                        renderScratchCanvas();
+                        layerImageInput.value = '';
+                        openLayerBgAsk(newImg, file);
                     };
                     newImg.src = ev.target.result;
                 };
@@ -6232,19 +6763,7 @@
 
             ctx.clearRect(0, 0, canvas.width, canvas.height);
             if (scratchCanvasGradient) {
-                const g = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
-                const grads = {
-                    purple: ['#667eea', '#764ba2'],
-                    pink: ['#f093fb', '#f5576c'],
-                    blue: ['#4facfe', '#00f2fe'],
-                    green: ['#43e97b', '#38f9d7'],
-                    sunset: ['#fa709a', '#fee140'],
-                    dark: ['#0f172a', '#334155']
-                };
-                const c = grads[scratchCanvasGradient] || ['#ffffff', '#e2e8f0'];
-                g.addColorStop(0, c[0]);
-                g.addColorStop(1, c[1]);
-                ctx.fillStyle = g;
+                ctx.fillStyle = buildCanvasGradient(ctx, canvas.width, canvas.height, scratchCanvasGradient);
             } else {
                 ctx.fillStyle = scratchCanvasColor;
             }
@@ -6278,10 +6797,11 @@
                         ctx.drawImage(layer.img, layer.x, layer.y, layer.w, layer.h);
                     }
                 } else if (layer.type === 'shape') {
-                    ctx.fillStyle = layer.color;
-                    ctx.strokeStyle = layer.color;
-                    ctx.lineWidth = Math.max(3, Math.min(layer.w, layer.h) * 0.04);
                     const lx = layer.x, ly = layer.y, lw = layer.w, lh = layer.h;
+                    const paint = resolveLayerPaint(ctx, layer, lx, ly, lw, lh);
+                    ctx.fillStyle = paint;
+                    ctx.strokeStyle = paint;
+                    ctx.lineWidth = Math.max(3, Math.min(layer.w, layer.h) * 0.04);
                     const cx = lx + lw / 2, cy = ly + lh / 2;
 
                     if (layer.shape === 'rect') {
@@ -6366,7 +6886,11 @@
                     const safeText = sanitizeInput(layer.text);
                     const ff = layer.fontFamily || 'Tajawal';
                     ctx.font = `bold ${layer.size}px "${ff}", Tajawal, sans-serif`;
-                    ctx.fillStyle = layer.color;
+                    const tbw = layer.boxWidth || 200;
+                    const tbh = (layer.height || layer.size * 1.25) || layer.size;
+                    const tx0 = (layer.x || 0) - tbw / 2;
+                    const ty0 = layer.y || 0;
+                    ctx.fillStyle = resolveLayerPaint(ctx, layer, tx0, ty0, tbw, Math.max(tbh, layer.size * 2));
                     const align = layer.align || 'center';
                     ctx.textAlign = align;
                     ctx.textBaseline = 'top';
@@ -6971,9 +7495,138 @@
         }
 
         function setCanvasBgGradient(name) {
+            // إذا كان نص أو شكل محددًا → تدرج على العنصر، وإلا على الخلفية
+            if (activeLayerIndex >= 0 && layers[activeLayerIndex] &&
+                (layers[activeLayerIndex].type === 'text' || layers[activeLayerIndex].type === 'shape')) {
+                layers[activeLayerIndex].gradient = name;
+                scheduleScratchRedraw();
+                return;
+            }
             scratchCanvasGradient = name;
             scheduleScratchRedraw();
         }
+
+        // بناء تدرج جاهز أو مخصص داخل مستطيل (خلفية اللوحة أو عنصر)
+        function buildCanvasGradient(ctx, w, h, grad, ox, oy) {
+            ox = ox || 0;
+            oy = oy || 0;
+            const presets = {
+                purple: ['#667eea', '#764ba2'],
+                pink: ['#f093fb', '#f5576c'],
+                blue: ['#4facfe', '#00f2fe'],
+                green: ['#43e97b', '#38f9d7'],
+                sunset: ['#fa709a', '#fee140'],
+                dark: ['#0f172a', '#334155']
+            };
+            let spec = grad;
+            if (typeof grad === 'string') {
+                const c = presets[grad] || ['#ffffff', '#e2e8f0'];
+                spec = { c1: c[0], c2: c[1], dir: 135, focus: 50 };
+            }
+            if (!spec || typeof spec !== 'object') return '#ffffff';
+            const c1 = spec.c1 || '#f093fb';
+            const c2 = spec.c2 || '#f5576c';
+            const focus = Math.min(0.95, Math.max(0.05, (spec.focus != null ? spec.focus : 50) / 100));
+            const dir = spec.dir;
+            let g;
+            if (dir === 'radial') {
+                const cx = ox + w * focus;
+                const cy = oy + h * (1 - focus);
+                g = ctx.createRadialGradient(cx, cy, 0, cx, cy, Math.max(w, h) * 0.85);
+                g.addColorStop(0, c1);
+                g.addColorStop(1, c2);
+                return g;
+            }
+            const angle = (typeof dir === 'number' ? dir : parseFloat(dir) || 135) * Math.PI / 180;
+            const len = Math.max(w, h);
+            const x0 = ox + w / 2 - Math.cos(angle) * len / 2;
+            const y0 = oy + h / 2 - Math.sin(angle) * len / 2;
+            const x1 = ox + w / 2 + Math.cos(angle) * len / 2;
+            const y1 = oy + h / 2 + Math.sin(angle) * len / 2;
+            g = ctx.createLinearGradient(x0, y0, x1, y1);
+            g.addColorStop(0, c1);
+            g.addColorStop(focus, c1);
+            g.addColorStop(1, c2);
+            return g;
+        }
+
+        function resolveLayerPaint(ctx, layer, x, y, w, h) {
+            if (layer && layer.gradient) {
+                return buildCanvasGradient(ctx, w, h, layer.gradient, x, y);
+            }
+            return layer && layer.color ? layer.color : '#000000';
+        }
+
+        // واجهة التدرج المخصص
+        (function setupCustomGradientUI() {
+            let currentDir = '135';
+            const c1 = document.getElementById('gradColor1');
+            const c2 = document.getElementById('gradColor2');
+            const preview = document.getElementById('gradPreviewSwatch');
+            const focusRange = document.getElementById('gradFocusRange');
+            const focusVal = document.getElementById('gradFocusVal');
+            const applyBtn = document.getElementById('applyCustomGradientBtn');
+            function updatePreview() {
+                if (!preview || !c1 || !c2) return;
+                const f = focusRange ? parseInt(focusRange.value, 10) : 50;
+                if (currentDir === 'radial') {
+                    preview.style.background = 'radial-gradient(circle at ' + f + '% ' + (100 - f) + '%, ' + c1.value + ', ' + c2.value + ')';
+                } else {
+                    const ang = currentDir + 'deg';
+                    preview.style.background = 'linear-gradient(' + ang + ', ' + c1.value + ' 0%, ' + c1.value + ' ' + f + '%, ' + c2.value + ' 100%)';
+                }
+            }
+            document.querySelectorAll('.grad-dir-btn').forEach(function(btn) {
+                btn.addEventListener('click', function() {
+                    document.querySelectorAll('.grad-dir-btn').forEach(function(b) {
+                        b.classList.remove('active');
+                        b.style.background = '';
+                        b.style.color = '';
+                    });
+                    btn.classList.add('active');
+                    btn.style.background = 'linear-gradient(135deg,#8b5cf6,#6d28d9)';
+                    btn.style.color = '#fff';
+                    currentDir = btn.getAttribute('data-dir') || '135';
+                    updatePreview();
+                });
+            });
+            // تمييز الاتجاه الافتراضي
+            const defBtn = document.querySelector('.grad-dir-btn[data-dir="135"]');
+            if (defBtn) {
+                defBtn.style.background = 'linear-gradient(135deg,#8b5cf6,#6d28d9)';
+                defBtn.style.color = '#fff';
+            }
+            if (c1) c1.addEventListener('input', updatePreview);
+            if (c2) c2.addEventListener('input', updatePreview);
+            if (focusRange) {
+                focusRange.addEventListener('input', function() {
+                    if (focusVal) focusVal.textContent = focusRange.value;
+                    updatePreview();
+                });
+            }
+            if (applyBtn) {
+                applyBtn.addEventListener('click', function() {
+                    const dirRaw = currentDir === 'radial' ? 'radial' : (parseFloat(currentDir) || 135);
+                    const gradObj = {
+                        c1: (c1 && c1.value) || '#f093fb',
+                        c2: (c2 && c2.value) || '#f5576c',
+                        dir: dirRaw,
+                        focus: focusRange ? parseInt(focusRange.value, 10) : 50
+                    };
+                    if (activeLayerIndex >= 0 && layers[activeLayerIndex] &&
+                        (layers[activeLayerIndex].type === 'text' || layers[activeLayerIndex].type === 'shape')) {
+                        layers[activeLayerIndex].gradient = gradObj;
+                        scheduleScratchRedraw();
+                        if (typeof showSuccessToast === 'function') showSuccessToast('تم تطبيق التدرج على العنصر ✓');
+                        return;
+                    }
+                    scratchCanvasGradient = gradObj;
+                    scheduleScratchRedraw();
+                    if (typeof showSuccessToast === 'function') showSuccessToast('تم تطبيق التدرج على الخلفية ✓');
+                });
+            }
+            updatePreview();
+        })();
 
         deleteLayerBtn.addEventListener('click', () => {
             if (activeLayerIndex >= 0) {
@@ -7748,19 +8401,28 @@
             const oldActive = activeLayerIndex;
             activeLayerIndex = -1;
             if (mode === 'scratch') renderScratchCanvas();
+            else if (mode === 'classic' && typeof processImageDrawing === 'function') processImageDrawing();
 
-            if (mode === 'classic') {
-                document.getElementById('beforeImg').src = img.src;
-                document.getElementById('beforeItem').style.display = 'flex';
-                document.getElementById('afterItemSingle').style.gridColumn = 'span 1';
-            } else {
-                document.getElementById('beforeItem').style.display = 'none';
-                document.getElementById('afterItemSingle').style.gridColumn = 'span 2';
-            }
-            document.getElementById('afterImg').src = canvas.toDataURL();
-            document.getElementById('compareModal').style.display = 'flex';
-
-            activeLayerIndex = oldActive;
+            const format = (outputFormat && outputFormat.value) || 'image/png';
+            const quality = parseFloat(qualityRange && qualityRange.value) || 0.9;
+            const ext = (format.split('/')[1] || 'png').replace('jpeg', 'jpg');
+            canvas.toBlob(function(blob) {
+                if (!blob) {
+                    activeLayerIndex = oldActive;
+                    return;
+                }
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'vexlii-pro-' + Date.now() + '.' + ext;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+                if (typeof showSuccessToast === 'function') showSuccessToast('تم تنزيل الصورة بنجاح ✓');
+                activeLayerIndex = oldActive;
+                if (mode === 'scratch') renderScratchCanvas();
+            }, format, quality);
         });
 
         // إلغاء تحديد العنصر
@@ -7795,23 +8457,7 @@
             }
         });
 
-        confirmDownloadBtn.addEventListener('click', function() {
-            const format = outputFormat.value || 'image/png';
-            const quality = parseFloat(qualityRange.value) || 0.9;
-            const ext = format.split('/')[1] || 'png';
-
-            canvas.toBlob(function(blob) {
-                const url = URL.createObjectURL(blob);
-                const a = document.createElement('a');
-                a.href = url;
-                a.download = `vexlii-pro-${Date.now()}.${ext}`;
-                document.body.appendChild(a);
-                a.click();
-                document.body.removeChild(a);
-                URL.revokeObjectURL(url);
-                closeCompareModal();
-            }, format, quality);
-        });
+        // التنزيل أصبح مباشرًا من زر الحفظ (بدون نافذة مقارنة)
 
         // ==================== القائمة المنبثقة (الهمبرغر) ====================
         function openBottomSheet() {
@@ -7872,6 +8518,32 @@
             if (aboutModal) aboutModal.addEventListener('click', function(e) { if (e.target === aboutModal) closeModal(aboutModal); });
             if (privacyModal) privacyModal.addEventListener('click', function(e) { if (e.target === privacyModal) closeModal(privacyModal); });
             if (termsModal) termsModal.addEventListener('click', function(e) { if (e.target === termsModal) closeModal(termsModal); });
+        })();
+
+        // دعوة صديق — نسخ نص تسويقي + رابط المنصة
+        (function setupInviteShare() {
+            const btn = document.getElementById('inviteShareBtn');
+            if (!btn) return;
+            btn.addEventListener('click', function() {
+                const link = 'https://vexlii.netlify.app/';
+                const text =
+                    'مرحباً 👋\n' +
+                    'جربوا منصة Vexlii لتعديل وتصميم وضغط الصور بسهولة وأمان — عربية وسريعة وتعمل من المتصفح مباشرة ✨\n' +
+                    link;
+                function done() {
+                    if (typeof showSuccessToast === 'function') showSuccessToast('تم نسخ الدعوة ✓');
+                    else if (typeof showAlert === 'function') showAlert('تمت النسخ ✅', 'الصق الرسالة وشاركها مع أصدقائك.');
+                }
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(text).then(done).catch(function() {
+                        window.prompt('انسخ النص التالي:', text);
+                        done();
+                    });
+                } else {
+                    window.prompt('انسخ النص التالي:', text);
+                    done();
+                }
+            });
         })();
 
         // ==================== توليد رمز QR ====================
