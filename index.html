@@ -99,14 +99,48 @@
         .container {
             width: 100%;
             max-width: 520px;
-            background: rgba(255, 255, 255, 0.96);
-            backdrop-filter: blur(12px);
+            background: rgba(255, 255, 255, 0.97);
             padding: 22px;
             border-radius: 24px;
-            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
             color: #1e293b;
             text-align: center;
             position: relative;
+            border: 1px solid rgba(233, 213, 255, 0.9);
+            /* ظل ثابت على الموبايل — الحركة المستمرة للـ box-shadow مكلفة */
+            box-shadow:
+                0 0 0 1px rgba(167, 139, 250, 0.28),
+                0 0 22px rgba(139, 92, 246, 0.28),
+                0 16px 32px rgba(15, 23, 42, 0.2);
+        }
+        @media (min-width: 768px) {
+            .container {
+                backdrop-filter: blur(10px);
+                animation: galleryFrameGlow 5s ease-in-out infinite;
+            }
+            @keyframes galleryFrameGlow {
+                0%, 100% {
+                    box-shadow:
+                        0 0 0 1px rgba(167, 139, 250, 0.22),
+                        0 0 18px rgba(139, 92, 246, 0.26),
+                        0 16px 32px rgba(15, 23, 42, 0.2);
+                }
+                50% {
+                    box-shadow:
+                        0 0 0 1px rgba(196, 181, 253, 0.45),
+                        0 0 26px rgba(139, 92, 246, 0.36),
+                        0 16px 32px rgba(15, 23, 42, 0.22);
+                }
+            }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .container,
+            .sdz-btn[data-sdz="edit"],
+            .logo-title,
+            .btn-scratch-start,
+            .template-card.custom-size-card,
+            .template-card.custom-size-card::after {
+                animation: none !important;
+            }
         }
         .header-bar {
             display: flex;
@@ -1068,6 +1102,109 @@
             border-color: #fbcfe8;
         }
         .sheet-social-btn:active { transform: scale(0.97); }
+        /* منطقة الإفلات الذكية */
+        .upload-area.sdz-dragover {
+            border-color: #7c3aed !important;
+            background: linear-gradient(135deg, #f5f3ff, #ede9fe) !important;
+            box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.25);
+            transform: scale(1.01);
+        }
+        .smart-drop-zone {
+            display: none;
+            margin: 10px 0 4px;
+            padding: 12px;
+            border-radius: 16px;
+            border: 1px solid #ddd6fe;
+            background: linear-gradient(135deg, #faf5ff, #f5f3ff);
+            box-shadow: 0 6px 18px rgba(109, 40, 217, 0.08);
+        }
+        .smart-drop-zone.show { display: block; }
+        .sdz-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 8px;
+        }
+        .sdz-title {
+            font-size: 0.8rem;
+            font-weight: 800;
+            color: #5b21b6;
+        }
+        .sdz-clear {
+            border: none;
+            background: #ede9fe;
+            color: #6d28d9;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            font-size: 1rem;
+            font-weight: 900;
+            cursor: pointer;
+            line-height: 1;
+        }
+        .sdz-preview-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+        .sdz-preview-row img {
+            width: 56px;
+            height: 56px;
+            object-fit: cover;
+            border-radius: 12px;
+            border: 1px solid #e9d5ff;
+            background: #fff;
+        }
+        .sdz-name {
+            font-size: 0.78rem;
+            font-weight: 800;
+            color: #1e293b;
+            word-break: break-all;
+        }
+        .sdz-size {
+            font-size: 0.7rem;
+            color: #64748b;
+            margin-top: 2px;
+        }
+        .sdz-actions {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6px;
+        }
+        .sdz-btn {
+            border: 1px solid #c4b5fd;
+            background: #fff;
+            color: #5b21b6;
+            border-radius: 12px;
+            padding: 10px 8px;
+            font-size: 0.78rem;
+            font-weight: 800;
+            cursor: pointer;
+            font-family: inherit;
+        }
+        .sdz-btn:active { transform: scale(0.97); background: #f5f3ff; }
+        /* وميض خفيف لزر التعديل — بدون filter (أرخص على الموبايل) */
+        .sdz-btn[data-sdz="edit"] {
+            border-color: #8b5cf6;
+            color: #5b21b6;
+            background: #f5f3ff;
+            animation: sdzEditPulse 1.8s ease-in-out infinite;
+        }
+        @keyframes sdzEditPulse {
+            0%, 100% {
+                background: #fff;
+                color: #5b21b6;
+                border-color: #c4b5fd;
+                opacity: 1;
+            }
+            50% {
+                background: #7c3aed;
+                color: #fff;
+                border-color: #6d28d9;
+                opacity: 1;
+            }
+        }
         .sheet-link-btn .icon {
             font-size: 1.25rem;
             width: 28px;
@@ -1223,7 +1360,7 @@
             background: linear-gradient(145deg, #faf5ff, #ede9fe);
             color: #6d28d9;
             box-shadow: 0 0 0 1px rgba(139, 92, 246, 0.15), 0 4px 14px rgba(139, 92, 246, 0.18);
-            animation: customCardPulse 2.8s ease-in-out infinite;
+            /* بدون نبض مستمر — اللمعان فقط عند فتح نافذة المقاسات */
         }
         .template-card.custom-size-card small {
             color: #7c3aed;
@@ -1785,8 +1922,29 @@
         <div id="mainWelcomeSection">
             <label class="upload-area" id="uploadLabel">
                 <p style="color: #7c3aed; font-weight: 800; font-size: 1.05rem;">📁 اضغط هنا لاختيار صورة آمنة</p>
-                <span style="font-size: 0.75rem; color: #8b5cf6; display: block; margin-top: 5px;">يدعم PNG, JPG, WEBP, GIF, BMP</span>
+                <span style="font-size: 0.75rem; color: #8b5cf6; display: block; margin-top: 5px;">بعد الاختيار تظهر أدوات سريعة · PNG, JPG, WEBP · سحب / لصق أيضاً</span>
             </label>
+
+            <!-- منطقة الإفلات الذكية: تظهر بعد سحب أو لصق صورة -->
+            <div id="smartDropZone" class="smart-drop-zone" aria-live="polite">
+                <div class="sdz-head">
+                    <span class="sdz-title">صورة جاهزة — اختر أداة</span>
+                    <button type="button" id="sdzClearBtn" class="sdz-clear" aria-label="إغلاق">×</button>
+                </div>
+                <div class="sdz-preview-row">
+                    <img id="sdzPreview" alt="معاينة" />
+                    <div class="sdz-meta">
+                        <div id="sdzName" class="sdz-name">صورة</div>
+                        <div id="sdzSize" class="sdz-size"></div>
+                    </div>
+                </div>
+                <div class="sdz-actions">
+                    <button type="button" class="sdz-btn" data-sdz="edit">✏️ تعديل</button>
+                    <button type="button" class="sdz-btn" data-sdz="bg">🪄 خلفية</button>
+                    <button type="button" class="sdz-btn" data-sdz="compress">🗜️ ضغط</button>
+                    <button type="button" class="sdz-btn" data-sdz="color">🎨 ألوان</button>
+                </div>
+            </div>
 
             <button class="btn-scratch-start" id="openScratchModalBtn">✨ بدء تصميم جديد بمقاسات مخصصة</button>
 
@@ -1876,8 +2034,13 @@
                         <option value="image/jpeg">JPG</option>
                         <option value="image/webp">WEBP</option>
                         <option value="image/png">PNG</option>
+                        <option value="application/pdf">PDF</option>
                     </select>
                 </div>
+                <label style="display:flex; align-items:center; gap:8px; cursor:pointer; font-size:0.78rem; margin-bottom:8px;">
+                    <input type="checkbox" id="homeCompressStripExif" checked style="width:16px;height:16px;">
+                    إزالة بيانات الصورة (EXIF)
+                </label>
                 <button type="button" class="btn btn-success" id="homeCompressDownloadBtn" style="width:100%; margin:0;">⬇️ تنزيل الصورة</button>
                 <p id="homeCompressStatus" style="font-size:0.72rem; color:#64748b; margin-top:8px; display:none;"></p>
             </div>
@@ -2246,6 +2409,7 @@
             <p style="text-align:center; font-size:0.75rem; color:#94a3b8; font-weight:700; margin:14px 0 6px;">اضغط على إحداها للبدء</p>
             <div class="decorative-tags" id="homeQuickIcons" aria-label="اختصارات سريعة" style="margin-top:6px; padding-top:10px;">
                 <button type="button" class="tag-pill-btn" data-home-action="design">تصميم</button>
+                <button type="button" class="tag-pill-btn" data-home-action="manuscripts">مخطوطات</button>
                 <button type="button" class="tag-pill-btn" data-home-action="photo">اختيار صور</button>
                 <button type="button" class="tag-pill-btn" data-home-action="edit">تعديل</button>
                 <button type="button" class="tag-pill-btn" data-home-action="draw">رسم</button>
@@ -2460,11 +2624,19 @@
                     <option value="image/webp">WEBP (ضغط مميز وحجم صغير)</option>
                     <option value="image/jpeg">JPG (الصيغة القياسية)</option>
                     <option value="image/png">PNG (دقة عالية وشفافية)</option>
+                    <option value="application/pdf">PDF (جاهز للطباعة)</option>
                 </select>
             </div>
             <div class="control-group">
                 <label>جودة الصورة والضغط: <span id="qualityVal">80</span>%</label>
                 <input type="range" id="qualityRange" min="0.1" max="1.0" step="0.05" value="0.8">
+            </div>
+            <div class="control-group" style="margin-top:6px;">
+                <label style="display:flex; align-items:center; gap:8px; cursor:pointer; font-size:0.82rem;">
+                    <input type="checkbox" id="stripExifCheck" checked style="width:18px;height:18px;">
+                    إزالة بيانات الصورة (EXIF) عند التنزيل
+                </label>
+                <p style="font-size:0.68rem;color:#64748b;margin:4px 0 0;">يحذف معلومات الجهاز/الموقع المخفية من الملف لحماية خصوصيتك. التنزيل عبر اللوحة ينظّف البيانات تلقائيًا.</p>
             </div>
             <div class="stats-box">
                 <div class="stat-item">الحجم الأصلي: <br><span id="originalSize">0 KB</span></div>
@@ -2720,6 +2892,22 @@
                 <div class="filter-card" onclick="addSticker('صيف سعيد')">صيف سعيد</div>
                 <div class="filter-card" onclick="addSticker('عودة المدارس')">عودة المدارس</div>
                 <div class="filter-card" onclick="addSticker('عرض نهاية الأسبوع')">عرض نهاية الأسبوع</div>
+            </div>
+            <p id="manuscriptsSection" style="font-size:0.75rem;font-weight:800;color:#6d28d9;margin:12px 0 4px;">📜 مخطوطات عربية</p>
+            <p style="font-size:0.7rem;color:#64748b;margin:0 0 6px;">عبارات بخطوط مخطوطية — اضغط للإضافة في منتصف اللوحة</p>
+            <div class="filters-grid" style="grid-template-columns:1fr 1fr;gap:8px;">
+                <div class="filter-card" style="font-family:'Amiri',serif;font-size:0.95rem;" onclick="addManuscript('بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ','Amiri','#b45309')">بسم الله الرحمن الرحيم</div>
+                <div class="filter-card" style="font-family:'Scheherazade New',serif;font-size:0.95rem;" onclick="addManuscript('الحمد لله','Scheherazade New','#92400e')">الحمد لله</div>
+                <div class="filter-card" style="font-family:'Reem Kufi',sans-serif;" onclick="addManuscript('سبحان الله','Reem Kufi','#1e293b')">سبحان الله</div>
+                <div class="filter-card" style="font-family:'Lateef',serif;font-size:1.05rem;" onclick="addManuscript('ما شاء الله','Lateef','#b45309')">ما شاء الله</div>
+                <div class="filter-card" style="font-family:'Noto Naskh Arabic',serif;" onclick="addManuscript('اللهم بارك','Noto Naskh Arabic','#334155')">اللهم بارك</div>
+                <div class="filter-card" style="font-family:'Amiri',serif;" onclick="addManuscript('في حفظ الله','Amiri','#1e293b')">في حفظ الله</div>
+                <div class="filter-card" style="font-family:'Scheherazade New',serif;" onclick="addManuscript('أهلاً وسهلاً','Scheherazade New','#6d28d9')">أهلاً وسهلاً</div>
+                <div class="filter-card" style="font-family:'Reem Kufi',sans-serif;" onclick="addManuscript('كل عام وأنتم بخير','Reem Kufi','#b45309')">كل عام وأنتم بخير</div>
+                <div class="filter-card" style="font-family:'Amiri',serif;" onclick="addManuscript('العلم نور','Amiri','#1e293b')">العلم نور</div>
+                <div class="filter-card" style="font-family:'Lateef',serif;font-size:1.05rem;" onclick="addManuscript('حبّ الحياة','Lateef','#be185d')">حبّ الحياة</div>
+                <div class="filter-card" style="font-family:'Noto Naskh Arabic',serif;" onclick="addManuscript('صبرٌ جميل','Noto Naskh Arabic','#334155')">صبرٌ جميل</div>
+                <div class="filter-card" style="font-family:'Scheherazade New',serif;" onclick="addManuscript('تفاؤل وأمل','Scheherazade New','#6d28d9')">تفاؤل وأمل</div>
             </div>
         </div>
 
@@ -3065,7 +3253,27 @@
         </div>
     </div>
 
-    <!-- تم تبسيط التنزيل المباشر بدون مقارنة بالسحب لتسريع المنصة -->
+    <!-- معاينة قبل / بعد ثم تنزيل نهائي (لوضع التعديل) -->
+    <div class="modal-overlay" id="exportPreviewModal" style="display:none;">
+        <div class="modal-box" style="max-width:480px;">
+            <h3>✨ قبل التعديل وبعده</h3>
+            <p style="font-size:0.82rem;color:#64748b;">راجع النتيجة ثم أكّد التنزيل النهائي</p>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0;">
+                <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:8px;">
+                    <div style="font-size:0.72rem;font-weight:800;color:#64748b;margin-bottom:6px;">قبل</div>
+                    <img id="exportBeforeImg" alt="قبل" style="width:100%;max-height:180px;object-fit:contain;border-radius:8px;background:#fff;">
+                </div>
+                <div style="background:#f5f3ff;border:1px solid #ddd6fe;border-radius:12px;padding:8px;">
+                    <div style="font-size:0.72rem;font-weight:800;color:#6d28d9;margin-bottom:6px;">بعد</div>
+                    <img id="exportAfterImg" alt="بعد" style="width:100%;max-height:180px;object-fit:contain;border-radius:8px;background:#fff;">
+                </div>
+            </div>
+            <div class="modal-actions" style="flex-wrap:wrap;gap:8px;">
+                <button type="button" class="btn btn-success" id="exportConfirmBtn">💾 تنزيل نهائي</button>
+                <button type="button" class="btn btn-secondary" id="exportCancelBtn">تعديل إضافي</button>
+            </div>
+        </div>
+    </div>
 
     <div id="vexliiSuccessToast" role="status" aria-live="polite">
         <span class="ok-dot">✓</span>
@@ -3661,9 +3869,19 @@
             }
         })();
 
+        // عند الاختيار من الرئيسية → صندوق الأدوات الذكي أولاً (مهم للموبايل)
+        let _sdzBypassClassic = false;
         imageInput.addEventListener('change', function(event) {
             const file = event.target.files[0];
             if (!file) return;
+
+            const onHome = mainWelcomeSection && mainWelcomeSection.style.display !== 'none';
+            if (onHome && !_sdzBypassClassic && typeof window._sdzAcceptFile === 'function') {
+                imageInput.value = '';
+                window._sdzAcceptFile(file);
+                return;
+            }
+            _sdzBypassClassic = false;
 
             if (file.size > 15 * 1024 * 1024) {
                 showAlert("حجم كبير ⚠️", "يرجى اختيار صورة أقل من 15 ميجابايت.");
@@ -3760,6 +3978,190 @@
             scratchModal.style.display = 'flex';
         });
 
+        // منطقة الإفلات الذكية: سحب / إفلات / لصق صورة → أدوات سريعة
+        (function setupSmartDropZone() {
+            const welcome = document.getElementById('mainWelcomeSection');
+            const uploadArea = document.getElementById('uploadLabel');
+            const zone = document.getElementById('smartDropZone');
+            const preview = document.getElementById('sdzPreview');
+            const nameEl = document.getElementById('sdzName');
+            const sizeEl = document.getElementById('sdzSize');
+            const clearBtn = document.getElementById('sdzClearBtn');
+            if (!welcome || !zone) return;
+
+            let pendingFile = null;
+            let previewUrl = null;
+            const ALLOWED = ['image/jpeg', 'image/png', 'image/webp', 'image/gif', 'image/bmp'];
+
+            function clearPending() {
+                pendingFile = null;
+                if (previewUrl) {
+                    try { URL.revokeObjectURL(previewUrl); } catch (e) {}
+                    previewUrl = null;
+                }
+                zone.classList.remove('show');
+                if (preview) preview.removeAttribute('src');
+                if (nameEl) nameEl.textContent = 'صورة';
+                if (sizeEl) sizeEl.textContent = '';
+            }
+
+            function assignToInput(inputId, file) {
+                const input = document.getElementById(inputId);
+                if (!input || !file) return false;
+                try {
+                    const dt = new DataTransfer();
+                    dt.items.add(file);
+                    input.files = dt.files;
+                    input.dispatchEvent(new Event('change', { bubbles: true }));
+                    return true;
+                } catch (e) {
+                    return false;
+                }
+            }
+
+            function openHomeTool(action) {
+                const btn = document.querySelector('#homeQuickIcons .tag-pill-btn[data-home-action="' + action + '"]');
+                if (btn) btn.click();
+            }
+
+            function showPending(file) {
+                pendingFile = file;
+                if (previewUrl) {
+                    try { URL.revokeObjectURL(previewUrl); } catch (e) {}
+                }
+                previewUrl = URL.createObjectURL(file);
+                if (preview) preview.src = previewUrl;
+                if (nameEl) nameEl.textContent = file.name || 'صورة';
+                if (sizeEl) sizeEl.textContent = (file.size / 1024).toFixed(1) + ' KB';
+                zone.classList.add('show');
+                try { zone.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch (e) {}
+            }
+
+            function acceptFile(file) {
+                if (!file) return;
+                if (file.size > 15 * 1024 * 1024) {
+                    showAlert('حجم كبير ⚠️', 'يرجى اختيار صورة أقل من 15 ميجابايت.');
+                    return;
+                }
+                const typeOk = ALLOWED.indexOf(file.type) !== -1 || /\.(jpe?g|png|webp|gif|bmp)$/i.test(file.name || '');
+                if (!typeOk) {
+                    showAlert('ملف غير مدعوم 🛡️', 'يُسمح بالصور فقط (JPG, PNG, WEBP, GIF, BMP).');
+                    return;
+                }
+                validateImageMagicBytes(file, function(isValid) {
+                    if (!isValid) {
+                        showAlert('حظر أمني 🛡️', 'الملف ليس صورة حقيقية صالحة.');
+                        return;
+                    }
+                    showPending(file);
+                });
+            }
+            // للوصول من اختيار الملف على الموبايل
+            window._sdzAcceptFile = acceptFile;
+
+            function pickFromDataTransfer(dt) {
+                if (!dt) return null;
+                if (dt.files && dt.files.length) {
+                    for (let i = 0; i < dt.files.length; i++) {
+                        const f = dt.files[i];
+                        if (f && (f.type || '').indexOf('image/') === 0) return f;
+                    }
+                    return dt.files[0];
+                }
+                if (dt.items && dt.items.length) {
+                    for (let i = 0; i < dt.items.length; i++) {
+                        const it = dt.items[i];
+                        if (it.kind === 'file') {
+                            const f = it.getAsFile();
+                            if (f && (f.type || '').indexOf('image/') === 0) return f;
+                        }
+                    }
+                }
+                return null;
+            }
+
+            // سحب فوق منطقة الرفع أو الرئيسية
+            function onDragOver(e) {
+                if (!e.dataTransfer) return;
+                e.preventDefault();
+                e.dataTransfer.dropEffect = 'copy';
+                if (uploadArea) uploadArea.classList.add('sdz-dragover');
+            }
+            function onDragLeave(e) {
+                if (uploadArea) uploadArea.classList.remove('sdz-dragover');
+            }
+            function onDrop(e) {
+                e.preventDefault();
+                if (uploadArea) uploadArea.classList.remove('sdz-dragover');
+                // فقط على الصفحة الرئيسية
+                if (welcome.style.display === 'none') return;
+                const file = pickFromDataTransfer(e.dataTransfer);
+                if (file) acceptFile(file);
+            }
+
+            if (uploadArea) {
+                uploadArea.addEventListener('dragover', onDragOver);
+                uploadArea.addEventListener('dragleave', onDragLeave);
+                uploadArea.addEventListener('drop', onDrop);
+            }
+            welcome.addEventListener('dragover', onDragOver);
+            welcome.addEventListener('dragleave', onDragLeave);
+            welcome.addEventListener('drop', onDrop);
+
+            // لصق صورة (Ctrl+V) على الصفحة الرئيسية
+            document.addEventListener('paste', function(e) {
+                if (welcome.style.display === 'none') return;
+                const t = e.target;
+                if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable)) return;
+                const items = e.clipboardData && e.clipboardData.items;
+                if (!items) return;
+                for (let i = 0; i < items.length; i++) {
+                    if (items[i].type && items[i].type.indexOf('image/') === 0) {
+                        const f = items[i].getAsFile();
+                        if (f) {
+                            e.preventDefault();
+                            acceptFile(f);
+                            break;
+                        }
+                    }
+                }
+            });
+
+            if (clearBtn) clearBtn.addEventListener('click', clearPending);
+
+            zone.addEventListener('click', function(e) {
+                const btn = e.target.closest('[data-sdz]');
+                if (!btn || !pendingFile) return;
+                const act = btn.getAttribute('data-sdz');
+                const file = pendingFile;
+
+                if (act === 'edit') {
+                    _sdzBypassClassic = true;
+                    assignToInput('imageInput', file);
+                    clearPending();
+                    return;
+                }
+                if (act === 'bg') {
+                    openHomeTool('bg');
+                    setTimeout(function() { assignToInput('homeBgInput', file); }, 60);
+                    clearPending();
+                    return;
+                }
+                if (act === 'compress') {
+                    openHomeTool('compress');
+                    setTimeout(function() { assignToInput('homeCompressInput', file); }, 60);
+                    clearPending();
+                    return;
+                }
+                if (act === 'color') {
+                    openHomeTool('color');
+                    setTimeout(function() { assignToInput('homeColorInput', file); }, 60);
+                    clearPending();
+                    return;
+                }
+            });
+        })();
+
         // اختصارات الصفحة الرئيسية
         (function setupHomeQuickIcons() {
             const wrap = document.getElementById('homeQuickIcons');
@@ -3803,7 +4205,15 @@
                 const action = btn.getAttribute('data-home-action');
                 if (action === 'design') {
                     hidePanels();
+                    window._preferManuscripts = false;
                     if (openScratchModalBtn) openScratchModalBtn.click();
+                } else if (action === 'manuscripts') {
+                    hidePanels();
+                    window._preferManuscripts = true;
+                    if (openScratchModalBtn) openScratchModalBtn.click();
+                    if (typeof showSuccessToast === 'function') {
+                        showSuccessToast('اختر مقاس اللوحة ثم ستفتح المخطوطات');
+                    }
                 } else if (action === 'photo' || action === 'edit') {
                     hidePanels();
                     if (uploadLabel) uploadLabel.click();
@@ -3906,6 +4316,21 @@
                             cx.drawImage(img, 0, 0, w, h);
                             const format = (formatSel && formatSel.value) || 'image/jpeg';
                             const q = Math.min(1, Math.max(0.4, (parseInt(qualityRange && qualityRange.value, 10) || 80) / 100));
+                            if (format === 'application/pdf') {
+                                canvasToPdfBlob(c, q, function(blob) {
+                                    if (!blob) {
+                                        setStatus('تعذر إنشاء PDF.', true);
+                                        return;
+                                    }
+                                    const a = document.createElement('a');
+                                    a.href = URL.createObjectURL(blob);
+                                    a.download = 'vexlii-compress-' + Date.now() + '.pdf';
+                                    a.click();
+                                    setStatus('تم تنزيل PDF ✓ الحجم تقريبًا ' + (blob.size / 1024).toFixed(1) + ' KB', false);
+                                    showSuccessToast('تم تنزيل PDF ✓');
+                                });
+                                return;
+                            }
                             c.toBlob(function(blob) {
                                 if (!blob) {
                                     setStatus('تعذر إنشاء الصورة.', true);
@@ -3916,7 +4341,7 @@
                                 const ext = format === 'image/png' ? 'png' : (format === 'image/webp' ? 'webp' : 'jpg');
                                 a.download = 'vexlii-compress-' + Date.now() + '.' + ext;
                                 a.click();
-                                setStatus('تم التنزيل ✓ الحجم تقريبًا ' + (blob.size / 1024).toFixed(1) + ' KB', false);
+                                setStatus('تم التنزيل ✓ الحجم تقريبًا ' + (blob.size / 1024).toFixed(1) + ' KB (بدون EXIF)', false);
                                 showSuccessToast('تم ضغط الصورة وتنزيلها ✓');
                             }, format, q);
                         };
@@ -5888,7 +6313,21 @@
             homeTriggerBtn.style.display = 'block';
 
             document.querySelectorAll('.panel-section').forEach(p => p.style.display = 'none');
-            document.getElementById('scratchTextPanel').style.display = 'flex';
+            const preferMs = !!window._preferManuscripts;
+            window._preferManuscripts = false;
+            if (preferMs) {
+                const stickers = document.getElementById('stickersPanel');
+                if (stickers) stickers.style.display = 'flex';
+                document.querySelectorAll('#scratchToolbar .tool-btn').forEach(b => b.classList.remove('active'));
+                const stBtn = document.querySelector('#scratchToolbar .tool-btn[data-target="stickersPanel"]');
+                if (stBtn) stBtn.classList.add('active');
+                setTimeout(function() {
+                    const sec = document.getElementById('manuscriptsSection');
+                    if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                }, 200);
+            } else {
+                document.getElementById('scratchTextPanel').style.display = 'flex';
+            }
 
             // حدود حجم النص والمقابض حسب مقاس اللوحة الجديد
             syncTextSizeSliderLimits();
@@ -6732,6 +7171,48 @@
             syncScratchTextInputs();
             updateLayersUI();
             renderScratchCanvas();
+        }
+
+        /** إضافة مخطوطة عربية بخط مناسب وظل ناعم */
+        function addManuscript(text, fontFamily, color) {
+            if (mode !== 'scratch') {
+                if (typeof showAlert === 'function') showAlert('المخطوطات', 'ادخل إلى التصميم الحر أولًا ثم اختر مخطوطة.');
+                return;
+            }
+            const safe = String(text || '').slice(0, 120);
+            const font = String(fontFamily || 'Amiri').slice(0, 40);
+            const col = (/^#[0-9A-Fa-f]{6}$/.test(String(color || '')) ? color : '#1e293b');
+            const textSize = Math.max(36, Math.min(getMaxTextSize() * 0.32, getDefaultTextSize() * 1.55));
+            const apply = function() {
+                ctx.font = `bold ${textSize}px "${font}", "Amiri", serif`;
+                const metrics = ctx.measureText(safe);
+                layers.push({
+                    type: 'text',
+                    text: safe,
+                    x: canvas.width / 2,
+                    y: canvas.height / 2,
+                    size: textSize,
+                    color: col,
+                    boxWidth: Math.max(metrics.width + textSize * 1.2, textSize * 5),
+                    opacity: 1.0,
+                    align: 'center',
+                    strokeWidth: 0,
+                    strokeColor: '#000000',
+                    fontFamily: font,
+                    shadow: 'soft',
+                    rotation: 0
+                });
+                activeLayerIndex = layers.length - 1;
+                syncScratchTextInputs();
+                updateLayersUI();
+                renderScratchCanvas();
+                if (typeof showSuccessToast === 'function') showSuccessToast('تمت إضافة المخطوطة');
+            };
+            if (document.fonts && document.fonts.load) {
+                document.fonts.load(`bold ${textSize}px "${font}"`).then(apply).catch(apply);
+            } else {
+                apply();
+            }
         }
 
         document.querySelectorAll('.tool-btn[data-target]').forEach(btn => {
@@ -8229,11 +8710,126 @@
         }
         function setTextColor(color) { currentTextColor = color; processImageDrawing(); }
 
+        // تحويل اللوحة إلى PDF محلي بسيط (صفحة واحدة) — بدون مكتبات خارجية
+        function canvasToPdfBlob(sourceCanvas, quality, callback) {
+            try {
+                const q = Math.min(0.95, Math.max(0.5, quality || 0.9));
+                const dataUrl = sourceCanvas.toDataURL('image/jpeg', q);
+                const base64 = dataUrl.split(',')[1] || '';
+                const bin = atob(base64);
+                const imgLen = bin.length;
+                const imgBytes = new Uint8Array(imgLen);
+                for (let i = 0; i < imgLen; i++) imgBytes[i] = bin.charCodeAt(i);
+
+                const w = sourceCanvas.width;
+                const h = sourceCanvas.height;
+                // أبعاد الصفحة بنقاط PDF (نقطة ≈ 1/72 إنش) — نبقي نسبة الصورة
+                const pageW = w;
+                const pageH = h;
+
+                function enc(s) {
+                    const u = new Uint8Array(s.length);
+                    for (let i = 0; i < s.length; i++) u[i] = s.charCodeAt(i) & 0xff;
+                    return u;
+                }
+                function concat(parts) {
+                    let total = 0;
+                    for (let i = 0; i < parts.length; i++) total += parts[i].length;
+                    const out = new Uint8Array(total);
+                    let off = 0;
+                    for (let i = 0; i < parts.length; i++) {
+                        out.set(parts[i], off);
+                        off += parts[i].length;
+                    }
+                    return out;
+                }
+
+                const objs = [];
+                objs[1] = enc('1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n');
+                objs[2] = enc('2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n');
+                objs[3] = enc('3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ' + pageW + ' ' + pageH + '] /Resources << /XObject << /Im0 4 0 R >> >> /Contents 5 0 R >>\nendobj\n');
+                const imgHeader = enc('4 0 obj\n<< /Type /XObject /Subtype /Image /Width ' + w + ' /Height ' + h + ' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ' + imgLen + ' >>\nstream\n');
+                const imgFooter = enc('\nendstream\nendobj\n');
+                objs[4] = concat([imgHeader, imgBytes, imgFooter]);
+                const content = 'q\n' + pageW + ' 0 0 ' + pageH + ' 0 0 cm\n/Im0 Do\nQ\n';
+                objs[5] = enc('5 0 obj\n<< /Length ' + content.length + ' >>\nstream\n' + content + 'endstream\nendobj\n');
+
+                const header = enc('%PDF-1.4\n%\xFF\xFF\xFF\xFF\n');
+                const parts = [header];
+                const offsets = [0];
+                let offset = header.length;
+                for (let n = 1; n <= 5; n++) {
+                    offsets[n] = offset;
+                    parts.push(objs[n]);
+                    offset += objs[n].length;
+                }
+                let xref = 'xref\n0 6\n0000000000 65535 f \n';
+                for (let n = 1; n <= 5; n++) {
+                    xref += String(offsets[n]).padStart(10, '0') + ' 00000 n \n';
+                }
+                const xrefBytes = enc(xref);
+                const startXref = offset;
+                const trailer = enc('trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n' + startXref + '\n%%EOF\n');
+                parts.push(xrefBytes);
+                parts.push(trailer);
+                callback(new Blob([concat(parts)], { type: 'application/pdf' }));
+            } catch (e) {
+                console.error(e);
+                callback(null);
+            }
+        }
+
+        function downloadCanvasResult(sourceCanvas, format, quality, baseName) {
+            const q = parseFloat(quality) || 0.9;
+            const strip = document.getElementById('stripExifCheck');
+            // إعادة الرسم على Canvas تزيل EXIF دائمًا — الخيار للتأكيد والوضوح للمستخدم
+            if (format === 'application/pdf') {
+                canvasToPdfBlob(sourceCanvas, q, function(blob) {
+                    if (!blob) {
+                        if (typeof showAlert === 'function') showAlert('تعذر PDF', 'لم نتمكن من إنشاء ملف PDF.');
+                        return;
+                    }
+                    const url = URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.href = url;
+                    a.download = (baseName || 'vexlii') + '-' + Date.now() + '.pdf';
+                    document.body.appendChild(a);
+                    a.click();
+                    document.body.removeChild(a);
+                    URL.revokeObjectURL(url);
+                    const msg = (strip && strip.checked) ? 'تم تنزيل PDF بدون بيانات EXIF ✓' : 'تم تنزيل PDF ✓';
+                    if (typeof showSuccessToast === 'function') showSuccessToast(msg);
+                });
+                return;
+            }
+            sourceCanvas.toBlob(function(blob) {
+                if (!blob) return;
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                const ext = format === 'image/png' ? 'png' : (format === 'image/webp' ? 'webp' : 'jpg');
+                a.download = (baseName || 'vexlii') + '-' + Date.now() + '.' + ext;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+                const msg = (strip && strip.checked) ? 'تم التنزيل مع إزالة EXIF ✓' : 'تم تنزيل الصورة بنجاح ✓';
+                if (typeof showSuccessToast === 'function') showSuccessToast(msg);
+            }, format === 'application/pdf' ? 'image/jpeg' : format, q);
+        }
+
         function updateEstimatedSize() {
             const format = outputFormat.value;
             const quality = parseFloat(qualityRange.value);
             qualityVal.textContent = Math.round(quality * 100);
-
+            if (format === 'application/pdf') {
+                // تقدير تقريبي لحجم PDF ≈ JPEG + هامش صغير
+                const dataUrl = canvas.toDataURL('image/jpeg', quality);
+                const base64Length = dataUrl.length - (dataUrl.indexOf(',') + 1);
+                const blobSize = (base64Length * 3) / 4 + 2048;
+                newSizeSpan.textContent = (blobSize / 1024).toFixed(1) + ' KB (PDF)';
+                return;
+            }
             const dataUrl = canvas.toDataURL(format, quality);
             const base64Length = dataUrl.length - (dataUrl.indexOf(',') + 1);
             const blobSize = (base64Length * 3) / 4;
@@ -8396,6 +8992,52 @@
             outputFormat.value = "image/webp";
         }
 
+        // معاينة قبل/بعد عند تنزيل صورة معدّلة (classic)
+        (function setupExportPreview() {
+            const modal = document.getElementById('exportPreviewModal');
+            const beforeImg = document.getElementById('exportBeforeImg');
+            const afterImg = document.getElementById('exportAfterImg');
+            const confirmBtn = document.getElementById('exportConfirmBtn');
+            const cancelBtn = document.getElementById('exportCancelBtn');
+            let pending = null; // { format, quality, restoreActive }
+
+            function closeExportPreview() {
+                if (modal) modal.style.display = 'none';
+                if (pending && typeof pending.restoreActive === 'number') {
+                    activeLayerIndex = pending.restoreActive;
+                    if (mode === 'scratch') renderScratchCanvas();
+                }
+                pending = null;
+            }
+            if (cancelBtn) cancelBtn.addEventListener('click', closeExportPreview);
+            if (modal) modal.addEventListener('click', function(e) {
+                if (e.target === modal) closeExportPreview();
+            });
+            if (confirmBtn) confirmBtn.addEventListener('click', function() {
+                if (!pending) { closeExportPreview(); return; }
+                const format = pending.format;
+                const quality = pending.quality;
+                const restore = pending.restoreActive;
+                pending = null;
+                if (modal) modal.style.display = 'none';
+                downloadCanvasResult(canvas, format, quality, 'vexlii-pro');
+                activeLayerIndex = restore;
+                if (mode === 'scratch') renderScratchCanvas();
+            });
+
+            window._openExportPreviewIfNeeded = function(format, quality, restoreActive) {
+                // قبل/بعد فقط عندما توجد صورة أصلية (وضع التعديل)
+                if (mode === 'classic' && img && img.src && beforeImg && afterImg && modal) {
+                    beforeImg.src = img.src;
+                    afterImg.src = canvas.toDataURL('image/jpeg', 0.85);
+                    pending = { format: format, quality: quality, restoreActive: restoreActive };
+                    modal.style.display = 'flex';
+                    return true;
+                }
+                return false;
+            };
+        })();
+
         downloadBtn.addEventListener('click', function() {
             if (mode === 'scratch') saveCurrentPage();
             const oldActive = activeLayerIndex;
@@ -8405,24 +9047,15 @@
 
             const format = (outputFormat && outputFormat.value) || 'image/png';
             const quality = parseFloat(qualityRange && qualityRange.value) || 0.9;
-            const ext = (format.split('/')[1] || 'png').replace('jpeg', 'jpg');
-            canvas.toBlob(function(blob) {
-                if (!blob) {
-                    activeLayerIndex = oldActive;
-                    return;
-                }
-                const url = URL.createObjectURL(blob);
-                const a = document.createElement('a');
-                a.href = url;
-                a.download = 'vexlii-pro-' + Date.now() + '.' + ext;
-                document.body.appendChild(a);
-                a.click();
-                document.body.removeChild(a);
-                URL.revokeObjectURL(url);
-                if (typeof showSuccessToast === 'function') showSuccessToast('تم تنزيل الصورة بنجاح ✓');
-                activeLayerIndex = oldActive;
-                if (mode === 'scratch') renderScratchCanvas();
-            }, format, quality);
+
+            if (typeof window._openExportPreviewIfNeeded === 'function' &&
+                window._openExportPreviewIfNeeded(format, quality, oldActive)) {
+                return; // ينتظر تأكيد المستخدم
+            }
+
+            downloadCanvasResult(canvas, format, quality, 'vexlii-pro');
+            activeLayerIndex = oldActive;
+            if (mode === 'scratch') renderScratchCanvas();
         });
 
         // إلغاء تحديد العنصر
