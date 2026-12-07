@@ -3,31 +3,34 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>Vexlii - منصة أدوات التصميم والصور المجانية أونلاين</title>
+    <title>Vexlii — منصة عربية لتصميم وتعديل الصور أونلاين مجانًا</title>
 
     <!-- SEO -->
-    <meta name="description" content="استوديو Vexlii الرقمي: مجموعة أدوات مجانية وسريعة لتعديل وضغط الصور، تشويش الخلفية، استخراج الألوان، وإنشاء رموز QR مباشرة من المتصفح بدون تحميل.">
-    <meta name="keywords" content="Vexlii, فيكسلي, منصة تصميم, تعديل صور, ضغط صور, تصميم عربي, مولد QR, تشويش صور, استخراج ألوان, استوديو صور">
+    <meta name="description" content="Vexlii منصة عربية مجانية لتصميم الصور وتعديلها: استوديو تصميم، نص مقوّس، ضغط الصور، إزالة وتشويش الخلفية، استخراج الألوان، ومولد QR — مباشرة من المتصفح وبدون تسجيل.">
+    <meta name="keywords" content="Vexlii, فيكسلي, تصميم صور, تعديل صور عربي, ضغط صور, نص مقوس, إزالة خلفية, تشويش صور, مولد QR, استخراج ألوان, استوديو تصميم, تصميم أونلاين">
     <meta name="author" content="Vexlii">
-    <meta name="robots" content="index, follow">
+    <meta name="robots" content="index, follow, max-image-preview:large">
     <meta name="google-site-verification" content="_DUC5wQW9pNPKyXEZcPOJv2XkIGGDRYmHQ03ebser5g" />
     <link rel="canonical" href="https://vexlii.netlify.app/">
     <meta property="og:type" content="website">
     <meta property="og:locale" content="ar_AR">
     <meta property="og:site_name" content="Vexlii">
-    <meta property="og:title" content="Vexlii - منصة أدوات التصميم والصور المجانية أونلاين">
-    <meta property="og:description" content="استوديو Vexlii الرقمي: تعديل وضغط الصور، تشويش الخلفية، استخراج الألوان، وإنشاء QR مباشرة من المتصفح بدون تحميل.">
+    <meta property="og:title" content="Vexlii — منصة عربية لتصميم وتعديل الصور أونلاين مجانًا">
+    <meta property="og:description" content="صمّم وعدّل صورك بالعربية: استوديو تصميم، نص مقوّس، ضغط، إزالة خلفية، ألوان، وQR — مجانًا ومن المتصفح بدون تسجيل.">
     <meta property="og:url" content="https://vexlii.netlify.app/">
-    <meta name="twitter:card" content="summary">
-    <meta name="twitter:title" content="Vexlii - منصة أدوات التصميم والصور المجانية أونلاين">
-    <meta name="twitter:description" content="أدوات عربية مجانية لتعديل وضغط الصور وتشويش الخلفية واستخراج الألوان وتوليد QR من المتصفح.">
+    <meta property="og:image" content="https://vexlii.netlify.app/og-cover.png">
+    <meta property="og:image:alt" content="Vexlii — منصة تصميم وصور عربية">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Vexlii — منصة عربية لتصميم وتعديل الصور أونلاين مجانًا">
+    <meta name="twitter:description" content="صمّم وعدّل صورك بالعربية مجانًا: استوديو، نص مقوّس، ضغط، إزالة خلفية، وQR من المتصفح.">
+    <meta name="twitter:image" content="https://vexlii.netlify.app/og-cover.png">
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "WebApplication",
       "name": "Vexlii",
       "url": "https://vexlii.netlify.app/",
-      "description": "استوديو Vexlii الرقمي: مجموعة أدوات مجانية وسريعة لتعديل وضغط الصور، تشويش الخلفية، استخراج الألوان، وإنشاء رموز QR مباشرة من المتصفح بدون تحميل.",
+      "description": "منصة عربية مجانية لتصميم وتعديل الصور: استوديو تصميم، نص مقوّس، ضغط الصور، إزالة وتشويش الخلفية، استخراج الألوان، ومولد QR من المتصفح بدون تسجيل.",
       "applicationCategory": "DesignApplication",
       "operatingSystem": "Web Browser",
       "inLanguage": "ar",
@@ -290,6 +293,153 @@
             border-color: #c4b5fd;
             color: #6d28d9;
         }
+        .btn-idea-wheel {
+            width: 100%;
+            margin: 0 0 14px 0;
+            padding: 14px 16px;
+            border: none;
+            border-radius: 18px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 0.92rem;
+            font-weight: 800;
+            color: #fff;
+            background: linear-gradient(135deg, #f59e0b 0%, #ef4444 45%, #a855f7 100%);
+            box-shadow: 0 6px 18px rgba(239, 68, 68, 0.28);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            position: relative;
+            overflow: hidden;
+            isolation: isolate;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .btn-idea-wheel:active { transform: scale(0.98); }
+        .btn-idea-wheel::after {
+            content: '';
+            position: absolute;
+            top: 0; left: -70%;
+            width: 45%; height: 100%;
+            background: linear-gradient(120deg, transparent, rgba(255,255,255,0.35), transparent);
+            transform: skewX(-18deg);
+            animation: btnShineSweep 2.8s ease-in-out infinite;
+            pointer-events: none;
+        }
+        .idea-wheel-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 9990;
+            background: rgba(15, 23, 42, 0.55);
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+        .idea-wheel-overlay.show { display: flex; }
+        .idea-wheel-card {
+            width: min(360px, 100%);
+            background: #fff;
+            border-radius: 22px;
+            padding: 18px 16px 16px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+            text-align: center;
+            position: relative;
+        }
+        .idea-wheel-card h3 {
+            margin: 0 0 4px;
+            font-size: 1.05rem;
+            font-weight: 900;
+            color: #1e293b;
+        }
+        .idea-wheel-card .iw-sub {
+            font-size: 0.75rem;
+            color: #64748b;
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+        .idea-wheel-stage {
+            position: relative;
+            width: 220px;
+            height: 220px;
+            margin: 0 auto 10px;
+        }
+        .idea-wheel-pointer {
+            position: absolute;
+            top: -6px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 3;
+            width: 0; height: 0;
+            border-left: 11px solid transparent;
+            border-right: 11px solid transparent;
+            border-top: 18px solid #7c3aed;
+            filter: drop-shadow(0 2px 2px rgba(0,0,0,0.2));
+        }
+        .idea-wheel-disk {
+            width: 220px;
+            height: 220px;
+            border-radius: 50%;
+            border: 5px solid #1e293b;
+            box-shadow: 0 8px 24px rgba(15,23,42,0.18), inset 0 0 0 3px #fff;
+            transition: transform 0s;
+            will-change: transform;
+            overflow: hidden;
+        }
+        .idea-wheel-disk.spinning {
+            transition: transform 4s cubic-bezier(0.12, 0.75, 0.12, 1);
+        }
+        .idea-wheel-center {
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            width: 42px; height: 42px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #7c3aed, #a855f7);
+            color: #fff;
+            font-weight: 900;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 3px solid #fff;
+            box-shadow: 0 4px 12px rgba(124,58,237,0.4);
+            z-index: 2;
+            pointer-events: none;
+        }
+        .idea-wheel-actions {
+            display: flex;
+            gap: 8px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 4px;
+        }
+        .idea-wheel-actions button {
+            flex: 1;
+            min-width: 90px;
+            padding: 11px 12px;
+            border-radius: 12px;
+            border: none;
+            font-family: inherit;
+            font-weight: 800;
+            font-size: 0.82rem;
+            cursor: pointer;
+        }
+        .iw-spin { background: linear-gradient(135deg,#a855f7,#7c3aed); color:#fff; }
+        .iw-stop { background: #fee2e2; color:#dc2626; }
+        .iw-back { background: #f1f5f9; color:#475569; }
+        .iw-start { background: linear-gradient(135deg,#10b981,#059669); color:#fff; display:none; width:100%; margin-top:8px; }
+        .iw-result {
+            display: none;
+            margin-top: 10px;
+            padding: 12px;
+            border-radius: 14px;
+            background: linear-gradient(135deg,#faf5ff,#eff6ff);
+            border: 1px solid #e9d5ff;
+        }
+        .iw-result .iw-label { font-size: 0.72rem; color:#7c3aed; font-weight:800; margin-bottom:4px; }
+        .iw-result .iw-idea { font-size: 1.05rem; font-weight:900; color:#1e293b; }
+        .iw-result .iw-hint { font-size: 0.72rem; color:#64748b; margin-top:4px; font-weight:600; }
         .home-tools-row {
             display: flex;
             justify-content: center;
@@ -2234,6 +2384,62 @@
                 <p id="homeDocStatus" style="font-size:0.72rem; color:#64748b; margin-top:8px; display:none;"></p>
             </div>
 
+
+            <!-- لوحة تقويس النص -->
+            <div id="homeCurvePanel" class="home-tool-panel" style="display:none;">
+                <div class="home-tool-panel-head">
+                    <span>〰️ نص مقوّس</span>
+                    <button type="button" class="home-panel-close" data-close-panel="homeCurvePanel" aria-label="إغلاق">×</button>
+                </div>
+                <p style="font-size:0.72rem; color:#64748b; margin-bottom:8px;">اكتب نصك وتحكم بالتقوس — بنفس جودة أداة التقويس. يعمل محليًا ويحفظ اتصال الحروف العربية.</p>
+                <div style="background:linear-gradient(165deg,#f5f3ff 0%,#fce7f3 100%); border:1px solid #e9d5ff; border-radius:16px; padding:6px; margin-bottom:10px;">
+                    <svg id="homeCurveSvg" viewBox="0 0 400 320" style="width:100%; height:210px; display:block;" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <path id="homeCurvePath" d="M 20,160 L 380,160" fill="none"/>
+                            <style>
+                                #homeCurveSvgText {
+                                    letter-spacing: 0px !important;
+                                    font-feature-settings: "liga" 1, "calt" 1, "rlig" 1;
+                                    text-rendering: geometricPrecision;
+                                }
+                            </style>
+                        </defs>
+                        <path id="homeCurveGuide" d="M 20,160 L 380,160" fill="none" stroke="rgba(124,58,237,0.28)" stroke-width="1.5" stroke-dasharray="4 4"/>
+                        <text id="homeCurveSvgText" fill="#1e1b4b" font-size="36" font-weight="700" font-family="Tajawal, Cairo, sans-serif" dominant-baseline="central">
+                            <textPath id="homeCurveTextPath" href="#homeCurvePath" startOffset="50%" text-anchor="middle">أهلاً بك في عالم الإبداع</textPath>
+                        </text>
+                    </svg>
+                </div>
+                <div class="control-group" style="margin-bottom:8px;">
+                    <label for="homeCurveInput">النص</label>
+                    <input type="text" id="homeCurveInput" maxlength="80" value="أهلاً بك في عالم الإبداع" placeholder="اكتب هنا..." style="width:100%; padding:10px; border-radius:10px; border:1px solid #e2e8f0; font-weight:700;">
+                </div>
+                <div class="control-group" style="margin-bottom:8px;">
+                    <label style="display:flex;justify-content:space-between;"><span>التقوّس</span><span id="homeCurveVal" style="color:#7c3aed;font-weight:800;">55%</span></label>
+                    <input type="range" id="homeCurveSlider" min="-100" max="100" value="55" step="1" style="width:100%;">
+                </div>
+                <div class="control-group" style="margin-bottom:8px;">
+                    <label style="display:flex;justify-content:space-between;"><span>الحجم</span><span id="homeCurveSizeVal" style="color:#7c3aed;font-weight:800;">45%</span></label>
+                    <input type="range" id="homeCurveSize" min="0" max="100" value="45" step="1" style="width:100%;">
+                </div>
+                <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px; align-items:center;">
+                    <select id="homeCurveFont" style="flex:1; min-width:120px; padding:8px; border-radius:8px; border:1px solid #e2e8f0; font-size:0.8rem;">
+                        <option value="'Tajawal', sans-serif">تجوال</option>
+                        <option value="'Cairo', sans-serif">كايرو</option>
+                        <option value="'Amiri', serif">أميري</option>
+                        <option value="'Readex Pro', sans-serif">ريدكس</option>
+                    </select>
+                    <input type="color" id="homeCurveColor" value="#1e1b4b" style="width:44px; height:36px; border:1px solid #e2e8f0; border-radius:8px; padding:2px; background:#fff;">
+                </div>
+                <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                    <button type="button" class="btn btn-secondary" id="homeCurveResetBtn" style="margin:0; flex:1;">تصفير</button>
+                    <button type="button" class="btn btn-secondary" id="homeCurveDownloadBtn" style="margin:0; flex:1;">⬇️ PNG</button>
+                    <button type="button" class="btn btn-success" id="homeCurveAddBtn" style="margin:0; flex:1;">➕ للتصميم</button>
+                </div>
+                <p id="homeCurveStatus" style="font-size:0.72rem; color:#64748b; margin-top:8px; display:none;"></p>
+                <canvas id="homeCurveExportCanvas" style="display:none;"></canvas>
+            </div>
+
             <!-- لوحة معلومات الصورة -->
             <div id="homeInfoPanel" class="home-tool-panel" style="display:none;">
                 <div class="home-tool-panel-head">
@@ -2420,6 +2626,7 @@
                 <button type="button" class="tag-pill-btn" data-home-action="color">ألوان</button>
                 <button type="button" class="tag-pill-btn" data-home-action="slides">عرض</button>
                 <button type="button" class="tag-pill-btn" data-home-action="doc">مستند</button>
+                <button type="button" class="tag-pill-btn" data-home-action="curve">تقوس</button>
                 <button type="button" class="tag-pill-btn" data-home-action="repeat">تكرار</button>
                 <button type="button" class="tag-pill-btn" data-home-action="qr">QR</button>
                 <button type="button" class="tag-pill-btn" data-home-action="link">رابط</button>
@@ -2463,6 +2670,7 @@
         <!-- 2. شريط النمط الحر المطور -->
         <div class="toolbar" id="scratchToolbar">
             <button class="tool-btn active" data-target="scratchTextPanel">✍️ نص</button>
+            <button class="tool-btn" data-target="scratchCurvePanel">〰️ تقوس</button>
             <button class="tool-btn" data-target="shapesPanel">🔷 أشكال</button>
             <button class="tool-btn" data-target="stickersPanel">✨ ملصقات</button>
             <button class="tool-btn" data-target="drawPanel">🖌️ رسم</button>
@@ -2800,6 +3008,47 @@
             </div>
         </div>
 
+        <!-- لوحة تقويس النص داخل التصميم (نفس جودة الأداة الرئيسية) -->
+        <div class="panel-section" id="scratchCurvePanel" style="display:none;">
+            <p style="font-size:0.78rem; font-weight:800; color:#1e293b; margin:0 0 8px;">نص مقوّس — اكتب وعدّل ثم أضفه للوحة</p>
+            <div style="background:linear-gradient(165deg,#f5f3ff 0%,#fce7f3 100%); border:1px solid #e9d5ff; border-radius:14px; padding:6px; margin-bottom:8px;">
+                <svg id="scratchCurveSvg" viewBox="0 0 400 320" style="width:100%; height:180px; display:block;" xmlns="http://www.w3.org/2000/svg">
+                    <defs><path id="scratchCurvePath" d="M 20,160 L 380,160" fill="none"/></defs>
+                    <path id="scratchCurveGuide" d="M 20,160 L 380,160" fill="none" stroke="rgba(124,58,237,0.28)" stroke-width="1.5" stroke-dasharray="4 4"/>
+                    <text id="scratchCurveSvgText" fill="#1e1b4b" font-size="36" font-weight="700" font-family="Tajawal, Cairo, sans-serif" dominant-baseline="central">
+                        <textPath id="scratchCurveTextPath" href="#scratchCurvePath" startOffset="50%" text-anchor="middle">أهلاً بك في عالم الإبداع</textPath>
+                    </text>
+                </svg>
+            </div>
+            <div class="control-group" style="margin-bottom:6px;">
+                <label for="scratchCurveInput">النص</label>
+                <input type="text" id="scratchCurveInput" maxlength="80" value="أهلاً بك في عالم الإبداع" placeholder="اكتب هنا..." style="width:100%; padding:10px; border-radius:10px; border:1px solid #e2e8f0; font-weight:700;">
+            </div>
+            <div class="control-group" style="margin-bottom:6px;">
+                <label style="display:flex;justify-content:space-between;"><span>التقوّس</span><span id="scratchCurveVal" style="color:#7c3aed;font-weight:800;">55%</span></label>
+                <input type="range" id="scratchCurveSlider" min="-100" max="100" value="55" step="1" style="width:100%;">
+            </div>
+            <div class="control-group" style="margin-bottom:6px;">
+                <label style="display:flex;justify-content:space-between;"><span>الحجم</span><span id="scratchCurveSizeVal" style="color:#7c3aed;font-weight:800;">45%</span></label>
+                <input type="range" id="scratchCurveSize" min="0" max="100" value="45" step="1" style="width:100%;">
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:8px; align-items:center;">
+                <select id="scratchCurveFont" style="flex:1; min-width:110px; padding:8px; border-radius:8px; border:1px solid #e2e8f0; font-size:0.8rem;">
+                    <option value="'Tajawal', sans-serif">تجوال</option>
+                    <option value="'Cairo', sans-serif">كايرو</option>
+                    <option value="'Amiri', serif">أميري</option>
+                    <option value="'Readex Pro', sans-serif">ريدكس</option>
+                </select>
+                <input type="color" id="scratchCurveColor" value="#1e1b4b" style="width:44px; height:36px; border:1px solid #e2e8f0; border-radius:8px; padding:2px; background:#fff;">
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <button type="button" class="btn btn-secondary" id="scratchCurveResetBtn" style="margin:0; flex:1;">تصفير</button>
+                <button type="button" class="btn btn-success" id="scratchCurveAddBtn" style="margin:0; flex:2;">➕ إضافة للوحة</button>
+            </div>
+            <p id="scratchCurveStatus" style="font-size:0.72rem; color:#64748b; margin-top:8px; display:none;"></p>
+            <canvas id="scratchCurveExportCanvas" style="display:none;"></canvas>
+        </div>
+
         <!-- لوحة الأشكال الهندسية وميزاتها -->
         <div class="panel-section" id="shapesPanel">
             <p style="font-size: 0.8rem; font-weight: 800; color: #1e293b;">أضف شكلاً هندسياً:</p>
@@ -3055,6 +3304,10 @@
                 </a>
             </div>
 
+            <button type="button" class="sheet-link-btn" id="openIdeaWheelBtn" style="border:none; width:100%; cursor:pointer; background:linear-gradient(135deg,#fff7ed,#fce7f3); color:#9a3412;">
+                <span class="icon">🎡</span>
+                <span>اختر فكرة لتبدأ بها ✨</span>
+            </button>
             <button type="button" class="sheet-link-btn" id="inviteShareBtn" style="border:none; width:100%; cursor:pointer; background:linear-gradient(135deg,#f5f3ff,#ede9fe); color:#5b21b6;">
                 <span class="icon">🚀</span>
                 <span>ادعُ صديقًا لـ Vexlii</span>
@@ -3250,6 +3503,29 @@
             <div class="modal-actions" id="modalActions">
                 <button class="btn" onclick="closeModal()">حسناً</button>
             </div>
+        </div>
+    </div>
+
+    <!-- دولاب أفكار التصميم -->
+    <div class="idea-wheel-overlay" id="ideaWheelOverlay" aria-hidden="true">
+        <div class="idea-wheel-card" role="dialog" aria-labelledby="ideaWheelTitle">
+            <h3 id="ideaWheelTitle">اختر فكرة لتبدأ بها ✨</h3>
+            <p class="iw-sub">لفّ الدولاب واكتشف فكرة لمشروعك</p>
+            <div class="idea-wheel-stage">
+                <div class="idea-wheel-pointer" aria-hidden="true"></div>
+                <div class="idea-wheel-disk" id="ideaWheelDisk"></div>
+                <div class="idea-wheel-center">🎡</div>
+            </div>
+            <div class="iw-result" id="ideaWheelResult">
+                <div class="iw-label">فكرتك هي</div>
+                <div class="iw-idea" id="ideaWheelIdeaText">—</div>
+                <div class="iw-hint" id="ideaWheelHint"></div>
+            </div>
+            <div class="idea-wheel-actions">
+                <button type="button" class="iw-spin" id="ideaWheelSpinBtn">تدوير</button>
+                <button type="button" class="iw-back" id="ideaWheelBackBtn">عودة</button>
+            </div>
+            <button type="button" class="iw-start" id="ideaWheelStartBtn">✨ ابدأ التصميم بهذه الفكرة</button>
         </div>
     </div>
 
@@ -3978,6 +4254,183 @@
             scratchModal.style.display = 'flex';
         });
 
+        // دولاب أفكار التصميم — خفيف وحيوي
+        (function setupIdeaWheel() {
+            const IDEAS = [
+                { title: 'مقهى وقهوة', hint: 'قائمة مشروبات · عرض الصباح', color: '#92400e' },
+                { title: 'برجر ووجبات سريعة', hint: 'عرض اليوم · توصيل', color: '#c2410c' },
+                { title: 'متجر إلكتروني', hint: 'خصم · وصل حديثًا', color: '#6d28d9' },
+                { title: 'عيادة تجميل', hint: 'عرض عناية · حجز', color: '#be185d' },
+                { title: 'مطعم شرقي', hint: 'وجبة اليوم · عائلي', color: '#b45309' },
+                { title: 'تطبيق توصيل', hint: 'اطلب الآن · سريع', color: '#0369a1' },
+                { title: 'صالون حلاقة', hint: 'حجز موعد · عرض', color: '#1e293b' },
+                { title: 'متجر ورد', hint: 'باقة اليوم · مناسبة', color: '#9d174d' },
+                { title: 'نادي رياضي', hint: 'اشتراك · تحدي', color: '#15803d' },
+                { title: 'دورة تعليمية', hint: 'سجّل الآن · محدودة', color: '#1d4ed8' },
+                { title: 'عرض موسمي', hint: 'لفترة محدودة · خصم', color: '#a16207' },
+                { title: 'افتتاح محل', hint: 'قريبًا · زورونا', color: '#7c3aed' },
+                { title: 'منتجات عناية', hint: 'بشرة صحية · طبيعي', color: '#0f766e' },
+                { title: 'سياحة وسفر', hint: 'رحلة · احجز مقعدك', color: '#0369a1' },
+                { title: 'خدمة تنظيف', hint: 'منزل لامع · احجز', color: '#475569' },
+                { title: 'علامة شخصية', hint: 'اسمك · شعارك', color: '#6d28d9' }
+            ];
+            const COLORS = [
+                '#f97316', '#ef4444', '#eab308', '#22c55e',
+                '#06b6d4', '#3b82f6', '#a855f7', '#ec4899',
+                '#f59e0b', '#10b981', '#6366f1', '#f43f5e',
+                '#84cc16', '#14b8a6', '#8b5cf6', '#fb7185'
+            ];
+
+            const overlay = document.getElementById('ideaWheelOverlay');
+            const disk = document.getElementById('ideaWheelDisk');
+            const openBtn = document.getElementById('openIdeaWheelBtn');
+            const spinBtn = document.getElementById('ideaWheelSpinBtn');
+            const backBtn = document.getElementById('ideaWheelBackBtn');
+            const startBtn = document.getElementById('ideaWheelStartBtn');
+            const resultBox = document.getElementById('ideaWheelResult');
+            const ideaText = document.getElementById('ideaWheelIdeaText');
+            const ideaHint = document.getElementById('ideaWheelHint');
+            if (!overlay || !disk || !openBtn) return;
+
+            const n = IDEAS.length;
+            const seg = 360 / n;
+            (function paintDisk() {
+                const parts = [];
+                for (let i = 0; i < n; i++) {
+                    const a0 = i * seg;
+                    const a1 = (i + 1) * seg;
+                    parts.push(COLORS[i % COLORS.length] + ' ' + a0 + 'deg ' + a1 + 'deg');
+                }
+                disk.style.background = 'conic-gradient(from -90deg, ' + parts.join(', ') + ')';
+            })();
+
+            // تسميات قصيرة بعيدًا عن المركز حتى لا تتراكم
+            (function placeLabels() {
+                disk.innerHTML = '';
+                disk.style.position = 'relative';
+                for (let i = 0; i < n; i++) {
+                    const angle = i * seg + seg / 2 - 90;
+                    const wrap = document.createElement('div');
+                    wrap.style.cssText = [
+                        'position:absolute',
+                        'top:50%',
+                        'left:50%',
+                        'width:0',
+                        'height:0',
+                        'transform:rotate(' + angle + 'deg)'
+                    ].join(';');
+                    const lab = document.createElement('span');
+                    const short = (IDEAS[i].title || '').split(' ')[0].slice(0, 6);
+                    lab.textContent = short;
+                    lab.style.cssText = [
+                        'position:absolute',
+                        'left:52px',
+                        'top:-8px',
+                        'width:48px',
+                        'font-size:0.58rem',
+                        'font-weight:800',
+                        'color:#fff',
+                        'text-shadow:0 1px 2px rgba(0,0,0,0.5)',
+                        'pointer-events:none',
+                        'white-space:nowrap',
+                        'overflow:hidden',
+                        'text-overflow:ellipsis',
+                        'text-align:center',
+                        'line-height:1.15'
+                    ].join(';');
+                    wrap.appendChild(lab);
+                    disk.appendChild(wrap);
+                }
+            })();
+
+            let rotation = 0;
+            let spinning = false;
+            let spinTimer = null;
+            let selectedIndex = 0;
+
+            function openWheel() {
+                // إغلاق قائمة الثلاث خطوط مع استعادة التمرير (مهم جدًا)
+                try {
+                    if (typeof closeBottomSheet === 'function') {
+                        closeBottomSheet();
+                    } else {
+                        const sheet = document.getElementById('bottomSheetOverlay');
+                        if (sheet) sheet.classList.remove('show');
+                        const mt = document.getElementById('menuToggleBtn');
+                        if (mt) mt.classList.remove('active');
+                        document.body.style.overflow = '';
+                    }
+                } catch (e) {
+                    document.body.style.overflow = '';
+                }
+                overlay.classList.add('show');
+                overlay.setAttribute('aria-hidden', 'false');
+                document.body.style.overflow = 'hidden';
+                resultBox.style.display = 'none';
+                startBtn.style.display = 'none';
+                spinning = false;
+                disk.classList.remove('spinning');
+            }
+            function closeWheel() {
+                overlay.classList.remove('show');
+                overlay.setAttribute('aria-hidden', 'true');
+                spinning = false;
+                if (spinTimer) { clearTimeout(spinTimer); spinTimer = null; }
+                disk.classList.remove('spinning');
+                document.body.style.overflow = '';
+            }
+            function indexFromRotation(rot) {
+                const normalized = ((rot % 360) + 360) % 360;
+                const idx = Math.floor(((360 - normalized) % 360) / seg) % n;
+                return idx;
+            }
+            function finishSpin(targetRot) {
+                rotation = targetRot;
+                disk.style.transform = 'rotate(' + rotation + 'deg)';
+                selectedIndex = indexFromRotation(rotation);
+                const idea = IDEAS[selectedIndex];
+                ideaText.textContent = idea.title;
+                ideaHint.textContent = idea.hint || '';
+                resultBox.style.display = 'block';
+                startBtn.style.display = 'block';
+                spinning = false;
+                disk.classList.remove('spinning');
+            }
+            function spinWheel() {
+                if (spinning) return;
+                resultBox.style.display = 'none';
+                startBtn.style.display = 'none';
+                spinning = true;
+                const extraTurns = 4 + Math.floor(Math.random() * 3);
+                const randomSeg = Math.floor(Math.random() * n);
+                const target = rotation + extraTurns * 360 + (360 - randomSeg * seg - seg / 2);
+                disk.classList.add('spinning');
+                void disk.offsetWidth;
+                disk.style.transform = 'rotate(' + target + 'deg)';
+                if (spinTimer) clearTimeout(spinTimer);
+                spinTimer = setTimeout(function() {
+                    finishSpin(target);
+                    spinTimer = null;
+                }, 4200);
+            }
+
+            openBtn.addEventListener('click', openWheel);
+            backBtn.addEventListener('click', closeWheel);
+            spinBtn.addEventListener('click', spinWheel);
+            overlay.addEventListener('click', function(e) {
+                if (e.target === overlay) closeWheel();
+            });
+            startBtn.addEventListener('click', function() {
+                const idea = IDEAS[selectedIndex];
+                window._wheelIdea = idea;
+                closeWheel();
+                if (openScratchModalBtn) openScratchModalBtn.click();
+                if (typeof showSuccessToast === 'function') {
+                    showSuccessToast('اختر المقاس لبدء: ' + idea.title);
+                }
+            });
+        })();
+
         // منطقة الإفلات الذكية: سحب / إفلات / لصق صورة → أدوات سريعة
         (function setupSmartDropZone() {
             const welcome = document.getElementById('mainWelcomeSection');
@@ -4173,6 +4626,7 @@
             const colorPanel = document.getElementById('homeColorPanel');
             const slidesPanel = document.getElementById('homeSlidesPanel');
             const docPanel = document.getElementById('homeDocPanel');
+            const curvePanel = document.getElementById('homeCurvePanel');
             const infoPanel = document.getElementById('homeInfoPanel');
             const bgPanel = document.getElementById('homeBgPanel');
             const drawPanel = document.getElementById('homeDrawPanel');
@@ -4184,7 +4638,7 @@
                 });
             }
             function hidePanels() {
-                [linkPanel, qrPanel, compressPanel, repeatPanel, blurPanel, colorPanel, slidesPanel, docPanel, infoPanel, bgPanel, drawPanel].forEach(function(p) {
+                [linkPanel, qrPanel, compressPanel, repeatPanel, blurPanel, colorPanel, slidesPanel, docPanel, curvePanel, infoPanel, bgPanel, drawPanel].forEach(function(p) {
                     if (p) p.style.display = 'none';
                 });
                 setActive('');
@@ -4235,6 +4689,11 @@
                     showPanel(slidesPanel, 'slides');
                 } else if (action === 'doc') {
                     showPanel(docPanel, 'doc');
+                } else if (action === 'curve') {
+                    showPanel(curvePanel, 'curve');
+                    if (typeof window._homeCurveRefresh === 'function') {
+                        setTimeout(function() { window._homeCurveRefresh(); }, 30);
+                    }
                 } else if (action === 'info') {
                     showPanel(infoPanel, 'info');
                 } else if (action === 'bg') {
@@ -4249,6 +4708,507 @@
                     hidePanels();
                 });
             });
+        })();
+
+        // أداة تقويس النص (SVG textPath — نفس منطق الملف المرجعي)
+        (function setupHomeCurveTool() {
+            const input = document.getElementById('homeCurveInput');
+            const curveSlider = document.getElementById('homeCurveSlider');
+            const sizeSlider = document.getElementById('homeCurveSize');
+            const curveVal = document.getElementById('homeCurveVal');
+            const sizeVal = document.getElementById('homeCurveSizeVal');
+            const fontSel = document.getElementById('homeCurveFont');
+            const colorInput = document.getElementById('homeCurveColor');
+            const resetBtn = document.getElementById('homeCurveResetBtn');
+            const downloadBtn = document.getElementById('homeCurveDownloadBtn');
+            const addBtn = document.getElementById('homeCurveAddBtn');
+            const statusEl = document.getElementById('homeCurveStatus');
+            const textArcPath = document.getElementById('homeCurvePath');
+            const visualGuidePath = document.getElementById('homeCurveGuide');
+            const svgText = document.getElementById('homeCurveSvgText');
+            const svgTextPath = document.getElementById('homeCurveTextPath');
+            const curveSvg = document.getElementById('homeCurveSvg');
+            if (!input || !curveSlider || !textArcPath || !svgTextPath || !svgText) return;
+
+            const state = {
+                text: input.value || 'أهلاً بك في عالم الإبداع',
+                curvature: parseInt(curveSlider.value, 10) || 55,
+                sizePercent: parseInt(sizeSlider && sizeSlider.value, 10) || 45,
+                fontFamily: (fontSel && fontSel.value) || "'Tajawal', sans-serif",
+                color: (colorInput && colorInput.value) || '#1e1b4b'
+            };
+
+            function isArabicText(str) {
+                return /[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF]/.test(str || '');
+            }
+            function setStatus(msg, ok) {
+                if (!statusEl) return;
+                statusEl.style.display = msg ? 'block' : 'none';
+                statusEl.style.color = ok === false ? '#dc2626' : '#059669';
+                statusEl.textContent = msg || '';
+            }
+
+            function updateCurveGeometry() {
+                const cx = 200;
+                const cy = 160;
+                const c = state.curvature;
+                const fontSize = Math.round(18 + (state.sizePercent / 100) * 54);
+                svgText.setAttribute('font-size', fontSize);
+                svgText.setAttribute('font-family', state.fontFamily);
+                svgText.setAttribute('fill', state.color);
+
+                const displayStr = (state.text && state.text.trim()) ? state.text : ' ';
+                svgTextPath.textContent = displayStr;
+                if (isArabicText(displayStr)) {
+                    svgText.setAttribute('direction', 'rtl');
+                    svgText.setAttribute('unicode-bidi', 'isolate');
+                } else {
+                    svgText.setAttribute('direction', 'ltr');
+                    svgText.setAttribute('unicode-bidi', 'normal');
+                }
+
+                if (curveVal) curveVal.textContent = c + '%';
+                if (sizeVal) sizeVal.textContent = state.sizePercent + '%';
+
+                if (Math.abs(c) < 2) {
+                    const lineD = 'M 20,' + cy + ' L 380,' + cy;
+                    textArcPath.setAttribute('d', lineD);
+                    if (visualGuidePath) visualGuidePath.setAttribute('d', lineD);
+                    return;
+                }
+
+                const absRatio = Math.abs(c) / 100;
+                const sweepDeg = Math.min(356, Math.max(4, absRatio * 356));
+                const sweepRad = (sweepDeg * Math.PI) / 180;
+                const minRadius = 86;
+                const targetArcLength = 340 + absRatio * (2 * Math.PI * minRadius - 340);
+                const R = Math.max(minRadius, targetArcLength / sweepRad);
+                const largeArcFlag = sweepDeg > 180 ? 1 : 0;
+                let pathD = '';
+
+                if (c > 0) {
+                    const verticalOffset = R * Math.cos(sweepRad / 2);
+                    const circleCenterY = cy + (R + verticalOffset) / 2;
+                    const startAngle = -Math.PI / 2 - sweepRad / 2;
+                    const endAngle = -Math.PI / 2 + sweepRad / 2;
+                    const x1 = cx + R * Math.cos(startAngle);
+                    const y1 = circleCenterY + R * Math.sin(startAngle);
+                    const x2 = cx + R * Math.cos(endAngle);
+                    const y2 = circleCenterY + R * Math.sin(endAngle);
+                    pathD = 'M ' + x1.toFixed(2) + ',' + y1.toFixed(2) + ' A ' + R.toFixed(2) + ',' + R.toFixed(2) + ' 0 ' + largeArcFlag + ',1 ' + x2.toFixed(2) + ',' + y2.toFixed(2);
+                } else {
+                    const verticalOffset = R * Math.cos(sweepRad / 2);
+                    const circleCenterY = cy - (R + verticalOffset) / 2;
+                    const startAngle = Math.PI / 2 + sweepRad / 2;
+                    const endAngle = Math.PI / 2 - sweepRad / 2;
+                    const x1 = cx + R * Math.cos(startAngle);
+                    const y1 = circleCenterY + R * Math.sin(startAngle);
+                    const x2 = cx + R * Math.cos(endAngle);
+                    const y2 = circleCenterY + R * Math.sin(endAngle);
+                    pathD = 'M ' + x1.toFixed(2) + ',' + y1.toFixed(2) + ' A ' + R.toFixed(2) + ',' + R.toFixed(2) + ' 0 ' + largeArcFlag + ',0 ' + x2.toFixed(2) + ',' + y2.toFixed(2);
+                }
+
+                textArcPath.setAttribute('d', pathD);
+                if (visualGuidePath) visualGuidePath.setAttribute('d', pathD);
+            }
+
+            input.addEventListener('input', function() {
+                let t = input.value || '';
+                if (typeof sanitizeInput === 'function') t = sanitizeInput(t, 80);
+                if (t.length > 80) t = t.slice(0, 80);
+                state.text = t;
+                updateCurveGeometry();
+            });
+            curveSlider.addEventListener('input', function() {
+                state.curvature = parseInt(curveSlider.value, 10) || 0;
+                updateCurveGeometry();
+            });
+            if (sizeSlider) sizeSlider.addEventListener('input', function() {
+                state.sizePercent = parseInt(sizeSlider.value, 10) || 0;
+                updateCurveGeometry();
+            });
+            if (fontSel) fontSel.addEventListener('change', function() {
+                state.fontFamily = fontSel.value;
+                updateCurveGeometry();
+            });
+            if (colorInput) colorInput.addEventListener('input', function() {
+                state.color = colorInput.value;
+                updateCurveGeometry();
+            });
+            if (resetBtn) resetBtn.addEventListener('click', function() {
+                state.curvature = 0;
+                curveSlider.value = 0;
+                updateCurveGeometry();
+                setStatus('تم تصفير التقوس', true);
+            });
+
+            function buildStandaloneSvg(tightBounds) {
+                const clone = curveSvg.cloneNode(true);
+                const guide = clone.querySelector('#homeCurveGuide');
+                if (guide) guide.remove();
+                if (tightBounds) {
+                    try {
+                        const bbox = svgText.getBBox();
+                        const pad = 24;
+                        const vx = Math.floor(bbox.x - pad);
+                        const vy = Math.floor(bbox.y - pad);
+                        const vw = Math.ceil(bbox.width + pad * 2);
+                        const vh = Math.ceil(bbox.height + pad * 2);
+                        if (vw > 10 && vh > 10) {
+                            clone.setAttribute('viewBox', vx + ' ' + vy + ' ' + vw + ' ' + vh);
+                            clone.setAttribute('width', String(Math.min(1800, vw * 3)));
+                            clone.setAttribute('height', String(Math.min(1800, vh * 3)));
+                        } else {
+                            clone.setAttribute('width', '1200');
+                            clone.setAttribute('height', '960');
+                        }
+                    } catch (e) {
+                        clone.setAttribute('width', '1200');
+                        clone.setAttribute('height', '960');
+                    }
+                } else {
+                    clone.setAttribute('width', '1200');
+                    clone.setAttribute('height', '960');
+                }
+                const defs = clone.querySelector('defs') || clone.insertBefore(document.createElementNS('http://www.w3.org/2000/svg', 'defs'), clone.firstChild);
+                const styleEl = document.createElementNS('http://www.w3.org/2000/svg', 'style');
+                styleEl.textContent = 'text{letter-spacing:0px!important;font-feature-settings:"liga" 1,"calt" 1,"rlig" 1;}';
+                defs.appendChild(styleEl);
+                return new XMLSerializer().serializeToString(clone);
+            }
+
+            function rasterizeCurve(cb) {
+                if (!(state.text || '').trim()) {
+                    setStatus('اكتب نصًا أولًا', false);
+                    return;
+                }
+                const svgString = buildStandaloneSvg(true);
+                const url = URL.createObjectURL(new Blob([svgString], { type: 'image/svg+xml;charset=utf-8' }));
+                const img = new Image();
+                img.onload = function() {
+                    const canvasEl = document.getElementById('homeCurveExportCanvas');
+                    if (!canvasEl) { URL.revokeObjectURL(url); return; }
+                    canvasEl.width = img.width || 1200;
+                    canvasEl.height = img.height || 960;
+                    const c = canvasEl.getContext('2d');
+                    c.clearRect(0, 0, canvasEl.width, canvasEl.height);
+                    c.drawImage(img, 0, 0);
+                    URL.revokeObjectURL(url);
+                    canvasEl.toBlob(function(blob) {
+                        if (!blob) { setStatus('تعذر التصدير', false); return; }
+                        cb(blob, canvasEl);
+                    }, 'image/png');
+                };
+                img.onerror = function() {
+                    URL.revokeObjectURL(url);
+                    setStatus('خطأ في التصدير', false);
+                };
+                img.src = url;
+            }
+
+            if (downloadBtn) downloadBtn.addEventListener('click', function() {
+                rasterizeCurve(function(blob) {
+                    const a = document.createElement('a');
+                    a.href = URL.createObjectURL(blob);
+                    a.download = 'vexlii-curved-text.png';
+                    document.body.appendChild(a);
+                    a.click();
+                    a.remove();
+                    setStatus('تم تنزيل PNG شفاف', true);
+                });
+            });
+
+            if (addBtn) addBtn.addEventListener('click', function() {
+                rasterizeCurve(function(blob) {
+                    const url = URL.createObjectURL(blob);
+                    const img = new Image();
+                    img.onload = function() {
+                        // فتح التصميم الحر إن لزم
+                        if (typeof mode !== 'undefined' && mode !== 'scratch') {
+                            if (typeof openScratchModalBtn !== 'undefined' && openScratchModalBtn) {
+                                // يبدأ بقالب مربع افتراضيًا عبر مسار scratch إن توفر
+                            }
+                        }
+                        function pushImageLayer() {
+                            if (typeof layers === 'undefined' || !canvas) {
+                                setStatus('ادخل للتصميم الحر أولًا ثم أعد المحاولة', false);
+                                URL.revokeObjectURL(url);
+                                return;
+                            }
+                            const maxSide = Math.min(canvas.width, canvas.height) * 0.7;
+                            let w = img.naturalWidth || img.width;
+                            let h = img.naturalHeight || img.height;
+                            const sc = Math.min(1, maxSide / Math.max(w, h));
+                            w = Math.max(40, Math.round(w * sc));
+                            h = Math.max(40, Math.round(h * sc));
+                            if (typeof pushUndo === 'function') pushUndo('إضافة نص مقوّس');
+                            layers.push({
+                                type: 'image',
+                                img: img,
+                                x: canvas.width / 2 - w / 2,
+                                y: canvas.height / 2 - h / 2,
+                                w: w,
+                                h: h,
+                                opacity: 1,
+                                rotation: 0,
+                                borderRadius: 0,
+                                locked: false
+                            });
+                            activeLayerIndex = layers.length - 1;
+                            if (typeof syncScratchTextInputs === 'function') syncScratchTextInputs();
+                            if (typeof updateLayersUI === 'function') updateLayersUI();
+                            if (typeof renderScratchCanvas === 'function') renderScratchCanvas();
+                            setStatus('تمت إضافة النص المقوّس للتصميم', true);
+                            if (typeof showSuccessToast === 'function') showSuccessToast('تمت إضافة النص المقوّس');
+                        }
+                        if (typeof mode !== 'undefined' && mode === 'scratch' && canvas) {
+                            pushImageLayer();
+                        } else {
+                            // حفظ مؤقت لإضافته بعد فتح اللوحة
+                            window._pendingCurveImage = img;
+                            window._pendingCurvePush = pushImageLayer;
+                            setStatus('افتح التصميم الحر (مقاس اللوحة) ثم اضغط «للتصميم» مرة أخرى', false);
+                            if (typeof showSuccessToast === 'function') {
+                                showSuccessToast('اختر مقاس اللوحة من «تصميم» ثم أعد «للتصميم»');
+                            }
+                        }
+                    };
+                    img.onerror = function() {
+                        URL.revokeObjectURL(url);
+                        setStatus('تعذر إضافة الصورة', false);
+                    };
+                    img.src = url;
+                });
+            });
+
+            window._homeCurveRefresh = updateCurveGeometry;
+            updateCurveGeometry();
+        })();
+
+        // تقويس النص داخل التصميم الحر (نفس منطق SVG textPath)
+        (function setupScratchCurveTool() {
+            const input = document.getElementById('scratchCurveInput');
+            const curveSlider = document.getElementById('scratchCurveSlider');
+            const sizeSlider = document.getElementById('scratchCurveSize');
+            const curveVal = document.getElementById('scratchCurveVal');
+            const sizeVal = document.getElementById('scratchCurveSizeVal');
+            const fontSel = document.getElementById('scratchCurveFont');
+            const colorInput = document.getElementById('scratchCurveColor');
+            const resetBtn = document.getElementById('scratchCurveResetBtn');
+            const addBtn = document.getElementById('scratchCurveAddBtn');
+            const statusEl = document.getElementById('scratchCurveStatus');
+            const textArcPath = document.getElementById('scratchCurvePath');
+            const visualGuidePath = document.getElementById('scratchCurveGuide');
+            const svgText = document.getElementById('scratchCurveSvgText');
+            const svgTextPath = document.getElementById('scratchCurveTextPath');
+            const curveSvg = document.getElementById('scratchCurveSvg');
+            if (!input || !curveSlider || !textArcPath || !svgTextPath || !svgText || !curveSvg) return;
+
+            const state = {
+                text: input.value || 'أهلاً بك في عالم الإبداع',
+                curvature: parseInt(curveSlider.value, 10) || 55,
+                sizePercent: parseInt(sizeSlider && sizeSlider.value, 10) || 45,
+                fontFamily: (fontSel && fontSel.value) || "'Tajawal', sans-serif",
+                color: (colorInput && colorInput.value) || '#1e1b4b'
+            };
+
+            function isArabicText(str) {
+                return /[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF]/.test(str || '');
+            }
+            function setStatus(msg, ok) {
+                if (!statusEl) return;
+                statusEl.style.display = msg ? 'block' : 'none';
+                statusEl.style.color = ok === false ? '#dc2626' : '#059669';
+                statusEl.textContent = msg || '';
+            }
+
+            function updateCurveGeometry() {
+                const cx = 200;
+                const cy = 160;
+                const c = state.curvature;
+                const fontSize = Math.round(18 + (state.sizePercent / 100) * 54);
+                svgText.setAttribute('font-size', fontSize);
+                svgText.setAttribute('font-family', state.fontFamily);
+                svgText.setAttribute('fill', state.color);
+
+                const displayStr = (state.text && state.text.trim()) ? state.text : ' ';
+                svgTextPath.textContent = displayStr;
+                if (isArabicText(displayStr)) {
+                    svgText.setAttribute('direction', 'rtl');
+                    svgText.setAttribute('unicode-bidi', 'isolate');
+                } else {
+                    svgText.setAttribute('direction', 'ltr');
+                    svgText.setAttribute('unicode-bidi', 'normal');
+                }
+
+                if (curveVal) curveVal.textContent = c + '%';
+                if (sizeVal) sizeVal.textContent = state.sizePercent + '%';
+
+                if (Math.abs(c) < 2) {
+                    const lineD = 'M 20,' + cy + ' L 380,' + cy;
+                    textArcPath.setAttribute('d', lineD);
+                    if (visualGuidePath) visualGuidePath.setAttribute('d', lineD);
+                    return;
+                }
+
+                const absRatio = Math.abs(c) / 100;
+                const sweepDeg = Math.min(356, Math.max(4, absRatio * 356));
+                const sweepRad = (sweepDeg * Math.PI) / 180;
+                const minRadius = 86;
+                const targetArcLength = 340 + absRatio * (2 * Math.PI * minRadius - 340);
+                const R = Math.max(minRadius, targetArcLength / sweepRad);
+                const largeArcFlag = sweepDeg > 180 ? 1 : 0;
+                let pathD = '';
+
+                if (c > 0) {
+                    const verticalOffset = R * Math.cos(sweepRad / 2);
+                    const circleCenterY = cy + (R + verticalOffset) / 2;
+                    const startAngle = -Math.PI / 2 - sweepRad / 2;
+                    const endAngle = -Math.PI / 2 + sweepRad / 2;
+                    const x1 = cx + R * Math.cos(startAngle);
+                    const y1 = circleCenterY + R * Math.sin(startAngle);
+                    const x2 = cx + R * Math.cos(endAngle);
+                    const y2 = circleCenterY + R * Math.sin(endAngle);
+                    pathD = 'M ' + x1.toFixed(2) + ',' + y1.toFixed(2) + ' A ' + R.toFixed(2) + ',' + R.toFixed(2) + ' 0 ' + largeArcFlag + ',1 ' + x2.toFixed(2) + ',' + y2.toFixed(2);
+                } else {
+                    const verticalOffset = R * Math.cos(sweepRad / 2);
+                    const circleCenterY = cy - (R + verticalOffset) / 2;
+                    const startAngle = Math.PI / 2 + sweepRad / 2;
+                    const endAngle = Math.PI / 2 - sweepRad / 2;
+                    const x1 = cx + R * Math.cos(startAngle);
+                    const y1 = circleCenterY + R * Math.sin(startAngle);
+                    const x2 = cx + R * Math.cos(endAngle);
+                    const y2 = circleCenterY + R * Math.sin(endAngle);
+                    pathD = 'M ' + x1.toFixed(2) + ',' + y1.toFixed(2) + ' A ' + R.toFixed(2) + ',' + R.toFixed(2) + ' 0 ' + largeArcFlag + ',0 ' + x2.toFixed(2) + ',' + y2.toFixed(2);
+                }
+
+                textArcPath.setAttribute('d', pathD);
+                if (visualGuidePath) visualGuidePath.setAttribute('d', pathD);
+            }
+
+            input.addEventListener('input', function() {
+                let t = input.value || '';
+                if (typeof sanitizeInput === 'function') t = sanitizeInput(t, 80);
+                if (t.length > 80) t = t.slice(0, 80);
+                state.text = t;
+                updateCurveGeometry();
+            });
+            curveSlider.addEventListener('input', function() {
+                state.curvature = parseInt(curveSlider.value, 10) || 0;
+                updateCurveGeometry();
+            });
+            if (sizeSlider) sizeSlider.addEventListener('input', function() {
+                state.sizePercent = parseInt(sizeSlider.value, 10) || 0;
+                updateCurveGeometry();
+            });
+            if (fontSel) fontSel.addEventListener('change', function() {
+                state.fontFamily = fontSel.value;
+                updateCurveGeometry();
+            });
+            if (colorInput) colorInput.addEventListener('input', function() {
+                state.color = colorInput.value;
+                updateCurveGeometry();
+            });
+            if (resetBtn) resetBtn.addEventListener('click', function() {
+                state.curvature = 0;
+                curveSlider.value = 0;
+                updateCurveGeometry();
+                setStatus('تم تصفير التقوس', true);
+            });
+
+            function buildStandaloneSvg() {
+                const clone = curveSvg.cloneNode(true);
+                const guide = clone.querySelector('#scratchCurveGuide');
+                if (guide) guide.remove();
+                try {
+                    const bbox = svgText.getBBox();
+                    const pad = 24;
+                    const vx = Math.floor(bbox.x - pad);
+                    const vy = Math.floor(bbox.y - pad);
+                    const vw = Math.ceil(bbox.width + pad * 2);
+                    const vh = Math.ceil(bbox.height + pad * 2);
+                    if (vw > 10 && vh > 10) {
+                        clone.setAttribute('viewBox', vx + ' ' + vy + ' ' + vw + ' ' + vh);
+                        clone.setAttribute('width', String(Math.min(1800, vw * 3)));
+                        clone.setAttribute('height', String(Math.min(1800, vh * 3)));
+                    } else {
+                        clone.setAttribute('width', '1200');
+                        clone.setAttribute('height', '960');
+                    }
+                } catch (e) {
+                    clone.setAttribute('width', '1200');
+                    clone.setAttribute('height', '960');
+                }
+                const defs = clone.querySelector('defs') || clone.insertBefore(document.createElementNS('http://www.w3.org/2000/svg', 'defs'), clone.firstChild);
+                const styleEl = document.createElementNS('http://www.w3.org/2000/svg', 'style');
+                styleEl.textContent = 'text{letter-spacing:0px!important;font-feature-settings:"liga" 1,"calt" 1,"rlig" 1;}';
+                defs.appendChild(styleEl);
+                return new XMLSerializer().serializeToString(clone);
+            }
+
+            if (addBtn) addBtn.addEventListener('click', function() {
+                if (!(state.text || '').trim()) {
+                    setStatus('اكتب نصًا أولًا', false);
+                    return;
+                }
+                if (typeof mode === 'undefined' || mode !== 'scratch' || !canvas) {
+                    setStatus('يجب أن تكون داخل التصميم الحر', false);
+                    return;
+                }
+                const svgString = buildStandaloneSvg();
+                const url = URL.createObjectURL(new Blob([svgString], { type: 'image/svg+xml;charset=utf-8' }));
+                const img = new Image();
+                img.onload = function() {
+                    const canvasEl = document.getElementById('scratchCurveExportCanvas');
+                    if (!canvasEl) { URL.revokeObjectURL(url); return; }
+                    canvasEl.width = img.width || 1200;
+                    canvasEl.height = img.height || 960;
+                    const c = canvasEl.getContext('2d');
+                    c.clearRect(0, 0, canvasEl.width, canvasEl.height);
+                    c.drawImage(img, 0, 0);
+                    URL.revokeObjectURL(url);
+
+                    const maxSide = Math.min(canvas.width, canvas.height) * 0.72;
+                    let w = canvasEl.width;
+                    let h = canvasEl.height;
+                    const sc = Math.min(1, maxSide / Math.max(w, h));
+                    w = Math.max(48, Math.round(w * sc));
+                    h = Math.max(48, Math.round(h * sc));
+
+                    // صورة شفافة من الـ canvas
+                    const finalImg = new Image();
+                    finalImg.onload = function() {
+                        if (typeof pushUndo === 'function') pushUndo('إضافة نص مقوّس');
+                        layers.push({
+                            type: 'image',
+                            img: finalImg,
+                            x: canvas.width / 2 - w / 2,
+                            y: canvas.height / 2 - h / 2,
+                            w: w,
+                            h: h,
+                            opacity: 1,
+                            rotation: 0,
+                            borderRadius: 0,
+                            locked: false
+                        });
+                        activeLayerIndex = layers.length - 1;
+                        if (typeof syncScratchTextInputs === 'function') syncScratchTextInputs();
+                        if (typeof updateLayersUI === 'function') updateLayersUI();
+                        if (typeof renderScratchCanvas === 'function') renderScratchCanvas();
+                        setStatus('تمت الإضافة على اللوحة — يمكنك تحريكها وتكبيرها', true);
+                        if (typeof showSuccessToast === 'function') showSuccessToast('تمت إضافة النص المقوّس');
+                    };
+                    finalImg.src = canvasEl.toDataURL('image/png');
+                };
+                img.onerror = function() {
+                    URL.revokeObjectURL(url);
+                    setStatus('تعذر إنشاء النص المقوّس', false);
+                };
+                img.src = url;
+            });
+
+            window._scratchCurveRefresh = updateCurveGeometry;
+            updateCurveGeometry();
         })();
 
         // أداة ضغط سريع من الرئيسية
@@ -6337,6 +7297,32 @@
             }
 
             initScratchPages();
+
+            // فكرة من دولاب الحظ → نص جاهز في منتصف اللوحة
+            if (window._wheelIdea && typeof window._wheelIdea === 'object') {
+                const idea = window._wheelIdea;
+                window._wheelIdea = null;
+                setTimeout(function() {
+                    try {
+                        if (typeof addSticker === 'function') {
+                            addSticker(idea.title || 'فكرة تصميم');
+                        }
+                        if (idea.hint && typeof addSticker === 'function') {
+                            // عنوان أوضح بحجم أكبر عبر تعديل آخر طبقة
+                            const L = layers[layers.length - 1];
+                            if (L && L.type === 'text') {
+                                L.color = idea.color || '#6d28d9';
+                                L.fontFamily = 'Cairo';
+                                L.shadow = 'soft';
+                            }
+                            renderScratchCanvas();
+                        }
+                        if (typeof showSuccessToast === 'function') {
+                            showSuccessToast('تم وضع فكرة: ' + (idea.title || ''));
+                        }
+                    } catch (err) {}
+                }, 120);
+            }
         });
 
         function processImageDrawing() {
@@ -7134,7 +8120,8 @@
                 strokeWidth: 0,
                 strokeColor: '#000000',
                 fontFamily: 'Tajawal',
-                shadow: 'none'
+                shadow: 'none',
+                curve: 0
             };
 
             layers.push(newLayer);
@@ -7165,7 +8152,8 @@
                 strokeColor: '#000000',
                 fontFamily: 'Amiri',
                 shadow: 'soft',
-                rotation: 0
+                rotation: 0,
+                curve: 0
             });
             activeLayerIndex = layers.length - 1;
             syncScratchTextInputs();
@@ -7200,7 +8188,8 @@
                     strokeColor: '#000000',
                     fontFamily: font,
                     shadow: 'soft',
-                    rotation: 0
+                    rotation: 0,
+                    curve: 0
                 });
                 activeLayerIndex = layers.length - 1;
                 syncScratchTextInputs();
@@ -7235,6 +8224,9 @@
 
                 if (targetId === 'layersPanel') updateLayersUI();
                 if (targetId === 'compressPanel') updateEstimatedSize();
+                if (targetId === 'scratchCurvePanel' && typeof window._scratchCurveRefresh === 'function') {
+                    setTimeout(function() { window._scratchCurveRefresh(); }, 30);
+                }
             });
         });
 
@@ -7394,7 +8386,6 @@
                     const lineHeight = layer.size * 1.25;
                     layer.height = lines.length * lineHeight;
 
-                    // حساب موضع X حسب المحاذاة داخل صندوق النص
                     let textDrawX = layer.x;
                     if (align === 'left') {
                         textDrawX = layer.x - (layer.boxWidth / 2);
@@ -7924,6 +8915,7 @@
                 renderScratchCanvas();
             });
         }
+
         scratchTextSizeRange.addEventListener('input', () => {
             const val = parseInt(scratchTextSizeRange.value);
             scratchTextSizeVal.textContent = val;
