@@ -8215,9 +8215,10 @@
                 btn.classList.add('active');
                 const panel = document.getElementById(targetId);
                 if (panel) panel.style.display = 'flex';
-                // إبقاء لوحة الظلال ظاهرة إذا في عنصر محدد
-                if (activeLayerIndex >= 0 && document.getElementById('shadowPanel')) {
-                    document.getElementById('shadowPanel').style.display = 'flex';
+                // إبقاء لوحة الظلال ظاهرة إذا في عنصر محدد وداخل المحرر فقط
+                if (activeLayerIndex >= 0 && mode !== 'home' && previewBox && previewBox.style.display !== 'none') {
+                    const sp = document.getElementById('shadowPanel');
+                    if (sp) sp.style.display = 'flex';
                 }
 
                 isDrawingMode = (targetId === 'drawPanel');
@@ -8810,7 +8811,20 @@
             undoStack.push({ state: snapshotState(), label: label || 'تعديل' });
         }
 
+        function isEditorActive() {
+            // لا نعرض لوحات التصميم ولا ننفّذ تراجعًا على الشاشة الرئيسية
+            if (mode === 'home') return false;
+            if (mainWelcomeSection && mainWelcomeSection.style.display !== 'none' &&
+                previewBox && (previewBox.style.display === 'none' || !previewBox.style.display)) {
+                // الرئيسية ظاهرة والمعاينة مخفية
+                if (mode !== 'scratch' && mode !== 'classic') return false;
+            }
+            if (previewBox && previewBox.style.display === 'none') return false;
+            return mode === 'scratch' || mode === 'classic';
+        }
+
         function showUndoToast(message) {
+            if (!isEditorActive()) return;
             const toast = document.getElementById('undoToast');
             const textEl = document.getElementById('undoToastText');
             if (!toast || !textEl) return;
@@ -8833,6 +8847,12 @@
 
         function performUndo() {
             if (undoStack.length === 0) return;
+            // منع التراجع على الرئيسية حتى لا تظهر لوحات التصميم بالخطأ
+            if (!isEditorActive()) {
+                hideUndoToast();
+                undoStack = [];
+                return;
+            }
             const last = undoStack.pop();
             restoreState(last.state);
             hideUndoToast();
@@ -8854,6 +8874,12 @@
             const shadowPanel = document.getElementById('shadowPanel');
             const textStrokeRange = document.getElementById('textStrokeRange');
             const textStrokeVal = document.getElementById('textStrokeVal');
+            // على الرئيسية: لا تظهر أي لوحة تصميم
+            if (mode === 'home' || (previewBox && previewBox.style.display === 'none' && mainWelcomeSection && mainWelcomeSection.style.display !== 'none')) {
+                if (imageAdjustPanel) imageAdjustPanel.style.display = 'none';
+                if (shadowPanel) shadowPanel.style.display = 'none';
+                return;
+            }
             if (activeLayerIndex >= 0 && layers[activeLayerIndex]) {
                 const layer = layers[activeLayerIndex];
                 if (layer.type === 'text') {
@@ -9895,9 +9921,13 @@
                 actionButtons.style.display = 'none';
                 homeTriggerBtn.style.display = 'none';
                 document.querySelectorAll('.panel-section').forEach(p => p.style.display = 'none');
+                // إخفاء شريط التراجع ومنع استعادة حالة التصميم على الرئيسية
+                if (typeof hideUndoToast === 'function') hideUndoToast();
+                undoStack = [];
+                activeLayerIndex = -1;
                 imageInput.value = '';
                 layerImageInput.value = '';
-                mode = 'classic';
+                mode = 'home';
                 scratchPages = [];
                 currentPageIndex = 0;
             });
