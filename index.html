@@ -965,14 +965,29 @@
             background: #F3EEFF;
             color: #5B21B6;
             border: 1px solid #E5E0F2;
-            padding: 10px 4px;
+            padding: 8px 4px;
             border-radius: 12px;
-            font-size: 0.72rem;
+            font-size: 0.7rem;
             font-weight: 800;
             cursor: pointer;
             transition: 0.18s ease;
             box-shadow: 0 2px 8px rgba(109, 40, 217, 0.06);
             white-space: nowrap;
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 3px;
+        }
+        .tool-btn svg {
+            width: 16px;
+            height: 16px;
+            stroke: currentColor;
+            fill: none;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            flex-shrink: 0;
         }
         .tool-btn:active {
             transform: scale(0.97);
@@ -982,6 +997,11 @@
             color: white;
             border-color: transparent;
             box-shadow: 0 6px 16px rgba(139, 92, 246, 0.4);
+        }
+        .sheet-link-btn .icon svg {
+            display: block;
+            width: 18px;
+            height: 18px;
         }
         .crop-ratio-btn.active {
             background: linear-gradient(135deg, #8b5cf6, #6d28d9) !important;
@@ -2607,6 +2627,51 @@
                 <p id="homeBlurStatus" style="font-size:0.72rem; color:#64748b; margin-top:8px; display:none;"></p>
             </div>
 
+            <!-- لوحة تحويل الصورة إلى رسم وتلوين (محلي 100%) -->
+            <div id="homeColoringPanel" class="home-tool-panel" style="display:none;">
+                <div class="home-tool-panel-head">
+                    <span>رسم وتلوين من صورة</span>
+                    <button type="button" class="home-panel-close" data-close-panel="homeColoringPanel" aria-label="إغلاق">×</button>
+                </div>
+                <p style="font-size:0.72rem; color:#64748b; margin-bottom:10px;">حوّل أي صورة إلى خطوط قابلة للتلوين محليًا داخل المتصفح — بدون رفع لخوادم خارجية</p>
+                <input type="file" id="homeColoringInput" accept="image/jpeg, image/png, image/webp">
+                <button type="button" class="btn btn-secondary" id="homeColoringPickBtn" style="width:100%; margin:0 0 10px 0; font-size:0.82rem;">اختيار صورة</button>
+                <p id="homeColoringFileName" style="font-size:0.72rem; color:#64748b; margin-bottom:8px; display:none;"></p>
+                <div id="homeColoringWorkspace" style="display:none;">
+                    <div class="control-group">
+                        <label>نمط التحويل</label>
+                        <select id="homeColoringMode" style="width:100%;">
+                            <option value="sketch">رسم خطوط ناعمة</option>
+                            <option value="sobel">حواف تلوين واضحة</option>
+                            <option value="threshold">أبيض وأسود حاد</option>
+                        </select>
+                    </div>
+                    <div class="control-group">
+                        <label>مستوى التفاصيل: <span id="homeColoringDetailVal">14</span></label>
+                        <input type="range" id="homeColoringDetail" min="2" max="40" value="14">
+                    </div>
+                    <div class="control-group">
+                        <label>قوة الخطوط: <span id="homeColoringContrastVal">120</span></label>
+                        <input type="range" id="homeColoringContrast" min="40" max="220" value="120">
+                    </div>
+                    <div style="background:#F3EEFF; border:1px solid #E5E0F2; border-radius:12px; padding:8px; margin-bottom:10px; text-align:center;">
+                        <canvas id="homeColoringCanvas" style="max-width:100%; max-height:280px; border-radius:8px; background:#fff; touch-action:none; cursor:crosshair;"></canvas>
+                    </div>
+                    <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:10px;">
+                        <label style="font-size:0.75rem; font-weight:700; color:#6B6682;">لون التلوين</label>
+                        <input type="color" id="homeColoringBrushColor" value="#7c3aed" style="width:40px; height:34px; border:1px solid #E5E0F2; border-radius:8px; padding:2px; background:#fff;">
+                        <label style="font-size:0.75rem; font-weight:700; color:#6B6682;">الحجم: <span id="homeColoringBrushVal">12</span></label>
+                        <input type="range" id="homeColoringBrushSize" min="2" max="50" value="12" style="flex:1; min-width:80px;">
+                    </div>
+                    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                        <button type="button" class="btn btn-secondary" id="homeColoringEraserBtn" style="margin:0; flex:1;">ممحاة</button>
+                        <button type="button" class="btn btn-secondary" id="homeColoringResetBtn" style="margin:0; flex:1;">إعادة الخطوط</button>
+                        <button type="button" class="btn btn-success" id="homeColoringDownloadBtn" style="margin:0; flex:1;">تنزيل PNG</button>
+                    </div>
+                </div>
+                <p id="homeColoringStatus" style="font-size:0.72rem; color:#64748b; margin-top:8px; display:none;"></p>
+            </div>
+
             <!-- لوحة مستخرج الألوان -->
             <div id="homeColorPanel" class="home-tool-panel" style="display:none;">
                 <div class="home-tool-panel-head">
@@ -2999,9 +3064,9 @@
                     <div class="vex-tool-icon"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/></svg></div>
                     <div class="vex-tool-info"><span class="vex-tool-name">رسم حر</span><span class="vex-tool-desc">فرش وأشكال هندسية</span></div>
                 </button>
-                <button type="button" class="vex-tool-card tag-pill-btn" data-cat="photo" data-home-action="photo">
-                    <div class="vex-tool-icon"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg></div>
-                    <div class="vex-tool-info"><span class="vex-tool-name">اختيار صور</span><span class="vex-tool-desc">تجميع ودمج عدة صور</span></div>
+                <button type="button" class="vex-tool-card tag-pill-btn" data-cat="photo" data-home-action="coloring">
+                    <div class="vex-tool-icon"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 22l4-1 9-9"/></svg></div>
+                    <div class="vex-tool-info"><span class="vex-tool-name">رسم وتلوين</span><span class="vex-tool-desc">حوّل صورة إلى خطوط تلوين</span></div>
                 </button>
                 <button type="button" class="vex-tool-card tag-pill-btn" data-cat="photo" data-home-action="edit">
                     <div class="vex-tool-icon"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg></div>
@@ -3072,29 +3137,29 @@
 
         <!-- 1. شريط النمط الكلاسيكي -->
         <div class="toolbar" id="classicToolbar">
-            <button class="tool-btn" id="classicUploadBtn" type="button" title="رفع صورة">📤 رفع</button>
-            <button class="tool-btn active" data-target="filtersPanel">🎨 فلاتر</button>
-            <button class="tool-btn" data-target="cropPanel">✂️ قص</button>
-            <button class="tool-btn" data-target="rotatePanel">🔄 تدوير</button>
-            <button class="tool-btn" data-target="badgePanel">🏷️ علامة</button>
-            <button class="tool-btn" data-target="textPanel">✍️ كتابة</button>
-            <button class="tool-btn" data-target="drawPanel">🖌️ رسم</button>
-            <button class="tool-btn" data-target="framePanel">🖼️ إطارات</button>
-            <button class="tool-btn" data-target="adjustPanel">⚙️ ألوان</button>
-            <button class="tool-btn" data-target="compressPanel">🗜️ ضغط</button>
-            <button class="tool-btn" id="resetTriggerBtnClassic" style="background:#fee2e2; color:#dc2626; border-color:#fecaca;">🔄 إعادة</button>
+            <button class="tool-btn" id="classicUploadBtn" type="button" title="رفع صورة"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg><span>رفع</span></button>
+            <button class="tool-btn active" data-target="filtersPanel"><svg viewBox="0 0 24 24"><circle cx="13.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="15.5" r="2.5"/><circle cx="8.5" cy="15.5" r="2.5"/><path d="M13.5 9v1.5M17.5 13v-1.5M8.5 13v-1.5M13.5 9a5 5 0 0 1 4 2.5M13.5 9a5 5 0 0 0-5 2.5"/></svg><span>فلاتر</span></button>
+            <button class="tool-btn" data-target="cropPanel"><svg viewBox="0 0 24 24"><path d="M6 2v14a2 2 0 0 0 2 2h14"/><path d="M18 22V8a2 2 0 0 0-2-2H2"/></svg><span>قص</span></button>
+            <button class="tool-btn" data-target="rotatePanel"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7"/><polyline points="21 3 21 9 15 9"/></svg><span>تدوير</span></button>
+            <button class="tool-btn" data-target="badgePanel"><svg viewBox="0 0 24 24"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg><span>علامة</span></button>
+            <button class="tool-btn" data-target="textPanel"><svg viewBox="0 0 24 24"><polyline points="4 7 4 4 20 4 20 7"/><line x1="9" y1="20" x2="15" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/></svg><span>كتابة</span></button>
+            <button class="tool-btn" data-target="drawPanel"><svg viewBox="0 0 24 24"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/></svg><span>رسم</span></button>
+            <button class="tool-btn" data-target="framePanel"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg><span>إطارات</span></button>
+            <button class="tool-btn" data-target="adjustPanel"><svg viewBox="0 0 24 24"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg><span>ألوان</span></button>
+            <button class="tool-btn" data-target="compressPanel"><svg viewBox="0 0 24 24"><polyline points="4 14 10 14 10 20"/><polyline points="20 10 14 10 14 4"/><line x1="14" y1="10" x2="21" y2="3"/><line x1="3" y1="21" x2="10" y2="14"/></svg><span>ضغط</span></button>
+            <button class="tool-btn" id="resetTriggerBtnClassic" style="background:#fee2e2; color:#dc2626; border-color:#fecaca;"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7"/><polyline points="3 3 3 9 9 9"/></svg><span>إعادة</span></button>
         </div>
         <!-- 2. شريط النمط الحر المطور -->
         <div class="toolbar" id="scratchToolbar">
-            <button class="tool-btn active" data-target="scratchTextPanel">✍️ نص</button>
-            <button class="tool-btn" data-target="scratchCurvePanel">〰️ تقوس</button>
-            <button class="tool-btn" data-target="shapesPanel">🔷 أشكال</button>
-            <button class="tool-btn" data-target="stickersPanel">✨ ملصقات</button>
-            <button class="tool-btn" data-target="drawPanel">🖌️ رسم</button>
-            <button class="tool-btn" data-target="layersPanel">📚 الطبقات</button>
-            <button class="tool-btn" data-target="bgColorPanel">🎨 خلفية</button>
-            <button class="tool-btn" id="addLayerImageBtn">🖼️ صورة</button>
-            <button class="tool-btn" id="resetScratchBtn" style="background:#fee2e2; color:#dc2626; border-color:#fecaca;">🔄 إعادة</button>
+            <button class="tool-btn active" data-target="scratchTextPanel"><svg viewBox="0 0 24 24"><polyline points="4 7 4 4 20 4 20 7"/><line x1="9" y1="20" x2="15" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/></svg><span>نص</span></button>
+            <button class="tool-btn" data-target="scratchCurvePanel"><svg viewBox="0 0 24 24"><path d="M4 19c4-8 12-8 16 0"/></svg><span>تقوس</span></button>
+            <button class="tool-btn" data-target="shapesPanel"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><circle cx="17.5" cy="6.5" r="3.5"/><path d="M14 20l3.5-7 3.5 7z"/></svg><span>أشكال</span></button>
+            <button class="tool-btn" data-target="stickersPanel"><svg viewBox="0 0 24 24"><path d="M12 2l2.4 7.2H22l-6 4.4 2.3 7.2L12 16.6 5.7 20.8 8 13.6 2 9.2h7.6z"/></svg><span>ملصقات</span></button>
+            <button class="tool-btn" data-target="drawPanel"><svg viewBox="0 0 24 24"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/></svg><span>رسم</span></button>
+            <button class="tool-btn" data-target="layersPanel"><svg viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg><span>الطبقات</span></button>
+            <button class="tool-btn" data-target="bgColorPanel"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a10 10 0 0 1 0 20"/></svg><span>خلفية</span></button>
+            <button class="tool-btn" id="addLayerImageBtn"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg><span>صورة</span></button>
+            <button class="tool-btn" id="resetScratchBtn" style="background:#fee2e2; color:#dc2626; border-color:#fecaca;"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7"/><polyline points="3 3 3 9 9 9"/></svg><span>إعادة</span></button>
         </div>
 
         <!-- شريط صفحات التصميم الحر -->
@@ -3211,11 +3276,11 @@
                 <div class="frame-card" onclick="setFrameStyle('white')">أبيض ناصع</div>
                 <div class="frame-card" onclick="setFrameStyle('black')">أسود فاخر</div>
                 <div class="frame-card" onclick="setFrameStyle('gold')">ذهبي ملكي</div>
-                <div class="frame-card" onclick="setFrameStyle('neon')">نيون متدرج 🌟</div>
-                <div class="frame-card" onclick="setFrameStyle('double')">زخرفة مزدوجة ✨</div>
-                <div class="frame-card" onclick="setFrameStyle('hearts')">إطار قلوب 💕</div>
-                <div class="frame-card" onclick="setFrameStyle('roses')">إطار ورود 🌸</div>
-                <div class="frame-card" onclick="setFrameStyle('soft')">إطار ناعم 🎀</div>
+                <div class="frame-card" onclick="setFrameStyle('neon')">نيون متدرج</div>
+                <div class="frame-card" onclick="setFrameStyle('double')">زخرفة مزدوجة</div>
+                <div class="frame-card" onclick="setFrameStyle('hearts')">إطار قلوب</div>
+                <div class="frame-card" onclick="setFrameStyle('roses')">إطار ورود</div>
+                <div class="frame-card" onclick="setFrameStyle('soft')">إطار ناعم</div>
             </div>
             <div class="control-group" style="margin-top: 10px;">
                 <label>سمك الإطار: <span id="frameWidthVal">0</span>px</label>
@@ -3472,11 +3537,11 @@
             <div class="shapes-grid">
                 <div class="shape-card" onclick="addShapeLayer('rect')">مستطيل ⬛</div>
                 <div class="shape-card" onclick="addShapeLayer('frame')">إطار ▭</div>
-                <div class="shape-card" onclick="addShapeLayer('circle')">دائرة ⚪</div>
+                <div class="shape-card" onclick="addShapeLayer('circle')">دائرة</div>
                 <div class="shape-card" onclick="addShapeLayer('ring')">دائرة فارغة ⭕</div>
                 <div class="shape-card" onclick="addShapeLayer('halfcircle')">نصف دائرة ◐</div>
-                <div class="shape-card" onclick="addShapeLayer('triangle')">مثلث 🔺</div>
-                <div class="shape-card" onclick="addShapeLayer('diamond')">معين 🔶</div>
+                <div class="shape-card" onclick="addShapeLayer('triangle')">مثلث</div>
+                <div class="shape-card" onclick="addShapeLayer('diamond')">معين</div>
                 <div class="shape-card" onclick="addShapeLayer('star')">نجمة ⭐</div>
                 <div class="shape-card" onclick="addShapeLayer('heart')">قلب ❤️</div>
                 <div class="shape-card" onclick="addShapeLayer('line')">خط ➖</div>
@@ -3728,23 +3793,23 @@
             </div>
 
             <button type="button" class="sheet-link-btn" id="openIdeaWheelBtn" style="border:none; width:100%; cursor:pointer; background:linear-gradient(135deg,#fff7ed,#fce7f3); color:#9a3412;">
-                <span class="icon">✨</span>
+                <span class="icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l2.4 7.2H22l-6 4.4 2.3 7.2L12 16.6 5.7 20.8 8 13.6 2 9.2h7.6z"/></svg></span>
                 <span>اختر فكرة لتبدأ بها</span>
             </button>
             <button type="button" class="sheet-link-btn" id="inviteShareBtn" style="border:none; width:100%; cursor:pointer; background:linear-gradient(135deg,#f5f3ff,#ede9fe); color:#5b21b6;">
-                <span class="icon">🚀</span>
+                <span class="icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg></span>
                 <span>ادعُ صديقًا لـ Vexlii</span>
             </button>
             <button type="button" class="sheet-link-btn" id="openAboutBtn" style="border:none; width:100%; cursor:pointer; background:#f1f5f9;">
-                <span class="icon">ℹ️</span>
+                <span class="icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg></span>
                 <span>من نحن</span>
             </button>
             <button type="button" class="sheet-link-btn" id="openPrivacyBtn" style="border:none; width:100%; cursor:pointer; background:#f1f5f9;">
-                <span class="icon">🔒</span>
+                <span class="icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
                 <span>سياسة الخصوصية</span>
             </button>
             <button type="button" class="sheet-link-btn" id="openTermsBtn" style="border:none; width:100%; cursor:pointer; background:#f1f5f9;">
-                <span class="icon">📜</span>
+                <span class="icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></span>
                 <span>شروط الاستخدام</span>
             </button>
             
@@ -3755,7 +3820,7 @@
     <!-- نافذة من نحن -->
     <div class="modal-overlay" id="aboutModal" style="display:none;">
         <div class="modal-box" style="max-height:80vh; overflow:auto; text-align:right;">
-            <h3>ℹ️ عن منصة Vexlii</h3>
+            <h3>عن منصة Vexlii</h3>
             <div style="font-size:0.85rem; line-height:1.75; color:#334155;">
                 <p>مرحبًا بك في <strong>Vexlii</strong>، مساحتك العربية لتعديل وتصميم وضغط الصور بسهولة وأمان.</p>
                 <p style="margin-top:10px;"><strong>قصتنا ورؤيتنا</strong><br>
@@ -5051,6 +5116,7 @@
             const compressPanel = document.getElementById('homeCompressPanel');
             const repeatPanel = document.getElementById('homeRepeatPanel');
             const blurPanel = document.getElementById('homeBlurPanel');
+            const coloringPanel = document.getElementById('homeColoringPanel');
             const colorPanel = document.getElementById('homeColorPanel');
             const slidesPanel = document.getElementById('homeSlidesPanel');
             const docPanel = document.getElementById('homeDocPanel');
@@ -5066,7 +5132,7 @@
                 });
             }
             function hidePanels() {
-                [linkPanel, qrPanel, compressPanel, repeatPanel, blurPanel, colorPanel, slidesPanel, docPanel, curvePanel, infoPanel, bgPanel, drawPanel].forEach(function(p) {
+                [linkPanel, qrPanel, compressPanel, repeatPanel, blurPanel, coloringPanel, colorPanel, slidesPanel, docPanel, curvePanel, infoPanel, bgPanel, drawPanel].forEach(function(p) {
                     if (p) p.style.display = 'none';
                 });
                 setActive('');
@@ -5113,9 +5179,11 @@
                     if (typeof showSuccessToast === 'function') {
                         showSuccessToast('اختر مقاس اللوحة ثم ستفتح المخطوطات');
                     }
-                } else if (action === 'photo' || action === 'edit') {
+                } else if (action === 'edit' || action === 'photo') {
                     hidePanels();
                     if (uploadLabel) uploadLabel.click();
+                } else if (action === 'coloring') {
+                    showPanel(coloringPanel, 'coloring');
                 } else if (action === 'link') {
                     showPanel(linkPanel, 'link');
                 } else if (action === 'qr') {
@@ -6038,6 +6106,299 @@
                         a.click();
                         setStatus('تم التنزيل ✓', false);
                     }, 'image/png');
+                });
+            }
+        })();
+
+        // أداة تحويل الصورة إلى رسم وتلوين (محلي 100%)
+        (function setupHomeColoringTool() {
+            const input = document.getElementById('homeColoringInput');
+            const pickBtn = document.getElementById('homeColoringPickBtn');
+            const fileNameEl = document.getElementById('homeColoringFileName');
+            const workspace = document.getElementById('homeColoringWorkspace');
+            const modeSelect = document.getElementById('homeColoringMode');
+            const detailRange = document.getElementById('homeColoringDetail');
+            const contrastRange = document.getElementById('homeColoringContrast');
+            const detailVal = document.getElementById('homeColoringDetailVal');
+            const contrastVal = document.getElementById('homeColoringContrastVal');
+            const canvasEl = document.getElementById('homeColoringCanvas');
+            const brushColor = document.getElementById('homeColoringBrushColor');
+            const brushSize = document.getElementById('homeColoringBrushSize');
+            const brushVal = document.getElementById('homeColoringBrushVal');
+            const eraserBtn = document.getElementById('homeColoringEraserBtn');
+            const resetBtn = document.getElementById('homeColoringResetBtn');
+            const downloadBtn = document.getElementById('homeColoringDownloadBtn');
+            const statusEl = document.getElementById('homeColoringStatus');
+            if (!input || !canvasEl) return;
+
+            const origCanvas = document.createElement('canvas');
+            const origCtx = origCanvas.getContext('2d', { willReadFrequently: true });
+            const drawCtx = canvasEl.getContext('2d', { willReadFrequently: true });
+            const ALLOWED = { 'image/jpeg': 1, 'image/png': 1, 'image/webp': 1 };
+            const MAX_DIM = 1400;
+            const MAX_BYTES = 15 * 1024 * 1024;
+            let loaded = false;
+            let isDrawing = false;
+            let isEraser = false;
+
+            function setStatus(msg, isErr) {
+                if (!statusEl) return;
+                if (!msg) {
+                    statusEl.style.display = 'none';
+                    statusEl.textContent = '';
+                    return;
+                }
+                statusEl.style.display = 'block';
+                statusEl.style.color = isErr ? '#dc2626' : '#059669';
+                statusEl.textContent = msg;
+            }
+
+            function boxBlur(src, w, h, radius) {
+                const temp = new Float32Array(w * h);
+                const dst = new Float32Array(w * h);
+                const div = radius * 2 + 1;
+                for (let y = 0; y < h; y++) {
+                    let sum = 0;
+                    for (let x = -radius; x <= radius; x++) {
+                        sum += src[y * w + Math.min(w - 1, Math.max(0, x))];
+                    }
+                    for (let x = 0; x < w; x++) {
+                        temp[y * w + x] = sum / div;
+                        const addIdx = Math.min(w - 1, x + radius + 1);
+                        const subIdx = Math.max(0, x - radius);
+                        sum += src[y * w + addIdx] - src[y * w + subIdx];
+                    }
+                }
+                for (let x = 0; x < w; x++) {
+                    let sum = 0;
+                    for (let y = -radius; y <= radius; y++) {
+                        sum += temp[Math.min(h - 1, Math.max(0, y)) * w + x];
+                    }
+                    for (let y = 0; y < h; y++) {
+                        dst[y * w + x] = sum / div;
+                        const addIdx = Math.min(h - 1, y + radius + 1);
+                        const subIdx = Math.max(0, y - radius);
+                        sum += temp[addIdx * w + x] - temp[subIdx * w + x];
+                    }
+                }
+                return dst;
+            }
+
+            function processImage() {
+                if (!loaded) return;
+                const w = origCanvas.width;
+                const h = origCanvas.height;
+                const srcData = origCtx.getImageData(0, 0, w, h);
+                const data = srcData.data;
+                const mode = modeSelect ? modeSelect.value : 'sketch';
+                const detail = parseInt(detailRange && detailRange.value, 10) || 14;
+                const strength = parseInt(contrastRange && contrastRange.value, 10) || 120;
+                if (detailVal) detailVal.textContent = String(detail);
+                if (contrastVal) contrastVal.textContent = String(strength);
+
+                const gray = new Float32Array(w * h);
+                for (let i = 0; i < w * h; i++) {
+                    const idx = i * 4;
+                    gray[i] = 0.299 * data[idx] + 0.587 * data[idx + 1] + 0.114 * data[idx + 2];
+                }
+
+                canvasEl.width = w;
+                canvasEl.height = h;
+                const out = drawCtx.createImageData(w, h);
+                const outData = out.data;
+
+                if (mode === 'sketch') {
+                    const inv = new Float32Array(w * h);
+                    for (let i = 0; i < w * h; i++) inv[i] = 255 - gray[i];
+                    const blurred = boxBlur(inv, w, h, Math.max(1, Math.round(detail / 3)));
+                    for (let i = 0; i < w * h; i++) {
+                        const denom = Math.max(1, 255 - blurred[i]);
+                        let val = (gray[i] * 255) / denom;
+                        val = val < strength ? (val / strength) * 180 : 255;
+                        val = Math.min(255, Math.max(0, val));
+                        const idx = i * 4;
+                        outData[idx] = outData[idx + 1] = outData[idx + 2] = val;
+                        outData[idx + 3] = 255;
+                    }
+                } else if (mode === 'sobel') {
+                    const smooth = boxBlur(gray, w, h, Math.max(1, Math.round(detail / 10)));
+                    const threshold = 260 - strength;
+                    for (let i = 0; i < w * h; i++) {
+                        const idx = i * 4;
+                        outData[idx] = outData[idx + 1] = outData[idx + 2] = 255;
+                        outData[idx + 3] = 255;
+                    }
+                    for (let y = 1; y < h - 1; y++) {
+                        for (let x = 1; x < w - 1; x++) {
+                            const gx =
+                                -smooth[(y - 1) * w + (x - 1)] + smooth[(y - 1) * w + (x + 1)] +
+                                -2 * smooth[y * w + (x - 1)] + 2 * smooth[y * w + (x + 1)] +
+                                -smooth[(y + 1) * w + (x - 1)] + smooth[(y + 1) * w + (x + 1)];
+                            const gy =
+                                -smooth[(y - 1) * w + (x - 1)] - 2 * smooth[(y - 1) * w + x] - smooth[(y - 1) * w + (x + 1)] +
+                                smooth[(y + 1) * w + (x - 1)] + 2 * smooth[(y + 1) * w + x] + smooth[(y + 1) * w + (x + 1)];
+                            const mag = Math.sqrt(gx * gx + gy * gy);
+                            const val = mag > threshold ? 20 : 255;
+                            const idx = (y * w + x) * 4;
+                            outData[idx] = outData[idx + 1] = outData[idx + 2] = val;
+                            outData[idx + 3] = 255;
+                        }
+                    }
+                } else {
+                    const thresh = strength;
+                    for (let i = 0; i < w * h; i++) {
+                        const val = gray[i] < thresh ? 0 : 255;
+                        const idx = i * 4;
+                        outData[idx] = outData[idx + 1] = outData[idx + 2] = val;
+                        outData[idx + 3] = 255;
+                    }
+                }
+                drawCtx.putImageData(out, 0, 0);
+            }
+
+            function loadFile(file) {
+                if (!file) return;
+                if (!ALLOWED[file.type]) {
+                    setStatus('يُسمح فقط بصور PNG أو JPG أو WebP.', true);
+                    input.value = '';
+                    return;
+                }
+                if (file.size > MAX_BYTES) {
+                    setStatus('الحجم كبير. اختر صورة أقل من 15 ميغابايت.', true);
+                    input.value = '';
+                    return;
+                }
+                setStatus('');
+                const reader = new FileReader();
+                reader.onload = function(ev) {
+                    const img = new Image();
+                    img.onload = function() {
+                        let w = img.width;
+                        let h = img.height;
+                        if (w > MAX_DIM || h > MAX_DIM) {
+                            const ratio = Math.min(MAX_DIM / w, MAX_DIM / h);
+                            w = Math.round(w * ratio);
+                            h = Math.round(h * ratio);
+                        }
+                        origCanvas.width = w;
+                        origCanvas.height = h;
+                        origCtx.clearRect(0, 0, w, h);
+                        origCtx.drawImage(img, 0, 0, w, h);
+                        loaded = true;
+                        if (workspace) workspace.style.display = 'block';
+                        if (fileNameEl) {
+                            fileNameEl.style.display = 'block';
+                            fileNameEl.textContent = (file.name || 'صورة') + ' — ' + w + ' × ' + h;
+                        }
+                        isEraser = false;
+                        if (eraserBtn) {
+                            eraserBtn.textContent = 'ممحاة';
+                            eraserBtn.style.borderColor = '';
+                        }
+                        processImage();
+                        setStatus('جاهز للتلوين', false);
+                    };
+                    img.onerror = function() {
+                        setStatus('تعذر قراءة الصورة.', true);
+                    };
+                    img.src = ev.target.result;
+                };
+                reader.onerror = function() {
+                    setStatus('تعذر قراءة الملف.', true);
+                };
+                reader.readAsDataURL(file);
+            }
+
+            if (pickBtn) {
+                pickBtn.addEventListener('click', function() { input.click(); });
+            }
+            input.addEventListener('change', function() {
+                const f = input.files && input.files[0];
+                if (f) loadFile(f);
+            });
+            if (modeSelect) modeSelect.addEventListener('change', processImage);
+            if (detailRange) detailRange.addEventListener('input', processImage);
+            if (contrastRange) contrastRange.addEventListener('input', processImage);
+            if (brushSize) {
+                brushSize.addEventListener('input', function() {
+                    if (brushVal) brushVal.textContent = brushSize.value;
+                });
+            }
+            if (eraserBtn) {
+                eraserBtn.addEventListener('click', function() {
+                    isEraser = !isEraser;
+                    eraserBtn.textContent = isEraser ? 'الممحاة مفعّلة' : 'ممحاة';
+                    eraserBtn.style.borderColor = isEraser ? '#7c3aed' : '';
+                });
+            }
+            if (brushColor) {
+                brushColor.addEventListener('input', function() {
+                    isEraser = false;
+                    if (eraserBtn) {
+                        eraserBtn.textContent = 'ممحاة';
+                        eraserBtn.style.borderColor = '';
+                    }
+                });
+            }
+            if (resetBtn) resetBtn.addEventListener('click', processImage);
+
+            function getPos(e) {
+                const rect = canvasEl.getBoundingClientRect();
+                const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+                const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+                return {
+                    x: ((clientX - rect.left) / rect.width) * canvasEl.width,
+                    y: ((clientY - rect.top) / rect.height) * canvasEl.height
+                };
+            }
+            function startPaint(e) {
+                if (!loaded) return;
+                isDrawing = true;
+                const pos = getPos(e);
+                drawCtx.beginPath();
+                drawCtx.moveTo(pos.x, pos.y);
+                e.preventDefault();
+            }
+            function movePaint(e) {
+                if (!isDrawing) return;
+                const pos = getPos(e);
+                drawCtx.lineCap = 'round';
+                drawCtx.lineJoin = 'round';
+                drawCtx.lineWidth = parseInt(brushSize && brushSize.value, 10) || 12;
+                drawCtx.strokeStyle = isEraser ? '#ffffff' : (brushColor && brushColor.value) || '#7c3aed';
+                drawCtx.globalCompositeOperation = isEraser ? 'source-over' : 'multiply';
+                drawCtx.lineTo(pos.x, pos.y);
+                drawCtx.stroke();
+                e.preventDefault();
+            }
+            function endPaint() {
+                if (!isDrawing) return;
+                isDrawing = false;
+                try { drawCtx.closePath(); } catch (err) {}
+                drawCtx.globalCompositeOperation = 'source-over';
+            }
+            canvasEl.addEventListener('mousedown', startPaint);
+            canvasEl.addEventListener('mousemove', movePaint);
+            window.addEventListener('mouseup', endPaint);
+            canvasEl.addEventListener('touchstart', startPaint, { passive: false });
+            canvasEl.addEventListener('touchmove', movePaint, { passive: false });
+            window.addEventListener('touchend', endPaint);
+
+            if (downloadBtn) {
+                downloadBtn.addEventListener('click', function() {
+                    if (!loaded) {
+                        setStatus('اختر صورة أولاً.', true);
+                        return;
+                    }
+                    try {
+                        const a = document.createElement('a');
+                        a.download = 'vexlii-coloring-' + Date.now() + '.png';
+                        a.href = canvasEl.toDataURL('image/png');
+                        a.click();
+                        setStatus('تم التنزيل', false);
+                    } catch (err) {
+                        setStatus('تعذر التنزيل.', true);
+                    }
                 });
             }
         })();
@@ -9022,9 +9383,9 @@
                 if (index === activeLayerIndex) row.style.borderColor = '#8b5cf6';
 
                 let name = layer.type === 'text'
-                    ? ('✍️ ' + sanitizeInput(String(layer.text || '').substring(0, 12)))
-                    : (layer.type === 'image' ? '🖼️ صورة' : ('🔷 شكل (' + sanitizeInput(String(layer.shape || '')) + ')'));
-                if (layer.locked) name = '🔒 ' + name;
+                    ? (sanitizeInput(String(layer.text || '').substring(0, 12)))
+                    : (layer.type === 'image' ? 'صورة' : ('شكل (' + sanitizeInput(String(layer.shape || '')) + ')'));
+                if (layer.locked) name = '[مقفل] ' + name;
 
                 row.innerHTML = `
                     <span style="flex:1;">${name}</span>
